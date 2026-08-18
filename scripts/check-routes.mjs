@@ -33,7 +33,7 @@ const coreRoutes = [
     lang: 'en',
     marker: 'Yuhang Shen',
     switchHref: '/zh/',
-    embeddedGames: ['orbit'],
+    embeddedGames: ['movable', 'pinching'],
   },
   {
     path: '/research/',
@@ -73,6 +73,7 @@ const coreRoutes = [
     lang: 'en',
     marker: 'Publications',
     switchHref: '/zh/publications/',
+    embeddedGames: ['qpath'],
   },
   {
     path: '/projects/',
@@ -131,7 +132,7 @@ const coreRoutes = [
     lang: 'zh-CN',
     marker: '近期发表与录用论文',
     switchHref: '/',
-    embeddedGames: ['orbit'],
+    embeddedGames: ['movable', 'pinching'],
   },
   {
     path: '/zh/research/',
@@ -170,6 +171,7 @@ const coreRoutes = [
     lang: 'zh-CN',
     marker: '论文',
     switchHref: '/publications/',
+    embeddedGames: ['qpath'],
   },
   {
     path: '/zh/projects/',

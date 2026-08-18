@@ -16,6 +16,7 @@ const gameAssetBase = withBase('/pocket-play/');
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 const featuredPublications = content.publications.filter((paper) => paper.featured).slice(0, 3);
 const featuredProjects = content.projects.filter((project) => project.featured).slice(0, 4);
+const [movableAntennaGame, pinchingAntennaGame] = content.inlineGames;
 ---
 
 <Base title={content.name} description={content.intro} isHome={true}>
@@ -85,7 +86,7 @@ const featuredProjects = content.projects.filter((project) => project.featured).
       </ul>
     </section>
 
-    <InlineGame locale={locale} {...content.inlineGame} />
+    <InlineGame locale={locale} {...movableAntennaGame} />
 
     <section
       id="selected-work"
@@ -136,6 +137,8 @@ const featuredProjects = content.projects.filter((project) => project.featured).
         </div>
       </div>
     </section>
+
+    <InlineGame locale={locale} {...pinchingAntennaGame} />
 
     <section class="public-links section-block" aria-labelledby="links-heading">
       <h2 id="links-heading">{content.linksLabel}</h2>

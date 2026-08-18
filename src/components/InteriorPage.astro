@@ -4,6 +4,7 @@ import Base from '@layouts/Base.astro';
 import { withBase } from '@utils/base';
 
 import HomeAccess from './HomeAccess.astro';
+import InlineGame from './InlineGame.astro';
 
 interface Props {
   locale: 'en' | 'zh';
@@ -15,9 +16,18 @@ const localized = site.pages.localized[locale];
 const home = site.home[locale];
 const page = localized[kind];
 const isExternal = (href: string) => /^https?:\/\//.test(href);
+const gameAssetBase = withBase('/pocket-play/');
 ---
 
 <Base title={page.title} description={page.intro} noindex={kind === 'owner'}>
+  <Fragment slot="head">
+    {
+      kind === 'publications' && (
+        <script is:inline data-astro-rerun defer src={`${gameAssetBase}embed.js`} />
+      )
+    }
+  </Fragment>
+
   <div class="interior page-container">
     <header
       class:list={{
@@ -59,6 +69,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
               </li>
             ))}
           </ol>
+          <InlineGame locale={locale} {...localized.publications.inlineGame} />
         </>
       )
     }

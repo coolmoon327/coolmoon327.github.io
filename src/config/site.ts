@@ -282,14 +282,26 @@ export const site = {
         'Wireless optimization, resource allocation, and online decision-making',
         'Edge and fog systems, with foundations in nonlinear signal analysis',
       ],
-      inlineGame: {
-        game: 'orbit',
-        eyebrow: 'Interactive aside · Link acquisition',
-        title: 'Catch a signal between sections',
-        body: 'Start an orbital pass and lock the satellite inside the acquisition window. Two clicks turn a short reading pause into a live sketch of timing in wireless link acquisition.',
-        collectionLabel: 'Explore the full playground',
-        fallbackLabel: 'This game needs a little more screen width to remain comfortably playable.',
-      },
+      inlineGames: [
+        {
+          game: 'movable',
+          eyebrow: 'Interactive model · Movable antennas',
+          title: 'Steer the antennas, reshape the coverage',
+          body: 'Steer twelve sector antennas across four base stations and inspect how geometry changes coverage and interference. Adjust the layout yourself, then compare it with the animated search.',
+          collectionLabel: 'Explore the full playground',
+          fallbackLabel:
+            'This antenna lab needs a little more screen width to remain comfortably playable.',
+        },
+        {
+          game: 'pinching',
+          eyebrow: 'Interactive model · Pinching antennas',
+          title: 'Place radiators along the waveguide',
+          body: 'Slide four radiating points along a waveguide, choose their emitting sides, and balance user coverage against overlapping beams. The model turns a flexible antenna geometry into a hands-on design problem.',
+          collectionLabel: 'Explore the full playground',
+          fallbackLabel:
+            'This antenna lab needs a little more screen width to remain comfortably playable.',
+        },
+      ],
       publicationsLabel: 'Recent accepted & published work',
       publicationsAction: 'Open publication',
       publicationsPending: 'Proceedings link pending',
@@ -492,14 +504,24 @@ export const site = {
         '无线资源优化、分配与在线决策',
         '边缘与雾计算及非线性信号分析',
       ],
-      inlineGame: {
-        game: 'orbit',
-        eyebrow: '交互旁注 · 链路捕获',
-        title: '趁阅读间隙，捕获一次链路',
-        body: '启动一次卫星过站，再在捕获窗口内完成锁定。只需两次点击，就能通过一个小小的动态实验感受无线链路建立中的时机判断。',
-        collectionLabel: '前往小游戏实验室',
-        fallbackLabel: '为了保证操作空间，这个游戏需要稍宽一些的屏幕。',
-      },
+      inlineGames: [
+        {
+          game: 'movable',
+          eyebrow: '交互模型 · 可移动天线',
+          title: '转动天线，重新塑造覆盖',
+          body: '调整四座基站上的 12 副扇区天线，观察覆盖与干扰如何随几何布局变化，再让搜索算法给出另一种布局作为对照。',
+          collectionLabel: '前往小游戏实验室',
+          fallbackLabel: '为了保证操作空间，这个天线实验需要稍宽一些的屏幕。',
+        },
+        {
+          game: 'pinching',
+          eyebrow: '交互模型 · 夹持天线',
+          title: '沿波导重新布置辐射点',
+          body: '沿介质波导移动四个辐射点并切换辐射方向，在用户覆盖与波束重叠之间寻找平衡，把可重构天线几何变成一个可以亲手尝试的设计问题。',
+          collectionLabel: '前往小游戏实验室',
+          fallbackLabel: '为了保证操作空间，这个天线实验需要稍宽一些的屏幕。',
+        },
+      ],
       publicationsLabel: '近期发表与录用论文',
       publicationsAction: '查看论文',
       publicationsPending: '会议论文集链接尚未发布',
@@ -1727,6 +1749,15 @@ export const site = {
           statusTitle: 'Every entry reflects its current public status.',
           statusBody:
             'Links appear only when a stable public record or proceedings page is available.',
+          inlineGame: {
+            game: 'qpath',
+            eyebrow: 'Interactive model · Reinforcement learning',
+            title: 'Teach a routing policy one transition at a time',
+            body: 'Player and Agent explore fresh routing episodes through the same Q-table. Try a route yourself, hand the next episode to the Agent, and watch each transition reshape the learned policy.',
+            collectionLabel: 'Explore the full playground',
+            fallbackLabel:
+              'This routing lab needs a little more screen width to remain comfortably playable.',
+          },
         },
         projects: {
           eyebrow: 'Research programs & systems',
@@ -1884,6 +1915,14 @@ export const site = {
           status: '论文状态',
           statusTitle: '每篇论文均按目前的公开状态标注。',
           statusBody: '本站仅为已有长期有效公开页面（含会议论文集页面）的条目提供链接。',
+          inlineGame: {
+            game: 'qpath',
+            eyebrow: '交互模型 · 强化学习',
+            title: '用每一次状态转移教会路由策略',
+            body: '玩家与 Agent 通过同一张 Q 表探索全新的路由回合。你可以先亲自尝试一条路径，再把下一局交给 Agent，观察每一步如何改变学到的策略。',
+            collectionLabel: '前往小游戏实验室',
+            fallbackLabel: '为了保证操作空间，这个路由实验需要稍宽一些的屏幕。',
+          },
         },
         projects: {
           eyebrow: '研究方向与系统',

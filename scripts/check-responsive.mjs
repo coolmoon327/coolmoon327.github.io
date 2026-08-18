@@ -62,12 +62,14 @@ async function addRepresentativeNewsDetails() {
 }
 
 const inlineGamesByRoute = {
-  '/': 'orbit',
-  '/research/': 'secrecy',
-  '/research/openraas-thesis/': 'resource',
-  '/zh/': 'orbit',
-  '/zh/research/': 'secrecy',
-  '/zh/research/openraas-thesis/': 'resource',
+  '/': ['movable', 'pinching'],
+  '/research/': ['secrecy'],
+  '/research/openraas-thesis/': ['resource'],
+  '/publications/': ['qpath'],
+  '/zh/': ['movable', 'pinching'],
+  '/zh/research/': ['secrecy'],
+  '/zh/research/openraas-thesis/': ['resource'],
+  '/zh/publications/': ['qpath'],
 };
 
 const gameHeights = {
@@ -863,51 +865,59 @@ async function auditSiteMatrix(browser) {
           metrics,
         );
       }
-      const expectedInlineGame = inlineGamesByRoute[route];
-      if (expectedInlineGame) {
-        const inlineGame = metrics.inlineGames[0];
-        if (metrics.inlineGames.length !== 1 || inlineGame?.game !== expectedInlineGame) {
+      const expectedInlineGames = inlineGamesByRoute[route];
+      if (expectedInlineGames) {
+        const observedInlineGames = metrics.inlineGames.map((inlineGame) => inlineGame.game);
+        if (
+          observedInlineGames.length !== expectedInlineGames.length ||
+          observedInlineGames.some((game, index) => game !== expectedInlineGames[index])
+        ) {
           addFailure(
             'inline-game-layout',
             route,
             scenario.name,
-            `Expected one ${expectedInlineGame} inline game`,
-            { inlineGames: metrics.inlineGames },
-          );
-        } else if (!inlineGame.copy || !inlineGame.stage) {
-          addFailure(
-            'inline-game-layout',
-            route,
-            scenario.name,
-            'Inline game is missing its copy or stage region',
-            inlineGame,
+            `Expected inline games ${expectedInlineGames.join(', ')}`,
+            { expectedInlineGames, inlineGames: metrics.inlineGames },
           );
         } else {
-          const shouldUseColumns = scenario.width > 900;
-          const shouldUseFallback = scenario.width < results.minimumGameCssWidth;
-          const usesExpectedFlow = shouldUseColumns
-            ? inlineGame.columnCount === 2 && inlineGame.stage.left > inlineGame.copy.right
-            : inlineGame.columnCount === 1 && inlineGame.stage.top > inlineGame.copy.bottom;
-          const usesExpectedViewport = shouldUseFallback
-            ? !inlineGame.hostVisible && inlineGame.fallbackVisible
-            : inlineGame.hostVisible && !inlineGame.fallbackVisible;
-          const fillsMinimumViewport =
-            scenario.width !== results.minimumGameCssWidth ||
-            inlineGame.stage.width >= results.minimumGameCssWidth - 1;
+          for (const inlineGame of metrics.inlineGames) {
+            if (!inlineGame.copy || !inlineGame.stage) {
+              addFailure(
+                'inline-game-layout',
+                route,
+                scenario.name,
+                `${inlineGame.game} is missing its copy or stage region`,
+                inlineGame,
+              );
+              continue;
+            }
 
-          if (!usesExpectedFlow || !usesExpectedViewport || !fillsMinimumViewport) {
-            addFailure(
-              'inline-game-layout',
-              route,
-              scenario.name,
-              'Inline game does not use the intended columns, mobile stack, or narrow fallback',
-              {
-                ...inlineGame,
-                shouldUseColumns,
-                shouldUseFallback,
-                fillsMinimumViewport,
-              },
-            );
+            const shouldUseColumns = scenario.width > 900;
+            const shouldUseFallback = scenario.width < results.minimumGameCssWidth;
+            const usesExpectedFlow = shouldUseColumns
+              ? inlineGame.columnCount === 2 && inlineGame.stage.left > inlineGame.copy.right
+              : inlineGame.columnCount === 1 && inlineGame.stage.top > inlineGame.copy.bottom;
+            const usesExpectedViewport = shouldUseFallback
+              ? !inlineGame.hostVisible && inlineGame.fallbackVisible
+              : inlineGame.hostVisible && !inlineGame.fallbackVisible;
+            const fillsMinimumViewport =
+              scenario.width !== results.minimumGameCssWidth ||
+              inlineGame.stage.width >= results.minimumGameCssWidth - 1;
+
+            if (!usesExpectedFlow || !usesExpectedViewport || !fillsMinimumViewport) {
+              addFailure(
+                'inline-game-layout',
+                route,
+                scenario.name,
+                `${inlineGame.game} does not use the intended columns, mobile stack, or narrow fallback`,
+                {
+                  ...inlineGame,
+                  shouldUseColumns,
+                  shouldUseFallback,
+                  fillsMinimumViewport,
+                },
+              );
+            }
           }
         }
       } else if (metrics.inlineGames.length > 0) {
@@ -1412,7 +1422,7 @@ async function auditResponsiveStates(browser) {
     });
 
   await inlinePage.setViewportSize({ width: 1024, height: 768 });
-  await inlinePage.goto(baseUrl + '/publications/', { waitUntil: 'domcontentloaded' });
+  await inlinePage.goto(baseUrl + '/projects/', { waitUntil: 'domcontentloaded' });
   await waitForStableLayout(inlinePage);
   const researchHref = `${basePath}/research/` || '/';
   await Promise.all([
