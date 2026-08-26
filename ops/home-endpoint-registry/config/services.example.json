@@ -31,6 +31,24 @@
         "zh": "请保留服务自身的身份验证。"
       },
       "enabled": false
+    },
+    {
+      "id": "legacy-public-service",
+      "urlTemplate": "http://{publicIPv4}:8080/",
+      "label": {
+        "en": "Legacy public service",
+        "zh": "旧版公网服务"
+      },
+      "description": {
+        "en": "Synthetic example of an explicitly warned public HTTP entry.",
+        "zh": "带有明确风险提示的公网 HTTP 合成示例。"
+      },
+      "access": "internet",
+      "notice": {
+        "en": "This service is exposed to the public Internet over HTTP. The connection is unencrypted and credentials or data may be intercepted.",
+        "zh": "此服务通过 HTTP 暴露于公网。连接未加密，登录凭据或数据可能被截获。"
+      },
+      "enabled": false
     }
   ]
 }

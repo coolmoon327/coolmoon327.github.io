@@ -5,7 +5,9 @@ import { validatePasswordSecret } from "./password-secret.mjs";
 import {
   isCanonicalPrivateOrTailnetUrl,
   legacyHttpNoticeIsExplicit,
+  publicHttpNoticeIsExplicit,
 } from "./private-endpoint.mjs";
+import { isPublicIPv4 } from "./public-ip.mjs";
 import { assertExactKeys, assertPlainObject } from "./validation.mjs";
 
 const SERVICE_ID_PATTERN = /^[a-z][a-z0-9-]{0,47}$/;
@@ -85,16 +87,17 @@ function validateTemplate(template, label) {
   }
 
   if (
-    parsed.protocol !== "https:" ||
+    (parsed.protocol !== "https:" && parsed.protocol !== "http:") ||
     parsed.hostname !== TEMPLATE_SENTINEL ||
     parsed.username !== "" ||
     parsed.password !== ""
   ) {
     throw new PublisherError(
       "INVALID_SERVICE_CONFIG",
-      `${label} must resolve directly to the discovered address over HTTPS.`,
+      `${label} must resolve directly to the discovered address over HTTP or HTTPS.`,
     );
   }
+  return parsed.protocol;
 }
 
 function validateFixedUrl(value, label) {
@@ -164,12 +167,15 @@ export function validateServiceConfig(value) {
       !("id" in service) ||
       !("label" in service) ||
       !("description" in service) ||
-      (("urlTemplate" in service) === ("fixedUrl" in service))
+      "urlTemplate" in service === "fixedUrl" in service
     ) {
       throw new PublisherError("INVALID_SERVICE_CONFIG", `Service ${index} is incomplete.`);
     }
     if (!SERVICE_ID_PATTERN.test(service.id) || ids.has(service.id)) {
-      throw new PublisherError("INVALID_SERVICE_CONFIG", `Service ${index} has an invalid identifier.`);
+      throw new PublisherError(
+        "INVALID_SERVICE_CONFIG",
+        `Service ${index} has an invalid identifier.`,
+      );
     }
     if ("enabled" in service && typeof service.enabled !== "boolean") {
       throw new PublisherError("INVALID_SERVICE_CONFIG", `Service ${index} has an invalid state.`);
@@ -185,9 +191,10 @@ export function validateServiceConfig(value) {
       );
     }
     let locator;
+    let templateProtocol = null;
     let fixedProtocol = null;
     if ("urlTemplate" in service) {
-      validateTemplate(service.urlTemplate, `Service ${index}`);
+      templateProtocol = validateTemplate(service.urlTemplate, `Service ${index}`);
       locator = { urlTemplate: service.urlTemplate };
     } else {
       const fixedUrl = validateFixedUrl(service.fixedUrl, `Service ${index}`);
@@ -208,6 +215,21 @@ export function validateServiceConfig(value) {
       throw new PublisherError(
         "INVALID_SERVICE_CONFIG",
         `Service ${index} legacy HTTP requires an explicit bilingual private-network risk notice.`,
+      );
+    }
+    if ("urlTemplate" in service && access !== "internet") {
+      throw new PublisherError(
+        "INVALID_SERVICE_CONFIG",
+        `Service ${index} URL templates require internet access.`,
+      );
+    }
+    if (
+      templateProtocol === "http:" &&
+      (!("access" in service) || access !== "internet" || !publicHttpNoticeIsExplicit(notice))
+    ) {
+      throw new PublisherError(
+        "INVALID_SERVICE_CONFIG",
+        `Service ${index} public HTTP requires an explicit bilingual Internet risk notice.`,
       );
     }
     ids.add(service.id);
@@ -250,16 +272,22 @@ export function renderServices(config, publicIPv4) {
         : service.fixedUrl;
       const parsed = new URL(rendered);
       const isDynamic = "urlTemplate" in service;
-      const safeDynamicHost = !isDynamic || parsed.hostname === publicIPv4;
+      const safeDynamicHost =
+        !isDynamic || (parsed.hostname === publicIPv4 && isPublicIPv4(publicIPv4));
       const safeFixedHost = isDynamic || isCanonicalPrivateOrTailnetUrl(rendered, parsed);
       const safeFixedAccess = isDynamic || service.access === "home-or-tailnet";
-      const safeLegacyHttp =
+      const safePrivateHttp =
         !isDynamic &&
         parsed.protocol === "http:" &&
         service.access === "home-or-tailnet" &&
         legacyHttpNoticeIsExplicit(service.notice);
+      const safePublicHttp =
+        isDynamic &&
+        parsed.protocol === "http:" &&
+        service.access === "internet" &&
+        publicHttpNoticeIsExplicit(service.notice);
       if (
-        (parsed.protocol !== "https:" && !safeLegacyHttp) ||
+        (parsed.protocol !== "https:" && !safePrivateHttp && !safePublicHttp) ||
         !safeDynamicHost ||
         !safeFixedHost ||
         !safeFixedAccess ||

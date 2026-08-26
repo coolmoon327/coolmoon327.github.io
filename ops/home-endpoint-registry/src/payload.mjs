@@ -3,7 +3,9 @@ import { validateLocalizedText } from "./localized-text.mjs";
 import {
   isCanonicalPrivateOrTailnetUrl,
   legacyHttpNoticeIsExplicit,
+  publicHttpNoticeIsExplicit,
 } from "./private-endpoint.mjs";
+import { isPublicIPv4 } from "./public-ip.mjs";
 import { assertExactKeys, assertIsoTimestamp, assertPlainObject } from "./validation.mjs";
 
 const SERVICE_ID_PATTERN = /^[a-z][a-z0-9-]{0,47}$/;
@@ -11,12 +13,18 @@ const SERVICE_ACCESS = new Set(["internet", "home-or-tailnet"]);
 
 export const MAXIMUM_PAYLOAD_LIFETIME_MS = 48 * 60 * 60 * 1000;
 
+function isCanonicalPublicHttpUrl(value, parsed) {
+  if (parsed.protocol !== "http:" || typeof value !== "string" || !value.startsWith("http://")) {
+    return false;
+  }
+  const authority = value.slice("http://".length).split(/[/?#]/u, 1)[0];
+  const portSeparator = authority.lastIndexOf(":");
+  const rawHostname = portSeparator === -1 ? authority : authority.slice(0, portSeparator);
+  return rawHostname === parsed.hostname && isPublicIPv4(parsed.hostname);
+}
+
 export function validatePayload(value) {
-  assertExactKeys(
-    value,
-    ["version", "publishedAt", "expiresAt", "services"],
-    "Registry payload",
-  );
+  assertExactKeys(value, ["version", "publishedAt", "expiresAt", "services"], "Registry payload");
   if (value.version !== 1 || !Array.isArray(value.services)) {
     throw new PublisherError("INVALID_PAYLOAD", "Registry payload is unsupported.");
   }
@@ -39,10 +47,16 @@ export function validatePayload(value) {
       Object.keys(service).some((key) => !allowedKeys.has(key)) ||
       !["id", "url", "label", "description"].every((key) => key in service)
     ) {
-      throw new PublisherError("INVALID_PAYLOAD", `Registry service ${index} has an invalid shape.`);
+      throw new PublisherError(
+        "INVALID_PAYLOAD",
+        `Registry service ${index} has an invalid shape.`,
+      );
     }
     if (!SERVICE_ID_PATTERN.test(service.id) || ids.has(service.id)) {
-      throw new PublisherError("INVALID_PAYLOAD", `Registry service ${index} has an invalid identifier.`);
+      throw new PublisherError(
+        "INVALID_PAYLOAD",
+        `Registry service ${index} has an invalid identifier.`,
+      );
     }
     if (typeof service.url !== "string" || service.url.length < 1 || service.url.length > 2048) {
       throw new PublisherError("INVALID_PAYLOAD", `Registry service ${index} has an invalid URL.`);
@@ -69,13 +83,18 @@ export function validatePayload(value) {
       "notice" in service
         ? validateLocalizedText(service.notice, `Registry service ${index} notice`, 480)
         : null;
-    const safeLegacyHttp =
+    const safePrivateHttp =
       parsed.protocol === "http:" &&
       access === "home-or-tailnet" &&
       isCanonicalPrivateOrTailnetUrl(service.url, parsed) &&
       legacyHttpNoticeIsExplicit(notice);
+    const safePublicHttp =
+      parsed.protocol === "http:" &&
+      service.access === "internet" &&
+      isCanonicalPublicHttpUrl(service.url, parsed) &&
+      publicHttpNoticeIsExplicit(notice);
     if (
-      (parsed.protocol !== "https:" && !safeLegacyHttp) ||
+      (parsed.protocol !== "https:" && !safePrivateHttp && !safePublicHttp) ||
       parsed.username !== "" ||
       parsed.password !== ""
     ) {

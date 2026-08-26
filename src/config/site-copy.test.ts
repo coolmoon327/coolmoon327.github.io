@@ -103,4 +103,21 @@ describe('localized Blog, Research News, and Owner Access copy', () => {
       expect(publicOwnerCopy).not.toMatch(/Tailscale|tailnet|192\.168\.|100\./i);
     }
   });
+
+  it('uses distinct Internet access and Home access groups', () => {
+    expect(site.pages.localized.en.owner).toMatchObject({
+      servicesLabel: 'Available services',
+      internetGroup: 'Internet access',
+      homeGroup: 'Home access',
+      internetBadge: 'Internet',
+      homeBadge: 'Home',
+    });
+    expect(site.pages.localized.zh.owner).toMatchObject({
+      servicesLabel: '可用服务',
+      internetGroup: '公网入口',
+      homeGroup: '家庭入口',
+      internetBadge: '公网',
+      homeBadge: '家庭',
+    });
+  });
 });

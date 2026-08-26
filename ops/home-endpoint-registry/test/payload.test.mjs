@@ -6,6 +6,10 @@ const LEGACY_HTTP_NOTICE = {
   en: "Use only on the home network or through Tailscale. Legacy HTTP is unencrypted and carries interception risk.",
   zh: "仅可在家中网络内或通过 Tailscale 访问。旧版 HTTP 未加密，存在被窃听的风险。",
 };
+const PUBLIC_HTTP_NOTICE = {
+  en: "This service is exposed to the public Internet over HTTP. The connection is unencrypted and credentials or data may be intercepted.",
+  zh: "此服务通过 HTTP 暴露于公网。连接未加密，登录凭据或数据可能被截获。",
+};
 
 function payload(serviceOverrides = {}) {
   return {
@@ -59,9 +63,63 @@ test("accepts only explicitly acknowledged private legacy HTTP payload URLs", ()
   assert.deepEqual(validatePayload(candidate), candidate);
 });
 
+test("accepts explicitly acknowledged public HTTP payload URLs", () => {
+  const candidate = payload({
+    url: "http://8.8.4.4:8080/",
+    access: "internet",
+    notice: PUBLIC_HTTP_NOTICE,
+  });
+  assert.deepEqual(validatePayload(candidate), candidate);
+});
+
 test("rejects unsafe legacy HTTP payload URLs and incomplete risk notices", () => {
   const candidates = [
     payload({ url: "http://10.20.30.40/" }),
+    payload({
+      url: "http://8.8.4.4/",
+      notice: PUBLIC_HTTP_NOTICE,
+    }),
+    payload({
+      url: "http://8.8.4.4/",
+      access: "internet",
+      notice: LEGACY_HTTP_NOTICE,
+    }),
+    payload({
+      url: "http://example.invalid/",
+      access: "internet",
+      notice: PUBLIC_HTTP_NOTICE,
+    }),
+    payload({
+      url: "http://10.20.30.40/",
+      access: "internet",
+      notice: PUBLIC_HTTP_NOTICE,
+    }),
+    ...[
+      "http://100.64.0.1/",
+      "http://127.0.0.1/",
+      "http://169.254.1.1/",
+      "http://198.18.0.1/",
+      "http://203.0.113.1/",
+      "http://224.0.0.1/",
+      "http://240.0.0.1/",
+      "http://[2001:db8::1]/",
+    ].map((url) =>
+      payload({
+        url,
+        access: "internet",
+        notice: PUBLIC_HTTP_NOTICE,
+      }),
+    ),
+    payload({
+      url: "http://192.0.2.10/",
+      access: "internet",
+      notice: PUBLIC_HTTP_NOTICE,
+    }),
+    payload({
+      url: "http://0300.0250.1.1/",
+      access: "internet",
+      notice: PUBLIC_HTTP_NOTICE,
+    }),
     payload({
       url: "http://10.20.30.40/",
       access: "internet",

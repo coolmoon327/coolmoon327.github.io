@@ -12,6 +12,10 @@ const LEGACY_HTTP_NOTICE = {
   en: 'Only use this legacy HTTP service at home or through Tailscale; traffic is unencrypted.',
   zh: '此旧版 HTTP 服务仅限家庭内网或 Tailscale 使用；流量未加密。',
 };
+const PUBLIC_HTTP_NOTICE = {
+  en: 'This service is exposed to the public Internet over HTTP. The connection is unencrypted and credentials or data may be intercepted.',
+  zh: '此服务通过 HTTP 暴露于公网。连接未加密，登录凭据或数据可能被截获。',
+};
 
 function encodeBase64(value: Uint8Array): string {
   return btoa(String.fromCharCode(...value));
@@ -173,6 +177,24 @@ describe('decryptHomeAccess', () => {
     );
   });
 
+  it('accepts public HTTP only for a canonical public address with an explicit warning', async () => {
+    const publicHttpPayload: HomeAccessPayload = {
+      ...payload,
+      services: [
+        {
+          ...payload.services[0],
+          url: 'http://8.8.4.4:8080/',
+          notice: PUBLIC_HTTP_NOTICE,
+        },
+      ],
+    };
+    const envelope = await encryptPayload(publicHttpPayload);
+
+    await expect(decryptHomeAccess(envelope, TEST_PASSWORD, NOW_MS)).resolves.toEqual(
+      publicHttpPayload,
+    );
+  });
+
   it('uses the same generic error for a wrong password and tampered ciphertext', async () => {
     const envelope = await encryptPayload(payload);
     const tampered = structuredClone(envelope);
@@ -238,6 +260,48 @@ describe('decryptHomeAccess', () => {
         },
       ],
     });
+    const publicHttpWithoutWarningEnvelope = await encryptPayload({
+      ...payload,
+      services: [
+        {
+          ...payload.services[0],
+          url: 'http://8.8.4.4/',
+          notice: LEGACY_HTTP_NOTICE,
+        },
+      ],
+    });
+    const hostnameHttpEnvelope = await encryptPayload({
+      ...payload,
+      services: [
+        {
+          ...payload.services[0],
+          url: 'http://example.test/',
+          notice: PUBLIC_HTTP_NOTICE,
+        },
+      ],
+    });
+    const publicHttpWithoutAccessEnvelope = await encryptPayload({
+      ...payload,
+      services: [
+        {
+          id: payload.services[0].id,
+          url: 'http://8.8.4.4/',
+          label: payload.services[0].label,
+          description: payload.services[0].description,
+          notice: PUBLIC_HTTP_NOTICE,
+        },
+      ],
+    });
+    const privateAddressWithPublicWarningEnvelope = await encryptPayload({
+      ...payload,
+      services: [
+        {
+          ...payload.services[0],
+          url: 'http://10.20.30.40/',
+          notice: PUBLIC_HTTP_NOTICE,
+        },
+      ],
+    });
     const unwarntPrivateHttpEnvelope = await encryptPayload({
       ...payload,
       services: [
@@ -271,6 +335,37 @@ describe('decryptHomeAccess', () => {
     await expect(
       decryptHomeAccess(publicHttpEnvelope, TEST_PASSWORD, NOW_MS),
     ).rejects.toBeInstanceOf(HomeAccessError);
+    await expect(
+      decryptHomeAccess(publicHttpWithoutWarningEnvelope, TEST_PASSWORD, NOW_MS),
+    ).rejects.toBeInstanceOf(HomeAccessError);
+    await expect(
+      decryptHomeAccess(hostnameHttpEnvelope, TEST_PASSWORD, NOW_MS),
+    ).rejects.toBeInstanceOf(HomeAccessError);
+    await expect(
+      decryptHomeAccess(publicHttpWithoutAccessEnvelope, TEST_PASSWORD, NOW_MS),
+    ).rejects.toBeInstanceOf(HomeAccessError);
+    await expect(
+      decryptHomeAccess(privateAddressWithPublicWarningEnvelope, TEST_PASSWORD, NOW_MS),
+    ).rejects.toBeInstanceOf(HomeAccessError);
+    for (const url of [
+      'http://100.64.0.1/',
+      'http://127.0.0.1/',
+      'http://169.254.1.1/',
+      'http://192.0.2.1/',
+      'http://198.18.0.1/',
+      'http://203.0.113.1/',
+      'http://224.0.0.1/',
+      'http://240.0.0.1/',
+      'http://[2001:db8::1]/',
+    ]) {
+      const envelope = await encryptPayload({
+        ...payload,
+        services: [{ ...payload.services[0], url, notice: PUBLIC_HTTP_NOTICE }],
+      });
+      await expect(decryptHomeAccess(envelope, TEST_PASSWORD, NOW_MS)).rejects.toBeInstanceOf(
+        HomeAccessError,
+      );
+    }
     await expect(
       decryptHomeAccess(unwarntPrivateHttpEnvelope, TEST_PASSWORD, NOW_MS),
     ).rejects.toBeInstanceOf(HomeAccessError);

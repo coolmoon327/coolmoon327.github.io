@@ -25,7 +25,7 @@ The plaintext is validated before encryption:
   "services": [
     {
       "id": "private-service-id",
-      "url": "rendered HTTPS URL or restricted legacy private HTTP URL",
+      "url": "rendered HTTPS URL or explicitly warned HTTP URL",
       "label": { "en": "English label", "zh": "中文标签" },
       "description": { "en": "English description", "zh": "中文说明" },
       "access": "internet | home-or-tailnet",
@@ -57,7 +57,7 @@ The public envelope is:
 }
 ```
 
-Unknown fields, duplicate service IDs, unsafe URL schemes, URLs containing credentials, invalid fixed-address ranges, non-public discovery results, invalid bilingual text, excessive lifetimes, and weak KDF parameters are rejected. Plain HTTP is rejected except for the narrowly scoped legacy-private exception below. The default authenticated lifetime is 24 hours and may never exceed 48 hours.
+Unknown fields, duplicate service IDs, unsafe URL schemes, URLs containing credentials, invalid fixed-address ranges, non-public discovery results, invalid bilingual text, excessive lifetimes, and weak KDF parameters are rejected. Plain HTTP is rejected except for the two narrowly scoped and explicitly warned cases below. The default authenticated lifetime is 24 hours and may never exceed 48 hours.
 
 ## Private configuration
 
@@ -72,9 +72,10 @@ chmod 600 .env
 
 Edit `secrets/services.json`. Each enabled service carries its private ID, bilingual label and description, plus exactly one URL locator:
 
-- `urlTemplate` is the existing dynamic-public-address form. It contains exactly one `{publicIPv4}` placeholder and defaults to `access: "internet"`.
+- `urlTemplate` is the dynamic-public-address form. It contains exactly one `{publicIPv4}` placeholder and must resolve directly to that address. HTTPS remains the default. A public HTTP template must explicitly set `access: "internet"` and include the complete bilingual warning described below.
 - `fixedUrl` is for a private-network or Tailnet entry. It must contain no username or password, use a canonical literal IPv4 address in RFC1918 or the CGNAT/Tailscale `100.64.0.0/10` range, and explicitly set `access: "home-or-tailnet"`. HTTPS is the default and strongly preferred. Loopback, hostnames, public addresses, and ambiguous numeric forms are rejected.
-- A legacy `http://` `fixedUrl` is accepted only when the bilingual `notice` explicitly says both that access is restricted to the home network or Tailscale and that legacy HTTP is unencrypted or carries interception risk. Both language variants are validated. This exception never applies to `urlTemplate`; dynamic public entries remain HTTPS-only.
+- A legacy `http://` `fixedUrl` is accepted only when the bilingual `notice` explicitly says both that access is restricted to the home network or Tailscale and that legacy HTTP is unencrypted or carries interception risk. Both language variants are validated.
+- A dynamic `http://` `urlTemplate` is accepted only when `access` is explicitly `internet` and both notice variants state that the service is on the public Internet, uses HTTP, is unencrypted, and may be intercepted. The rendered hostname must remain the canonical, globally routable discovered IPv4 address. This exception records an existing exposure; it does not make that exposure safe.
 
 The fixed form is schematically:
 
@@ -111,6 +112,24 @@ A legacy HTTP entry follows the same private-address rules and must carry the ex
 ```
 
 This exception hides the endpoint and warning inside authenticated ciphertext, but it does not encrypt traffic between the browser and the legacy service. Keep the service's own authentication enabled and migrate it behind private HTTPS when practical.
+
+A public HTTP entry must carry a different, Internet-specific warning:
+
+```json
+{
+  "id": "legacy-public-service",
+  "urlTemplate": "http://{publicIPv4}:8080/",
+  "label": { "en": "Legacy public service", "zh": "旧版公网服务" },
+  "description": { "en": "Existing public entry.", "zh": "现有公网入口。" },
+  "access": "internet",
+  "notice": {
+    "en": "This service is exposed to the public Internet over HTTP. The connection is unencrypted and credentials or data may be intercepted.",
+    "zh": "此服务通过 HTTP 暴露于公网。连接未加密，登录凭据或数据可能被截获。"
+  }
+}
+```
+
+The publisher and browser both require a canonical public IPv4 and the complete warning in each language. Prefer putting these services behind HTTPS; the encrypted directory protects discovery metadata only, not the HTTP session or credentials.
 
 The committed example deliberately contains no real endpoint. Disabled entries are validated but not published.
 

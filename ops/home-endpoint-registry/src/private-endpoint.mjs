@@ -2,9 +2,7 @@ export function isPrivateOrTailnetIPv4(hostname) {
   const octets = hostname.split(".");
   if (
     octets.length !== 4 ||
-    octets.some(
-      (octet) => !/^(?:0|[1-9][0-9]{0,2})$/u.test(octet) || Number(octet) > 255,
-    )
+    octets.some((octet) => !/^(?:0|[1-9][0-9]{0,2})$/u.test(octet) || Number(octet) > 255)
   ) {
     return false;
   }
@@ -51,5 +49,29 @@ export function legacyHttpNoticeIsExplicit(notice) {
     /(?:tailscale|tailnet)/iu.test(chinese) &&
     /http/iu.test(chinese) &&
     /(?:未加密|明文|风险|不安全)/u.test(chinese)
+  );
+}
+
+export function publicHttpNoticeIsExplicit(notice) {
+  if (
+    notice === null ||
+    typeof notice !== "object" ||
+    typeof notice.en !== "string" ||
+    typeof notice.zh !== "string"
+  ) {
+    return false;
+  }
+
+  const english = notice.en.toLowerCase();
+  const chinese = notice.zh;
+  return (
+    /\b(?:internet|public network)\b/u.test(english) &&
+    /\bhttp\b/u.test(english) &&
+    /\b(?:unencrypted|plaintext|cleartext)\b/u.test(english) &&
+    /\b(?:intercept|intercepted|eavesdrop|eavesdropping|man-in-the-middle)\b/u.test(english) &&
+    /(?:公网|互联网|公开网络)/u.test(chinese) &&
+    /http/iu.test(chinese) &&
+    /(?:未加密|明文)/u.test(chinese) &&
+    /(?:截获|窃听|中间人)/u.test(chinese)
   );
 }

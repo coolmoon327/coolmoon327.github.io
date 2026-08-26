@@ -11,6 +11,23 @@ const MAX_DIRECTORY_LIFETIME_MS = 48 * 60 * 60 * 1000;
 const SERVICE_ID_PATTERN = /^[a-z][a-z0-9-]{0,63}$/;
 const ISO_UTC_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
+const NON_PUBLIC_IPV4_RANGES = [
+  ['0.0.0.0', 8],
+  ['10.0.0.0', 8],
+  ['100.64.0.0', 10],
+  ['127.0.0.0', 8],
+  ['169.254.0.0', 16],
+  ['172.16.0.0', 12],
+  ['192.0.0.0', 24],
+  ['192.0.2.0', 24],
+  ['192.168.0.0', 16],
+  ['198.18.0.0', 15],
+  ['198.51.100.0', 24],
+  ['203.0.113.0', 24],
+  ['224.0.0.0', 4],
+  ['240.0.0.0', 4],
+] as const;
+
 type JsonRecord = Record<string, unknown>;
 
 export interface HomeAccessService {
@@ -162,12 +179,44 @@ function isPrivateOrTailnetIPv4(hostname: string): boolean {
   );
 }
 
+function ipv4ToInteger(value: string): number | null {
+  if (!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(value)) return null;
+  const sourceOctets = value.split('.');
+  const octets = sourceOctets.map(Number);
+  if (
+    octets.some((octet) => octet < 0 || octet > 255) ||
+    octets.some((octet, index) => String(octet) !== sourceOctets[index])
+  ) {
+    return null;
+  }
+  return octets.reduce((result, octet) => result * 256 + octet, 0) >>> 0;
+}
+
+function isPublicIPv4(hostname: string): boolean {
+  const value = ipv4ToInteger(hostname);
+  if (value === null) return false;
+  return !NON_PUBLIC_IPV4_RANGES.some(([base, prefixLength]) => {
+    const baseValue = ipv4ToInteger(base);
+    if (baseValue === null) return true;
+    const mask = (0xffffffff << (32 - prefixLength)) >>> 0;
+    return (value & mask) === (baseValue & mask);
+  });
+}
+
 function isCanonicalPrivateHttpUrl(rawUrl: string, url: URL): boolean {
   if (url.protocol !== 'http:' || !rawUrl.startsWith('http://')) return false;
   const authority = rawUrl.slice('http://'.length).split(/[/?#]/, 1)[0];
   const portSeparator = authority.lastIndexOf(':');
   const rawHostname = portSeparator === -1 ? authority : authority.slice(0, portSeparator);
   return rawHostname === url.hostname && isPrivateOrTailnetIPv4(rawHostname);
+}
+
+function isCanonicalPublicHttpUrl(rawUrl: string, url: URL): boolean {
+  if (url.protocol !== 'http:' || !rawUrl.startsWith('http://')) return false;
+  const authority = rawUrl.slice('http://'.length).split(/[/?#]/, 1)[0];
+  const portSeparator = authority.lastIndexOf(':');
+  const rawHostname = portSeparator === -1 ? authority : authority.slice(0, portSeparator);
+  return rawHostname === url.hostname && isPublicIPv4(rawHostname);
 }
 
 function legacyHttpNoticeIsExplicit(notice: LocalizedText): boolean {
@@ -184,6 +233,21 @@ function legacyHttpNoticeIsExplicit(notice: LocalizedText): boolean {
     /(?:tailscale|tailnet)/i.test(chinese) &&
     /http/i.test(chinese) &&
     /(?:未加密|明文|风险|不安全)/.test(chinese)
+  );
+}
+
+function publicHttpNoticeIsExplicit(notice: LocalizedText): boolean {
+  const english = notice.en.toLowerCase();
+  const chinese = notice.zh;
+  return (
+    /\b(?:internet|public network)\b/.test(english) &&
+    /\bhttp\b/.test(english) &&
+    /\b(?:unencrypted|plaintext|cleartext)\b/.test(english) &&
+    /\b(?:intercept|intercepted|eavesdrop|eavesdropping|man-in-the-middle)\b/.test(english) &&
+    /(?:公网|互联网|公开网络)/.test(chinese) &&
+    /http/i.test(chinese) &&
+    /(?:未加密|明文)/.test(chinese) &&
+    /(?:截获|窃听|中间人)/.test(chinese)
   );
 }
 
@@ -248,10 +312,14 @@ function parsePayload(value: unknown, nowMs: number): HomeAccessPayload {
     if ((notice.en.trim().length === 0) !== (notice.zh.trim().length === 0)) fail();
 
     const isLegacyPrivateHttp = isCanonicalPrivateHttpUrl(candidate.url, url);
+    const isWarnedPublicHttp =
+      isCanonicalPublicHttpUrl(candidate.url, url) &&
+      candidate.access === 'internet' &&
+      publicHttpNoticeIsExplicit(notice);
     if (
       url.username.length > 0 ||
       url.password.length > 0 ||
-      (url.protocol !== 'https:' && !isLegacyPrivateHttp) ||
+      (url.protocol !== 'https:' && !isLegacyPrivateHttp && !isWarnedPublicHttp) ||
       (isLegacyPrivateHttp && (access !== 'home-or-tailnet' || !legacyHttpNoticeIsExplicit(notice)))
     ) {
       fail();

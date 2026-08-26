@@ -14,6 +14,10 @@ const LEGACY_HTTP_NOTICE = {
   en: "Use only on the home network or through Tailscale. Legacy HTTP is unencrypted and carries interception risk.",
   zh: "仅可在家中网络内或通过 Tailscale 访问。旧版 HTTP 未加密，存在被窃听的风险。",
 };
+const PUBLIC_HTTP_NOTICE = {
+  en: "This service is exposed to the public Internet over HTTP. The connection is unencrypted and credentials or data may be intercepted.",
+  zh: "此服务通过 HTTP 暴露于公网。连接未加密，登录凭据或数据可能被截获。",
+};
 
 function service(overrides = {}) {
   return {
@@ -119,6 +123,73 @@ test("renders explicitly acknowledged legacy HTTP only for private fixed service
       notice: LEGACY_HTTP_NOTICE,
     },
   ]);
+});
+
+test("renders public HTTP templates only with an explicit bilingual Internet risk notice", () => {
+  const publicHttpService = service({
+    id: "public-http-dashboard",
+    urlTemplate: "http://{publicIPv4}:8080/",
+    access: "internet",
+    notice: PUBLIC_HTTP_NOTICE,
+  });
+  const config = validateServiceConfig({ version: 1, services: [publicHttpService] });
+
+  assert.deepEqual(renderServices(config, PUBLIC_TEST_ADDRESS), [
+    {
+      id: "public-http-dashboard",
+      url: `http://${PUBLIC_TEST_ADDRESS}:8080/`,
+      label: { en: "Owner dashboard", zh: "个人控制台" },
+      description: { en: "Private test entry.", zh: "私有测试入口。" },
+      access: "internet",
+      notice: PUBLIC_HTTP_NOTICE,
+    },
+  ]);
+});
+
+test("rejects public HTTP templates without a complete bilingual Internet risk notice", () => {
+  for (const candidate of [
+    service({ urlTemplate: "http://{publicIPv4}:8080/" }),
+    service({ urlTemplate: "http://{publicIPv4}:8080/", notice: PUBLIC_HTTP_NOTICE }),
+    service({
+      urlTemplate: "http://{publicIPv4}:8080/",
+      access: "home-or-tailnet",
+      notice: PUBLIC_HTTP_NOTICE,
+    }),
+    service({
+      urlTemplate: "http://{publicIPv4}:8080/",
+      access: "internet",
+      notice: LEGACY_HTTP_NOTICE,
+    }),
+    service({
+      urlTemplate: "http://{publicIPv4}:8080/",
+      access: "internet",
+      notice: {
+        en: "This public Internet service uses HTTP.",
+        zh: "此服务通过 HTTP 暴露于公网。",
+      },
+    }),
+  ]) {
+    assert.throws(() => validateServiceConfig({ version: 1, services: [candidate] }), {
+      code: "INVALID_SERVICE_CONFIG",
+    });
+  }
+});
+
+test("rejects rendering dynamic services with non-public discovered addresses", () => {
+  const config = validateServiceConfig({ version: 1, services: [service({ access: "internet" })] });
+  for (const address of [
+    "10.0.0.1",
+    "100.64.0.1",
+    "127.0.0.1",
+    "169.254.1.1",
+    "192.0.2.1",
+    "198.18.0.1",
+    "203.0.113.1",
+    "224.0.0.1",
+    "240.0.0.1",
+  ]) {
+    assert.throws(() => renderServices(config, address), { code: "INVALID_SERVICE_CONFIG" });
+  }
 });
 
 test("rejects legacy HTTP without an explicit bilingual scope and risk notice", () => {
