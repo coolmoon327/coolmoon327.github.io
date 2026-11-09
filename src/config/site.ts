@@ -338,6 +338,26 @@ export const site = {
         {
           year: '2026',
           title:
+            'Logic-Guided Adaptive Deception for Resilient IoT Communications Against Intelligent Reactive Jamming',
+          type: 'IEEE WF-IoT · Accepted',
+          description:
+            'Studies logic-guided adaptive deception that helps IoT links remain resilient when facing intelligent reactive jammers.',
+          href: '',
+          featured: true,
+        },
+        {
+          year: '2026',
+          title:
+            'Reinforcement Learning-Based Resource-Efficient Device Association in Fixed Hybrid QKD-CRKG Networks',
+          type: 'IEEE WF-IoT · Accepted',
+          description:
+            'Applies reinforcement learning to device association in fixed hybrid QKD-CRKG networks, targeting resource-efficient connectivity.',
+          href: '',
+          featured: true,
+        },
+        {
+          year: '2026',
+          title:
             'Energy-Efficient Online Scheduling for Wireless Powered Mobile Edge Computing Networks',
           type: 'arXiv preprint',
           description:
@@ -550,6 +570,26 @@ export const site = {
             'Semantic Prediction Driven Resilience in SAGSIN Scenario under Adversarial Jamming',
           type: 'IEEE ICMLCN · 已录用',
           description: '面向对抗性干扰，研究空天地海一体化网络中的语义预测与韧性通信。',
+          href: '',
+          featured: true,
+        },
+        {
+          year: '2026',
+          title:
+            'Logic-Guided Adaptive Deception for Resilient IoT Communications Against Intelligent Reactive Jamming',
+          type: 'IEEE WF-IoT · 已录用',
+          description:
+            '研究逻辑引导的自适应欺骗策略，帮助物联网链路在面对智能反应式干扰时保持韧性。',
+          href: '',
+          featured: true,
+        },
+        {
+          year: '2026',
+          title:
+            'Reinforcement Learning-Based Resource-Efficient Device Association in Fixed Hybrid QKD-CRKG Networks',
+          type: 'IEEE WF-IoT · 已录用',
+          description:
+            '面向固定式 QKD 与 CRKG 混合组网，研究资源高效的设备关联问题，并采用强化学习进行求解。',
           href: '',
           featured: true,
         },
