@@ -7,6 +7,7 @@
   "translationKey": "news-20260803-merouane-ai-native-wireless",
   "generated": true,
   "date": "2026-08-03",
+  "lastmod": "2026-12-08",
   "coverageStart": "2025-02-28",
   "coverageEnd": "2026-03-02",
   "module": "interests",

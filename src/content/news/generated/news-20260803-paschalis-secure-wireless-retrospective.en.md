@@ -7,6 +7,7 @@
   "translationKey": "news-20260803-paschalis-secure-wireless-retrospective",
   "generated": true,
   "date": "2026-08-03",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-11-17",
   "coverageEnd": "2026-06-04",
   "module": "advisors",

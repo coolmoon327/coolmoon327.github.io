@@ -11,6 +11,7 @@ translationKey: "post-382d4fc361a75c6a"
 generated: true
 draft: false
 math: true
+interactiveGames: ["resource"]
 ---
 
 A composite cloud service is often a workflow rather than one endpoint. Each stage may have several functionally equivalent providers, deployed in different locations and offering different latency, cost, capacity, availability, or reputation. The system must choose one candidate per stage while satisfying an SLA across the **whole path**.
@@ -109,6 +110,23 @@ The repository establishes the system roles and deployment concept; it does not 
 8. Test stale telemetry, unavailable services, and correlated failures.
 
 The central lesson is broader than one search algorithm: a composition method is only as strong as its workflow model, QoS aggregation, feasibility rules, and evidence. Heuristics can search a large space efficiently, but they cannot repair an ambiguous objective or an invalid SLA model.
+
+
+## Interactive labs
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">Interactive Lab · Cooperative Resource Orchestration</span>
+      <strong class="post-game-embed__title">OpenRaaS Mesh</strong>
+      <p class="post-game-embed__hint">Rotate the network nodes until compute, file-storage, and image-layer resources all reach the coordinator, turning the OpenRaaS path into a hands-on puzzle.</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/resource/?lang=en" target="_blank" rel="noopener noreferrer">Open standalone ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="resource" height="540" lang="en" label="OpenRaaS Mesh" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## Further reading
 

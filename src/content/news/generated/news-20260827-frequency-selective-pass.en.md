@@ -7,6 +7,7 @@
   "translationKey": "news-20260827-frequency-selective-pass",
   "generated": true,
   "date": "2026-08-27",
+  "lastmod": "2026-12-08",
   "coverageStart": "2026-08-21",
   "coverageEnd": "2026-08-21",
   "module": "interests",
@@ -25,25 +26,24 @@
 }
 ---
 
-Pinching-antenna systems are often attractive because a long dielectric waveguide can bring radiating points closer to users. The same large physical aperture, however, creates different guided-wave delays before signals reach those points. A new public preprint asks when those delays become too important for a frequency-flat channel model to ignore.
+A major appeal of pinching-antenna systems (PASS) is using a long dielectric waveguide to bring radiating elements right next to users, slashing free-space path loss. Yet that same physical aperture introduces differential guided-wave propagation delays across segments. Once both the waveguide aperture and signal bandwidth grow large, those delay differences break the standard narrowband, frequency-flat channel assumption. In this preprint, Chongjun Ouyang, Hao Jiang, Zhiguo Ding, and Robert Schober model the resulting frequency selectivity and quantify how badly flat-channel approximations can mislead system design.
 
-## Aperture creates a delay-spread problem
+## A Toeplitz frequency-selective channel for segmented waveguides
 
-The paper studies an uplink with a segmented dielectric waveguide and one active pinching antenna per segment. Signals arriving through different waveguide-assisted paths experience different propagation delays. The authors retain those delays and derive a Toeplitz block representation for the resulting frequency-selective channel.
+Studying an uplink with a segmented dielectric waveguide and one active pinching antenna per segment, the authors retain the differential propagation delays across waveguide-assisted paths and cast the wideband channel into a **Toeplitz block representation**. This changes what antenna placement optimizes: aligning carrier phases suffices in a narrowband approximation, but over wideband channels, delay spread across the aperture shapes the frequency response and must be accounted for directly.
 
-That modeling choice changes the interpretation of antenna placement. Aligning carrier phases can improve a narrowband approximation while still leaving a wideband waveform exposed to delay spread across the aperture.
+## Scaling laws for frequency-flat rate overestimation
 
-## Frequency-flat estimates can be optimistic
+Under infinite-blocklength transmission, the paper derives single-user achievable rates and multiuser sum-rates under both joint and parallel decoding. For carrier-phase-aligned single-user transmission, the frequency-flat model strictly overestimates the true frequency-selective rate, following two distinct scaling regimes:
 
-For infinite-blocklength transmission, the work characterizes a single-user rate and multiuser sum-rates under joint and parallel decoding. In the carrier-phase-aligned single-user case, the frequency-flat model overestimates the rate computed with the frequency-selective model.
+- **Small delay spread:** The rate overestimation grows approximately **quadratically** with delay spread.
+- **Large-aperture regime:** A lower bound on overestimation grows at least **double logarithmically** with aperture (or equivalently with delay spread).
 
-The abstract reports two scaling observations. For small delay spread, the overestimation grows approximately quadratically. In the large-aperture regime, a lower bound grows at least double logarithmically with aperture, or equivalently with delay spread. The paper also extends the analysis to finite blocklength using cyclic-prefix single-carrier frequency-domain equalization.
+The authors further extend the framework to finite-blocklength transmission via cyclic-prefix single-carrier frequency-domain equalization (CP-SC-FDE), linking the channel model to practical short-packet links.
 
-## Placement should depend on bandwidth as well as geometry
+## Bandwidth- and aperture-aware placement
 
-An element-wise optimization method chooses pinching-antenna positions using the frequency-selective model. The reported analytical results indicate that frequency-selective-aware placement improves achievable rate relative to placement based on the frequency-flat approximation, especially for large bandwidths and apertures.
-
-The limitation is equally important: these conclusions follow from the stated channel and transmission models. Measurement campaigns are still needed to determine how much modeled delay spread, waveguide loss, coupling, synchronization error, and hardware response interact in a physical deployment.
+Using the frequency-selective model, the paper introduces an element-wise pinching-antenna placement algorithm. Analytical evaluations show consistent rate gains over placement optimized under a frequency-flat approximation, with the largest margins emerging at wide bandwidths and large apertures. Because the work is analytical, experimental measurements are still needed to see how waveguide attenuation, pinching coupling efficiency, synchronization error, and RF hardware frequency response interact with modeled delay spread in physical deployments.
 
 ## Research notes
 
@@ -53,8 +53,8 @@ The limitation is equally important: these conclusions follow from the stated ch
 >
 > Status: Public preprint record dated 21 August 2026.
 >
-> What the public evidence establishes: The work models waveguide-aperture delay spread, quantifies frequency-flat rate overestimation, and proposes frequency-selective-aware pinching-antenna placement for infinite- and finite-blocklength regimes.
+> Core contribution: Derives a Toeplitz block frequency-selective channel model capturing differential waveguide delays in large PASS apertures, establishes quadratic and double-logarithmic scaling bounds on frequency-flat rate overestimation across infinite- and finite-blocklength (CP-SC-FDE) regimes, and proposes frequency-selective-aware element-wise placement.
 >
-> Limits: The available record is analytical; it does not establish the size of these effects in a particular measured hardware deployment.
+> Limits: Results are analytical under the stated channel and transmission models and do not yet quantify hardware-level waveguide loss, coupling, synchronization error, or measured RF response.
 >
 > [Primary record](https://arxiv.org/abs/2608.21020)

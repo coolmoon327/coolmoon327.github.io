@@ -7,6 +7,7 @@
   "translationKey": "news-20260904-movable-near-field-beam-training",
   "generated": true,
   "date": "2026-09-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2026-09-03",
   "coverageEnd": "2026-09-03",
   "module": "fields",
@@ -25,27 +26,27 @@
 }
 ---
 
-Large apertures and higher carrier frequencies push more users into the radiative near field. In that regime, a beam must focus not only toward an angle but also at a distance. A conventional exhaustive search across both dimensions can make channel acquisition prohibitively expensive.
+As antenna arrays grow electrically larger and carrier frequencies push deeper into millimeter-wave and sub-terahertz bands, wireless beams stop behaving like distant flashlights and start behaving like camera lenses. In the radiative near field, aiming in the right direction is no longer enough: energy must also converge at the right focal depth. Sweeping exhaustively across every angle–distance pair quickly consumes the training budget before useful data transmission can even begin.
 
-A new public research record asks whether antenna position itself can simplify this search. It combines movable antenna elements with hierarchical beam training so that the system narrows the angle–distance region in stages rather than probing every candidate focus directly.
+In this work, Meihui Liu and colleagues turn antenna geometry itself into part of the search algorithm. By pairing movable antenna elements with hierarchical beam training, the transmitter narrows down the target angle–distance region stage by stage—much like framing a wide shot before zooming in—rather than probing every candidate focus on a dense two-dimensional grid.
 
-## Near-field focusing adds a range dimension
+## Spherical wavefronts couple angle and range
 
-Far-field beam training often organizes codewords primarily by direction. Spherical-wave propagation changes that geometry: two users at the same angle but different ranges can require different phase profiles. The search space therefore expands from a directional grid to a joint angle–distance grid.
+Classical far-field beam training rests on the plane-wave approximation: wavefronts arrive flat across the array, phase progresses linearly from element to element, and a one-dimensional angular codebook suffices. Inside the radiative near field, spherical wavefront curvature introduces a non-negligible nonlinear phase variation across the aperture that tightly couples bearing and propagation distance.
 
-The paper treats this as both a codebook and an aperture-design problem. Reconfiguring antenna locations exposes different spatial samples of the channel and changes how sharply energy can be focused within the target region.
+That geometric shift breaks one-dimensional search. Two users standing along the exact same azimuth but at different ranges present distinct phase signatures across the array; a beam aimed accurately in angle still loses gain if it focuses at the wrong depth. Channel acquisition therefore expands from a directional sweep to a joint angle–distance grid. Rather than treating the physical aperture as fixed and fighting this expansion purely through complex beamforming weights, the authors formulate a joint codebook and aperture-reconfiguration problem—using element placement to reshape both spatial channel sampling and focal sharpness.
 
-## A hierarchy moves from broad regions to narrow focuses
+## Hierarchical focusing with movable-aperture degrees of freedom
 
-The proposed codebook forms focused beams over successively smaller angle–distance regions. Each stage preserves gain inside its target region while suppressing leakage into regions assigned to other codewords. Measurements at one level determine which subset should be examined next.
+A hierarchical codebook prunes the two-dimensional search tree from coarse to fine. Each tier partitions the angle–distance plane into progressively smaller patches: upper layers illuminate broad regions, and their received power measurements select which child subset warrants closer inspection at the next stage.
 
-Movable antenna positions provide an additional degree of freedom when constructing these beams. Rather than keeping the aperture fixed and changing only complex weights, the design can choose spatial locations that improve discrimination between neighboring regions.
+The main design tension in any hierarchical scheme is beam shaping. Every codeword must sustain high, reasonably uniform gain across its assigned patch while suppressing sidelobe leakage into neighboring patches; otherwise, a noisy decision at an upper tier steers the search down the wrong branch. Fixed-position arrays can only adjust complex excitation weights over a static geometry, which limits how cleanly they can balance wide coarse-layer coverage against tight fine-layer focusing. Movable antennas introduce an extra spatial degree of freedom: co-optimizing element coordinates alongside beamforming weights lets the array adjust its effective aperture distribution and phase baselines, sharpening discrimination between adjacent angle–distance regions.
 
-## Reduced overhead still depends on physical control
+## Fewer RF probes meet physical actuation limits
 
-The public abstract reports simulation gains over a conventional fixed-position antenna system and a far-field beam-training method. It does not give a universal overhead reduction or guarantee the same ordering for every aperture, channel, and mobility pattern.
+In simulation, the movable-antenna hierarchical framework outperforms both conventional fixed-position arrays and far-field beam-training baselines. As with most near-field schemes, however, the exact training-overhead savings depend on aperture size, operating frequency, channel sparsity, and mobility rather than collapsing into a single universal reduction factor.
 
-Physical deployment adds constraints absent from an ideal reconfigurable array: position-control time, calibration drift, element coupling, mechanical resolution, blockage, and channel change during the hierarchy. These factors determine whether fewer probes translate into lower end-to-end acquisition time.
+Just as importantly, cutting the number of RF pilot probes does not automatically guarantee faster end-to-end channel acquisition. Repositioning physical elements between hierarchical stages introduces electromechanical actuation latency, finite step resolution, and potential phase-calibration drift. Changing inter-element spacing also alters mutual coupling across the array, while blockage or user motion can cause the channel to evolve before the multi-stage search finishes. Whether fewer probes translate into shorter wall-clock acquisition time ultimately depends on how fast and how accurately the physical array can settle relative to the channel coherence time.
 
 ## Research notes
 
@@ -53,10 +54,10 @@ Physical deployment adds constraints absent from an ideal reconfigurable array: 
 >
 > Authors: Meihui Liu, Qian Zhang, Xuejun Cheng, Yuhui Jiao, Yunxiao Li, and Ju Liu.
 >
-> Status: Public arXiv record dated 3 September 2026.
+> Status: Public arXiv preprint record dated 3 September 2026.
 >
-> What the public evidence establishes: The work designs movable-antenna-assisted hierarchical beam training and a focused-beam codebook for joint angle–distance channel acquisition, with simulation comparisons against fixed-position and far-field baselines.
+> Scope of public evidence: The paper formulates movable-antenna-assisted hierarchical beam training and focused-beam codebook design for joint angle–distance channel acquisition, benchmarked in simulation against fixed-position and far-field baselines.
 >
-> Limits: The public evidence does not establish measured-hardware behavior, mechanical control overhead, or robustness to calibration, coupling, blockage, and time-varying channels.
+> Boundaries and limits: The public record does not include over-the-air hardware measurements or actuation-overhead modeling, nor does it establish robustness under calibration drift, mutual coupling, blockage, or fast time-varying channels.
 >
 > [Primary record](https://arxiv.org/abs/2609.03776)

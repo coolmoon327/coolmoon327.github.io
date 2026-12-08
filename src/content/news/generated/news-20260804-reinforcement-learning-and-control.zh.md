@@ -7,6 +7,7 @@
   "translationKey": "news-20260804-reinforcement-learning-and-control",
   "generated": true,
   "date": "2026-08-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-01-30",
   "coverageEnd": "2025-04-02",
   "module": "fields",

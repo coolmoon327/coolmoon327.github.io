@@ -7,6 +7,7 @@
   "translationKey": "news-20260803-shahzad-anti-jamming-retrospective",
   "generated": true,
   "date": "2026-08-03",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-11-17",
   "coverageEnd": "2026-06-04",
   "module": "interests",
@@ -51,19 +52,16 @@
   "archived": false
 }
 ---
-## An intelligent defender creates a new kind of target
 
-Muhammad Shahzad Arif’s recent anti-jamming work asks what happens when the attacker stops being a fixed source of interference and starts studying the defender. A reinforcement-learning radio changes channels or operating modes from experience, but those decisions also reveal a policy. The three studies follow that attack surface from black-box behavioral exploitation, through manipulation of the learning signal, to the surprising effects of imperfect sensing.
+Reinforcement-learning anti-jamming radios adapt channels and modes from experience, yet those observable reactions expose a new attack surface to an adaptive adversary. Across three studies, Muhammad Shahzad Arif and coauthors stress-test learned wireless defenses along three distinct fronts: black-box behavioral exploitation, reward manipulation, and imperfect attacker sensing.
 
-[Outsmarting the Smart](https://doi.org/10.1109/JSAC.2026.3700139) starts with an adversary that has black-box access rather than the victim’s internal model. Interaction-driven and optimization-driven reactive jammers adapt to observed behavior and can push the learned anti-jamming link toward suboptimal operation. The public abstract also reports lower power consumption than conventional reactive jamming. A defender does not need to expose its parameters to leak useful information; repeated actions can be enough.
+## Black-box probing, baited rewards, and accidental randomization
 
-## Attacking what the agent believes
+- **Black-box exploitation (JSAC):** [Outsmarting the Smart](https://doi.org/10.1109/JSAC.2026.3700139) shows that interaction- and optimization-driven reactive jammers need no access to victim weights—repeated observable behavior alone suffices to steer learned links into suboptimal regimes at lower power than conventional reactive jamming.
+- **Corrupting learned experience (PIMRC):** [Bait Tactics](https://doi.org/10.1109/PIMRC62392.2025.11275524) targets a deep-RL cognitive radio equipped with backscatter and energy harvesting by manipulating state transitions and reward variance, cutting simulated victim throughput by up to **72%** while saving up to **67%** jammer power relative to standard reactive jamming.
+- **Imperfect sensing as unintended diversity (MECOM):** The [hardware-impairments study](https://doi.org/10.1109/MECOM61498.2024.10881377) surfaces a counterintuitive twist—false alarms and missed detections randomize an attacker’s pattern, making an imperfect jammer harder for an RL defender to track and potentially more disruptive at equal power than an idealized jammer.
 
-[Bait Tactics](https://doi.org/10.1109/PIMRC62392.2025.11275524) targets the agent’s perceived state transitions and reward variance. The victim is a deep-RL cognitive radio that can exploit jamming energy through backscatter and harvesting, so the attacker must influence both communication and learning. In the reported simulation, victim throughput falls by as much as 72%, while the jammer uses as much as 67% less power than standard reactive jamming. These are scenario-specific values, but they demonstrate that misleading experience can be more efficient than simply transmitting more interference.
-
-The hardware-impairment paper then asks whether a jammer becomes harmless when its sensing is inaccurate. False alarms and missed detections do weaken its observation, yet they also randomize the interference pattern. Under the evaluated model, that randomness can make the jammer more disruptive to an RL defender than an idealized jammer using the same resources. An error on the attacking side can therefore act like an unintended form of adversarial diversity.
-
-Together, the studies shift anti-jamming evaluation away from a contest against one fixed baseline. A credible learned defense should be tested against adaptive behavior, corrupted feedback, and uncertainty in the attacker itself. The current evidence is numerical and tied to specific learning and sensing models, so it does not establish universal attack success. It does, however, define a much harder and more realistic evaluation agenda.
+Together, these numerical benchmarks shift anti-jamming evaluation beyond static baselines toward adaptive, feedback-corrupting, and stochastic adversaries, setting a stricter agenda ahead of over-the-air validation.
 
 ## Research notes
 
@@ -72,18 +70,18 @@ Together, the studies shift anti-jamming evaluation away from a contest against 
 > - **Authors:** Muhammad Shahzad Arif, Yuhang Shen, Sami Muhaidat, Paschalis C. Sofotasios
 > - **Status:** Published journal article
 > - **Primary source:** [IEEE Journal on Selected Areas in Communications](https://doi.org/10.1109/JSAC.2026.3700139)
-> **Evidence note:** The public abstract does not quantify every claim; validation is numerical benchmarking rather than an over-the-air deployment.
+> **Evidence note:** Public abstract does not quantify every claim; validation is numerical benchmarking rather than over-the-air deployment.
 >
 > ### Bait Tactics: Misleading DRL-Based Cognitive Anti-Jamming Communications via Adversarial Learning
 >
 > - **Authors:** Muhammad Shahzad Arif, Sami Muhaidat, Paschalis C. Sofotasios
 > - **Status:** Published conference paper
 > - **Primary source:** [IEEE PIMRC](https://doi.org/10.1109/PIMRC62392.2025.11275524)
-> **Evidence note:** The 72% throughput loss and 67% jammer-power saving are specific to the reported simulation scenario.
+> **Evidence note:** The 72% throughput loss and 67% jammer-power saving apply to the paper’s reported simulation scenario.
 >
 > ### Performance of AI-Empowered Anti-Jamming Communications under Hardware Impairments
 >
 > - **Authors:** Muhammad Shahzad Arif, Sami Muhaidat, Antonios Argyriou, Paschalis C. Sofotasios
 > - **Status:** Published conference paper
 > - **Primary source:** [IEEE MECOM](https://doi.org/10.1109/MECOM61498.2024.10881377)
-> **Evidence note:** The conclusion follows from the evaluated sensing-error and learning model and does not cover every radio impairment or waveform.
+> **Evidence note:** Findings follow from the evaluated sensing-error and learning model and do not span every radio impairment or waveform.

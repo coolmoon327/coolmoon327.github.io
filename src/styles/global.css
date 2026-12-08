@@ -1364,6 +1364,77 @@
   }
 }
 
+/* ─── Embedded interactive game labs inside blog posts ───────────────────── */
+
+.article-prose .post-game-embed {
+  margin: 2.25rem 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--global-theme-color) 32%, var(--global-divider-color));
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--global-theme-color) 4%, var(--global-card-bg-color));
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+}
+
+.article-prose .post-game-embed figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  background: var(--global-card-bg-color);
+}
+
+.article-prose .post-game-embed__kicker {
+  display: block;
+  color: var(--global-theme-color);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.article-prose .post-game-embed__title {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--global-text-color);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.article-prose .post-game-embed__hint {
+  margin: 0.25rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.article-prose .post-game-embed__link {
+  flex: 0 0 auto;
+  color: var(--global-theme-color);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.article-prose .post-game-embed__link:hover {
+  text-decoration: underline;
+}
+
+.article-prose .post-game-embed__stage {
+  padding: 0.85rem;
+}
+
+.article-prose .post-game-embed pocket-game {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 /* ─── Shiki dual-theme dark mode ─────────────────────────────────────────── */
 /* Shiki embeds light colors as inline styles and dark colors as CSS vars.   */
 /* This maps our [data-theme='dark'] toggle to those variables.              */

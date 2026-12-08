@@ -11,6 +11,7 @@ translationKey: "post-382d4fc361a75c6a"
 generated: true
 draft: false
 math: true
+interactiveGames: ["resource"]
 ---
 
 复合云服务通常由一条工作流完成，而不是由单个服务端点独立完成。工作流的每个阶段都可能有多个功能等价的服务，它们分布在不同地域，在时延、成本、容量、可用性和信誉等方面各有差异。系统需要为每个阶段选择一个候选，同时保证整条工作流满足 SLA。
@@ -109,6 +110,23 @@ Skyline 可以剔除明显较差的候选，也可以为后续搜索提供质量
 8. 测试遥测过期、服务不可用和相关故障等情况。
 
 服务组合的质量不只取决于搜索算法，还取决于工作流模型、QoS 聚合方式、可行性规则和实验依据。启发式方法能够提高大规模组合空间的搜索效率，却无法弥补含糊的目标定义或错误的 SLA 模型。
+
+
+## 互动实验
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">互动实验 · 异构资源协同编排</span>
+      <strong class="post-game-embed__title">OpenRaaS 组网（OpenRaaS Mesh）</strong>
+      <p class="post-game-embed__hint">点击旋转网络节点，让计算、文件存储与镜像资源全部接入协调器，直观体会多角色服务路径的协同连通。</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/resource/?lang=zh-CN" target="_blank" rel="noopener noreferrer">单独打开 ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="resource" height="540" lang="zh-CN" label="OpenRaaS 组网交互实验" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## 延伸阅读
 

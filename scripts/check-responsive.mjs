@@ -62,11 +62,11 @@ async function addRepresentativeNewsDetails() {
 }
 
 const inlineGamesByRoute = {
-  '/': ['movable', 'pinching'],
+  // '/': ['movable', 'pinching'],
   '/research/': ['secrecy'],
   '/research/openraas-thesis/': ['resource'],
   '/publications/': ['qpath'],
-  '/zh/': ['movable', 'pinching'],
+  // '/zh/': ['movable', 'pinching'],
   '/zh/research/': ['secrecy'],
   '/zh/research/openraas-thesis/': ['resource'],
   '/zh/publications/': ['qpath'],

@@ -7,6 +7,7 @@
   "translationKey": "news-20260804-zhiguo-energy-aware-multiple-access",
   "generated": true,
   "date": "2026-08-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-03-05",
   "coverageEnd": "2025-06-03",
   "module": "advisors",

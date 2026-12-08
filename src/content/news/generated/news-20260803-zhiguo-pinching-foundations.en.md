@@ -7,6 +7,7 @@
   "translationKey": "news-20260803-zhiguo-pinching-foundations",
   "generated": true,
   "date": "2026-08-03",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-12-03",
   "coverageEnd": "2025-07-17",
   "module": "advisors",
@@ -47,19 +48,14 @@
   "archived": false
 }
 ---
-## Building a research line from first principles
 
-The early pinching-antenna work of Prof. Zhiguo Ding illustrates how a new hardware idea can be developed into a research program. The sequence matters. Before optimizing a device, the communication model has to say what a pinch radiates and how several pinches interact. Before claiming adaptive placement, one has to identify the structure of a good location. Before discussing secure transmission, the model has to explain which spatial controls distinguish a legitimate receiver from an eavesdropper.
+Turning a novel RF concept into a rigorous research program requires three sequential building blocks: an analytical system model, interpretable optimization structure, and proof that its degrees of freedom serve concrete network objectives. Prof. Zhiguo Ding’s three foundational pinching-antenna papers trace that arc from first principles.
 
-The first paper treats dielectric particles on a waveguide as reconfigurable radiating points. For one waveguide, location changes line-of-sight geometry and path loss. Multiple pinches sharing a feed motivate NOMA, while multiple waveguides connect the system to a MISO interference channel with stated achievability conditions. This step gives the research line its common language: waveguide propagation, shared excitation, and position-dependent radiation.
+## System abstraction, closed-form placement, and secrecy control
 
-## Turning the model into an interpretable design
+In [Flexible-Antenna Systems: A Pinching-Antenna Perspective](https://doi.org/10.1109/TCOMM.2025.3555866), dielectric pinches along a waveguide are modeled as reconfigurable radiating points: single-waveguide placement governs line-of-sight path loss, multiple pinches on a shared feed naturally motivate NOMA, and multi-waveguide setups map onto MISO interference channels—giving the field its shared analytical vocabulary.
 
-The placement paper then asks which of those locations should be used. Rather than relying only on numerical optimization, it derives closed-form antenna-placement rules for several OMA and NOMA objectives. Fairness-oriented OMA chooses a location that benefits the user set under the stated model; at high SNR, greedy OMA and fairness-oriented NOMA tend toward the user closest to the waveguide. The formulas make the tradeoff visible and provide a reference against which more elaborate algorithms can later be judged.
-
-The security letter adds a new objective without discarding that structure. Amplitude control is used to reinforce the intended link, phase alignment to suppress the eavesdropper, and a coalition game to activate a subset of discrete pre-installed pinching points. Shapley values and marginal contributions then describe how individual antennas support the coalition. Simulated secrecy-rate gains show that placement can become a security resource, not merely a coverage tool.
-
-Viewed as a research trajectory, the contribution is the progression from abstraction to design rule to application. Prof. Zhiguo Ding’s papers establish analytical handles that make later hardware and network studies easier to interpret. They do not yet settle coupling loss, acquisition overhead, control latency, or real adversarial behavior, but they define the questions a convincing prototype will have to answer.
+[Analytical Optimization for Antenna Placement](https://arxiv.org/abs/2507.13307) then derives closed-form placement rules across OMA and NOMA objectives rather than leaving location choice to black-box search: fairness-oriented OMA balances across users, while at high SNR greedy OMA and fairness-oriented NOMA converge toward the user nearest the waveguide. Finally, [Pinching-Antenna Systems for Physical Layer Security](https://doi.org/10.1109/LWC.2025.3624885) turns geometry into a secrecy lever—pairing amplitude reinforcement, eavesdropper phase nulling, and coalition-game activation with Shapley-value attribution over discrete pre-installed points. Together, these papers build the analytical baseline while leaving coupling loss, channel acquisition, actuation latency, and physical hardware tests as the decisive next gates.
 
 ## Research notes
 

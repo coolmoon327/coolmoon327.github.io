@@ -7,6 +7,7 @@ import {
   type NewsLocale,
   newsRoute,
 } from '@utils/news';
+import { readingTime as calcReadingTime } from '@utils/reading-time';
 
 import NewsCover from './NewsCover.astro';
 
@@ -28,6 +29,8 @@ const keywords = canonicalNewsKeywords(entry);
 const visibleAuthors = authors.slice(0, 3);
 const remainingAuthors = authors.length - visibleAuthors.length;
 const moreAuthors = page.moreAuthors.replace('{count}', String(remainingAuthors));
+const rt = entry.body ? calcReadingTime(entry.body, site.blog.wordsPerMinute) : 1;
+const hasInteractive = (entry.data.interactiveGames?.length ?? 0) > 0;
 ---
 
 <article class="news-card">
@@ -40,7 +43,11 @@ const moreAuthors = page.moreAuthors.replace('{count}', String(remainingAuthors)
     <div class="news-card__body">
       <p class="news-card__eyebrow">
         <span>{page.modules[entry.data.module]}</span>
-        <time datetime={entry.data.date.toISOString()}>{formattedDate}</time>
+        <span class="news-card__time">
+          <time datetime={entry.data.date.toISOString()}>{formattedDate}</time>
+          <span aria-hidden="true">·</span>
+          <span>{rt} {page.readTimeLabel}</span>
+        </span>
       </p>
       <h2>{entry.data.title}</h2>
       <p class="news-card__description">{entry.data.description}</p>
@@ -48,6 +55,7 @@ const moreAuthors = page.moreAuthors.replace('{count}', String(remainingAuthors)
         {visibleAuthors.join(', ')}{remainingAuthors > 0 && <span> · {moreAuthors}</span>}
       </p>
       <ul class="news-card__keywords" aria-label={page.keywordsLabel}>
+        {hasInteractive && <li class="news-card__interactive">{page.interactiveBadge}</li>}
         {
           keywords
             .slice(0, 3)
@@ -66,7 +74,7 @@ const moreAuthors = page.moreAuthors.replace('{count}', String(remainingAuthors)
     overflow: hidden;
     flex-direction: column;
     border: 1px solid var(--global-divider-color);
-    border-radius: 0.9rem;
+    border-radius: 0.95rem;
     background: var(--global-card-bg-color);
     color: var(--global-text-color);
     box-shadow: 0 0.4rem 1.4rem rgb(15 23 42 / 7%);
@@ -76,7 +84,7 @@ const moreAuthors = page.moreAuthors.replace('{count}', String(remainingAuthors)
   .news-card-link:hover,
   .news-card-link:focus-visible {
     border-color: color-mix(in srgb, var(--global-theme-color) 55%, var(--global-divider-color));
-    box-shadow: 0 0.8rem 2rem rgb(15 23 42 / 13%);
+    box-shadow: 0 0.85rem 2rem rgb(15 23 42 / 13%);
     color: var(--global-text-color);
   }
 
@@ -97,55 +105,55 @@ const moreAuthors = page.moreAuthors.replace('{count}', String(remainingAuthors)
   .news-card__body {
     display: flex;
     flex-direction: column;
-    padding: 1rem 1rem 1.1rem;
+    padding: 1.05rem 1.05rem 1.15rem;
   }
 
   .news-card__eyebrow {
     display: flex;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.6rem;
+    gap: 0.35rem 0.6rem;
     margin: 0;
     color: var(--global-theme-color);
     font-family: var(--font-mono);
     font-size: 0.63rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     line-height: 1.4;
     text-transform: uppercase;
   }
 
-  .news-card__eyebrow time {
-    flex: none;
+  .news-card__time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
     color: var(--global-text-color-light);
     font-weight: 500;
     letter-spacing: 0;
-  }
-
-  @media (max-width: 360px) {
-    .news-card__eyebrow {
-      flex-direction: column;
-    }
+    text-transform: none;
   }
 
   h2 {
-    margin: 0.7rem 0 0;
-    font-family: var(--font-condensed);
-    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-    line-height: 1.12;
+    margin: 0.65rem 0 0;
+    font-family: var(--font-sans);
+    font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
 
   .news-card__description {
-    margin: 0.7rem 0 0;
+    margin: 0.6rem 0 0;
     color: var(--global-text-color-light);
-    font-size: 0.84rem;
-    line-height: 1.55;
+    font-size: 0.85rem;
+    line-height: 1.6;
   }
 
   .news-card__authors {
-    margin: 0.9rem 0 0;
+    margin: 0.85rem 0 0;
     color: var(--global-text-color-light);
     font-family: var(--font-mono);
     font-size: 0.65rem;
@@ -163,12 +171,17 @@ const moreAuthors = page.moreAuthors.replace('{count}', String(remainingAuthors)
   }
 
   .news-card__keywords li {
-    padding: 0.2rem 0.38rem;
+    padding: 0.2rem 0.44rem;
     border-radius: 999px;
     background: color-mix(in srgb, var(--global-theme-color) 10%, transparent);
     color: var(--global-theme-color);
     font-family: var(--font-mono);
-    font-size: 0.58rem;
+    font-size: 0.59rem;
     line-height: 1.3;
+  }
+
+  .news-card__keywords li.news-card__interactive {
+    background: color-mix(in srgb, var(--global-theme-color) 18%, transparent);
+    font-weight: 700;
   }
 </style>

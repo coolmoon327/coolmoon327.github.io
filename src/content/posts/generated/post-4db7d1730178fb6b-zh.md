@@ -11,6 +11,7 @@ translationKey: "post-4db7d1730178fb6b"
 generated: true
 draft: false
 math: true
+interactiveGames: ["secrecy"]
 ---
 
 无线系统中有两类最基本的问题：一个信源究竟能压缩到什么程度，以及信息通过信道时，可靠传输速率最高能达到多少。信息论不直接指定波形、编码器或调度算法，而是给出这些设计无法绕开的理论边界。
@@ -104,7 +105,24 @@ $$
 5. 选择有限长度编码和译码器，并测量它们与理论界之间的差距。
 6. 当移动性、衰落不确定性、短包、干扰或安全需求改变模型时，重新检查假设。
 
-最终得到的理论界既不是仿真结果，也不是产品指标。它更像一把标尺，用来区分哪些限制来自模型本身，哪些损失来自估计、信令、算法与具体实现。
+最终得到的理论界给出的是参照标尺，用来区分哪些限制来自信道模型本身，哪些损失来自估计、信令、算法与具体实现。
+
+
+## 互动实验
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">互动实验 · 窃听信道与物理层安全</span>
+      <strong class="post-game-embed__title">保密波束实验（Secrecy Beam Lab）</strong>
+      <p class="post-game-embed__hint">调整 Alice 的天线方位角，结合障碍物遮挡与最多三次墙面镜面反射，实时比较 Bob 与 Eve 的可达速率并最大化保密速率。</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/secrecy/?lang=zh-CN" target="_blank" rel="noopener noreferrer">单独打开 ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="secrecy" height="620" lang="zh-CN" label="保密波束交互实验" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## 延伸阅读
 

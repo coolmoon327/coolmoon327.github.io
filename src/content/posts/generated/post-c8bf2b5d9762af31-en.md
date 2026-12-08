@@ -11,6 +11,8 @@ translationKey: "post-c8bf2b5d9762af31"
 generated: true
 draft: false
 math: true
+pinned: true
+interactiveGames: ["movable", "pinching"]
 ---
 
 
@@ -117,6 +119,37 @@ The derivation is exact only for the stated model. Per-antenna limits, interfere
 8. Record the model, random seed, solver version, and stopping criteria.
 
 Optimization is most persuasive when the guarantee matches the model: global optimum for a verified convex program, a certified bound for a relaxation, or a carefully evaluated stationary solution for a nonconvex design.
+
+
+## Interactive labs
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">Interactive Lab 01 · Nonconvex Beam Geometry</span>
+      <strong class="post-game-embed__title">Movable Antenna Lab</strong>
+      <p class="post-game-embed__hint">Steer 12 sector antennas across four base stations to balance coverage against interference, then run the animated search to see if it escapes your local optimum.</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/movable/?lang=en" target="_blank" rel="noopener noreferrer">Open standalone ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="movable" height="720" lang="en" label="Movable Antenna Lab" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">Interactive Lab 02 · Mixed Continuous + Discrete Geometry</span>
+      <strong class="post-game-embed__title">Pinching Antenna Lab</strong>
+      <p class="post-game-embed__hint">Slide four radiating points along a waveguide and flip their emitting sides to serve more users while keeping beam overlap in check.</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/pinching/?lang=en" target="_blank" rel="noopener noreferrer">Open standalone ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="pinching" height="680" lang="en" label="Pinching Antenna Lab" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## Further reading
 

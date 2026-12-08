@@ -7,6 +7,7 @@
   "translationKey": "news-20260804-convex-optimization-realistic-wireless",
   "generated": true,
   "date": "2026-08-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-02-16",
   "coverageEnd": "2025-08-28",
   "module": "fields",

@@ -11,6 +11,7 @@ sourceId: "post-5c200664e6cba96d"
 translationKey: "post-5c200664e6cba96d"
 generated: true
 draft: false
+interactiveGames: ["hopper"]
 ---
 
 无线接入中有两类随机性需要同时考虑：分组到达的时间不规则，多个终端同时发送时又可能发生冲突。建模时应先把二者分开。到达模型回答**任务何时进入系统**，接入模型回答**哪些发送尝试能够成功**。如果过早把它们揉成一个过程，很可能得到形式漂亮、对象却不正确的公式。
@@ -114,6 +115,23 @@ $$
 5. 使用留出轨迹检验计数分布、队列尾部、吞吐量与时延，而不只比较平均负载。
 
 建模的目标不是把随机过程做得越复杂越好，而是用尽可能简单的模型，保留支撑工程结论的关键机制。
+
+
+## 互动实验
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">互动实验 · 动态信道接入与抗干扰</span>
+      <strong class="post-game-embed__title">跳频学徒（Hopping Apprentice）</strong>
+      <p class="post-game-embed__hint">你与 Agent 轮流面对动态干扰回合，每次选频都会更新同一张策略表；试试自己先躲一局，再让 Agent 连续探索直到单局送达 9 个以上数据包。</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/hopper/?lang=zh-CN" target="_blank" rel="noopener noreferrer">单独打开 ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="hopper" height="600" lang="zh-CN" label="跳频学徒交互实验" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## 延伸阅读
 

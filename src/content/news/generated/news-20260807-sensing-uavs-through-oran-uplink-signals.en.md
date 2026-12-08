@@ -7,6 +7,7 @@
   "translationKey": "news-20260807-sensing-uavs-through-oran-uplink-signals",
   "generated": true,
   "date": "2026-08-07",
+  "lastmod": "2026-12-08",
   "coverageStart": "2026-08-06",
   "coverageEnd": "2026-08-06",
   "module": "fields",
@@ -24,19 +25,16 @@
   "archived": false
 }
 ---
-## The sensing waveform is already on the air
 
-Integrated sensing and communications becomes more compelling when sensing reuses signals that a network already transmits. [This 5G ISAC testbed](https://arxiv.org/abs/2608.05826) repurposes the New Radio uplink sounding reference signal as a passive-radar waveform for low-altitude UAV detection and three-dimensional tracking. The design changes neither the NR standard nor the waveform, which shifts the research challenge from inventing a signal to integrating a complete sensing path into the RAN.
+The most deployable path to integrated sensing and communications (ISAC) avoids inventing custom radar waveforms altogether. [This end-to-end 5G O-RAN simulation testbed](https://arxiv.org/abs/2608.05826) repurposes standard 5G NR uplink sounding reference signals (SRS) for passive low-altitude UAV detection and 3-D tracking—without altering the NR specification.
 
-The path begins inside the base station. A physical-layer sensing stage produces detections, which travel through a custom E2 service model to an Extended Kalman Filter tracking xApp. OpenAirInterface provides the radio stack, FlexRIC supports the RAN controller interface, and Sionna RT supplies the ray-traced environment. The result is an end-to-end chain rather than an isolated estimator: waveform, detector, interface, controller application, and tracker all participate.
+## End-to-end RAN integration from PHY detection to E2 xApp
 
-## Observability determines whether tracking is real
+Connecting OpenAirInterface, FlexRIC, and Sionna RT ray tracing, the pipeline extracts physical-layer detections inside the base station and streams them over a custom E2 service model to an Extended Kalman Filter (EKF) tracking xApp. Testing the entire chain verifies not only estimator accuracy, but also control-plane transport and RAN integration.
 
-Three-dimensional tracking exposes a geometry problem. A single bistatic transmitter–receiver pair leaves elevation unobservable, so a tracker can appear stable only because it was given a height prior. The authors remove that dependency in two independent ways. A planar receive array adds vertical aperture, while a second transmitter adds range diversity. In the reported experiment, the tracker converges from a deliberately wrong initial altitude to 1.8-metre root-mean-square error, corroborating an offline ray-traced study of the same estimator.
+## Making altitude observable under live uplink load
 
-The abstract also reports preserved detection coverage while a 10-Mbit/s uplink communications load runs concurrently. This is a useful coexistence check because sensing success without communication traffic would not demonstrate an integrated system. It remains a controlled simulation-testbed result, however. The abstract does not establish performance across wider environments, hardware impairments, dense multi-user traffic, or adversarial targets.
-
-The system lesson is precise: waveform reuse is only the beginning of ISAC. A credible implementation must also make the target state observable, carry detections through the control plane, and demonstrate that sensing survives communication load.
+Single-pair bistatic geometry leaves elevation unobservable, meaning a 3-D tracker can appear accurate merely by leaning on a known height prior. The authors resolve elevation independently through either a planar receive array (vertical aperture) or a second transmitter (range diversity), enabling the EKF to converge from a deliberately wrong initial altitude to **1.8 m** RMSE—matching offline ray-traced analysis—while preserving detection coverage alongside a concurrent **10 Mbit/s** uplink data load. Because the evaluation remains inside a controlled simulation testbed, RF hardware impairments, dense multi-user load, and cluttered field scenes remain open tests.
 
 ## Research notes
 
@@ -44,5 +42,5 @@ The system lesson is precise: waveform reuse is only the beginning of ISAC. A cr
 >
 > - **Authors:** Arun K. Gurung, Satha K. Sathananthan, Shiva R. Pokhrel
 > - **Public record:** [arXiv](https://arxiv.org/abs/2608.05826)
-> - **What is established:** The testbed reuses 5G uplink sounding signals, carries detections to an Extended Kalman Filter xApp, and resolves elevation through either vertical aperture or transmitter diversity.
-> - **Read with care:** The reported 1.8-metre error and 10-Mbit/s coexistence result come from the described simulation testbed and should not be generalized to every deployment environment.
+> - **Core mechanism:** Reuses standard 5G NR uplink SRS across OAI, FlexRIC, and Sionna RT, routing detections via a custom E2 service model to an EKF xApp with vertical-aperture or multi-transmitter elevation observability.
+> - **Reported results & limits:** Achieves 1.8 m RMSE from a wrong initial altitude under a concurrent 10 Mbit/s uplink load inside a simulation testbed; hardware impairments and dense multi-user deployments remain untested.

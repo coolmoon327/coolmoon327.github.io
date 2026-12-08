@@ -7,6 +7,7 @@
   "translationKey": "news-20260804-merouane-learning-wave-receiver",
   "generated": true,
   "date": "2026-08-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-01-26",
   "coverageEnd": "2025-03-26",
   "module": "interests",

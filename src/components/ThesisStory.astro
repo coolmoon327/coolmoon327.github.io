@@ -3,7 +3,8 @@ import { site } from '@config/site';
 import Base from '@layouts/Base.astro';
 import { withBase } from '@utils/base';
 
-import InlineGame from './InlineGame.astro';
+// Inline games moved to blog articles for now.
+// import InlineGame from './InlineGame.astro';
 
 interface Props {
   locale: 'en' | 'zh';
@@ -11,11 +12,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const content = site.thesis[locale];
-const gameAssetBase = withBase('/pocket-play/');
+// const gameAssetBase = withBase('/pocket-play/');
 ---
 
 <Base title={content.title} description={content.overview}>
-  <script slot="head" is:inline data-astro-rerun defer src={`${gameAssetBase}embed.js`}></script>
+  {
+    /* <script slot="head" is:inline data-astro-rerun defer src={`${gameAssetBase}embed.js`}></script> */
+  }
 
   <article class="thesis-page page-container">
     <header class="thesis-hero">
@@ -66,7 +69,7 @@ const gameAssetBase = withBase('/pocket-play/');
       </ol>
     </section>
 
-    <InlineGame locale={locale} {...content.inlineGame} />
+    {/* <InlineGame locale={locale} {...content.inlineGame} /> */}
 
     <section class="artifacts" aria-labelledby="artifacts-heading">
       <div class="section-heading">

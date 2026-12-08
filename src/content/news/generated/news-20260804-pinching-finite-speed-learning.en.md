@@ -7,6 +7,7 @@
   "translationKey": "news-20260804-pinching-finite-speed-learning",
   "generated": true,
   "date": "2026-08-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2026-07-26",
   "coverageEnd": "2026-07-26",
   "module": "interests",
@@ -40,23 +41,14 @@
   "archived": false
 }
 ---
-## A movable antenna cannot teleport
 
-Much of the appeal of a pinching antenna comes from moving a radiating point to a favorable position along a waveguide. If that movement is modeled as instantaneous, however, the optimization receives a benefit without paying the time needed to obtain it. In federated learning, where every round includes local computation and wireless upload, even a modest repositioning delay can change which devices are worth selecting and how fresh their updates remain.
+Modeling pinching-antenna motion as instantaneous lets an optimizer harvest spatial gain at zero travel cost. In federated learning—where every round packs local training and wireless upload into a tight window—even modest repositioning delay alters which devices are worth scheduling and how stale their gradients become. [Age-of-Information Aware Federated Learning with Finite Speed Pinching Antenna](https://arxiv.org/abs/2607.23595) brings finite antenna speed directly inside the learning loop.
 
-[Age-of-Information Aware Federated Learning with Finite Speed Pinching Antenna](https://arxiv.org/abs/2607.23595) places that missing time directly inside the learning loop. The antenna can travel only a finite distance in each round, so device participation, feasible position, local training, upload duration, and information age become parts of one coupled decision rather than separate optimization layers.
+## Balancing travel delay and update freshness
 
-## Co-designing movement, participation, and freshness
+A **coalition game** selects participating devices while **branch-and-bound** optimizes antenna placement inside the round's speed-limited feasible segment. Framing the objective around Age of Information (AoI) captures the core tension: sliding toward a stronger channel can shorten upload time, but traveling too far eats into the round and ages updates.
 
-The paper uses a coalition game to select participating devices and branch-and-bound optimization to determine antenna placement within the feasible region. The two stages reflect the structure of the problem: a discrete choice decides whose updates should enter the round, while a constrained spatial search decides where the radiating point can move in the available time.
-
-Information age provides a useful objective because a device update can become less valuable while it waits. Repositioning toward a favorable channel may shorten upload time, yet moving too far consumes part of the round and may delay other participants. The proposed formulation makes this tension explicit instead of assuming that communication quality can be improved at zero actuation cost.
-
-## Simulation results and the missing hardware costs
-
-In simulation, the proposed design reports faster learning convergence and lower total information age than the selected alternatives. These results show how a physical mobility limit can alter learning-system scheduling and why optimizing placement independently of training may miss an important source of delay.
-
-The evidence remains model-based. Branch-and-bound establishes the placement result within the defined feasible region, not global optimality for the entire end-to-end learning system. The simulations also do not measure actuator energy, position error, mechanical wear, sensing latency, or the control overhead required to move and verify a real antenna. A hardware study would need to account for those costs before finite-speed placement can be judged operationally beneficial.
+Simulations report faster convergence and lower total AoI than comparison baselines. Branch-and-bound certifies placement optimality within the modeled feasible region rather than global end-to-end learning optimality, and hardware costs—actuator energy, positioning error, wear, and post-motion sounding—remain outside the current simulation study.
 
 ## Research notes
 
@@ -68,4 +60,4 @@ The evidence remains model-based. Branch-and-bound establishes the placement res
 >
 > **Primary source:** [arXiv:2607.23595](https://arxiv.org/abs/2607.23595)
 >
-> **Evidence note:** A coalition game selects devices and branch-and-bound optimizes placement within the defined feasible region. Simulations report faster convergence and lower total information age; measured actuator energy, positioning error, mechanical cost, and hardware experiments are not included.
+> **Evidence note:** Coalition-game device selection and branch-and-bound placement over a speed-feasible interval; convergence and AoI gains are simulated and omit measured actuator energy, positioning error, and hardware trials.

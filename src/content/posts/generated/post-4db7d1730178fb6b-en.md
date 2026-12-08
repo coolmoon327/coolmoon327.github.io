@@ -11,6 +11,7 @@ translationKey: "post-4db7d1730178fb6b"
 generated: true
 draft: false
 math: true
+interactiveGames: ["secrecy"]
 ---
 
 
@@ -106,6 +107,23 @@ For a wireless link, information theory is most useful as a disciplined sequence
 6. Recheck assumptions when mobility, fading uncertainty, short packets, interference, or security changes the model.
 
 The resulting bound is neither a simulation result nor a product specification. It is a reference point: it separates limitations imposed by the model from losses introduced by estimation, signaling, algorithms, and implementation.
+
+
+## Interactive labs
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">Interactive Lab · Wiretap Channels &amp; Physical-Layer Security</span>
+      <strong class="post-game-embed__title">Secrecy Beam Lab</strong>
+      <p class="post-game-embed__hint">Steer Alice's antenna azimuth across a full-room energy map with obstacles and up to three specular reflections, comparing Bob's and Eve's achievable rates in real time.</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/secrecy/?lang=en" target="_blank" rel="noopener noreferrer">Open standalone ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="secrecy" height="620" lang="en" label="Secrecy Beam Lab" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## Further reading
 

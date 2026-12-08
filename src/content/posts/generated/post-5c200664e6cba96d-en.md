@@ -11,6 +11,7 @@ sourceId: "post-5c200664e6cba96d"
 translationKey: "post-5c200664e6cba96d"
 generated: true
 draft: false
+interactiveGames: ["hopper"]
 ---
 
 Wireless access is shaped by two random mechanisms: packets arrive irregularly, and simultaneous transmissions may collide. A useful model must keep those mechanisms separate. The arrival model says **when work enters the system**; the access model says **which attempted transmissions succeed**. Combining them too early can produce an elegant formula for the wrong system.
@@ -114,6 +115,23 @@ This formulation is more honest than claiming that separate beams make competing
 5. Validate against traces using held-out count distributions, queue tails, throughput, and delay—not only mean load.
 
 The goal is not the most elaborate stochastic process. It is the smallest model that preserves the mechanism behind the engineering conclusion.
+
+
+## Interactive labs
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">Interactive Lab · Dynamic Channel Access &amp; Anti-Jamming</span>
+      <strong class="post-game-embed__title">Hopping Apprentice</strong>
+      <p class="post-game-embed__hint">Alternate fresh interference episodes with the Agent—every channel pick updates the same 18-state policy. Try dodging yourself, then let the Agent learn until it delivers 9+ packets.</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/hopper/?lang=en" target="_blank" rel="noopener noreferrer">Open standalone ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="hopper" height="600" lang="en" label="Hopping Apprentice" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## Further reading
 

@@ -7,6 +7,7 @@
   "translationKey": "news-20260816-antenna-roaming-turns-motion-into-service-time",
   "generated": true,
   "date": "2026-08-16",
+  "lastmod": "2026-12-08",
   "coverageStart": "2026-08-10",
   "coverageEnd": "2026-08-10",
   "module": "fields",
@@ -24,19 +25,18 @@
   "archived": false
 }
 ---
-## Repositioning is part of the transmission budget
 
-Pinching-antenna systems can change a radiating element's position along a dielectric waveguide, but movement is not instantaneous. If the antenna must stop, reposition, and then transmit, better channel geometry can consume the very service time it is meant to improve. [A new preprint](https://arxiv.org/abs/2608.10136) makes that delay explicit and compares two operating modes within one cycle-duration model.
+Repositioning a pinching antenna along a dielectric waveguide can dramatically shorten user path loss, yet physical motion obeys a finite speed limit. If the system pauses transmission to slide the element into place, mechanical travel time can eat away the throughput gain it was meant to unlock. [This preprint](https://arxiv.org/abs/2608.10136) folds mechanical repositioning delay directly into the communication cycle budget and compares two operating regimes: **stop-and-serve placement** versus continuous **antenna roaming**.
 
-In the placement mode, the antenna moves to selected locations before serving users. In the proposed roaming mode, it keeps moving and transmits during the motion. The comparison therefore separates two effects: placement can exploit a stronger channel at a chosen point, while roaming avoids a dedicated positioning interval but averages service across changing channel conditions.
+## Treating motion as a scheduling variable
 
-## Motion becomes a scheduling variable
+In placement mode, the antenna travels to selected points before transmitting—capitalizing on peak local channels at the cost of a silent positioning interval. In roaming mode, it transmits continuously while moving along the waveguide, eliminating dedicated positioning dead time while averaging service across time-varying channel gains.
 
-The authors formulate sum-rate maximization for both modes and convert the continuous movement problems into finite-state sequential decisions solved with dynamic programming. For unconstrained roaming, the abstract reports an analytical service-interval rule: each antenna position is assigned to the user with the highest instantaneous rate there. Movement speed, user assignment, and transmission time consequently become parts of the same schedule.
+Formulating sum-rate maximization for both regimes, the authors convert continuous waveguide motion into finite-state sequential decision problems solved via dynamic programming. For unconstrained roaming, they derive an analytical service-interval rule: at each point along the trajectory, serve the user achieving the highest instantaneous rate there. Movement speed, user assignment, and airtime thus become coupled scheduling variables.
 
-The reported simulations favor roaming when positioning overhead is significant and show gains from the dynamic-programming solutions. The public abstract does not state the numerical margins, hardware switching cost, waveguide loss model, or sensitivity to imperfect position and channel knowledge. Those details matter before the result can be read as a deployment prescription.
+## When roaming pays off—and what remains unmodeled
 
-The useful shift is conceptual. A movable antenna need not alternate strictly between mechanical adjustment and radio service. Once motion itself is admitted into the communication cycle, the controller can decide not only where to radiate, but also whether stopping is worth the time it consumes.
+Reported simulations favor roaming whenever repositioning overhead is substantial and confirm sum-rate gains from the dynamic-programming schedules. Because the public abstract omits exact numerical margins, hardware switching penalties, waveguide attenuation models, and sensitivity to position or channel-estimation errors, practical deployment still depends on quantifying those hardware terms.
 
 ## Research notes
 
@@ -44,5 +44,5 @@ The useful shift is conceptual. A movable antenna need not alternate strictly be
 >
 > - **Authors:** Kaidi Wang, Daniel K. C. So, Zhiguo Ding
 > - **Public record:** [arXiv](https://arxiv.org/abs/2608.10136)
-> - **What is established:** The preprint defines placement and roaming under finite movement speed, derives their sum-rate difference, and formulates dynamic-programming solutions for the resulting sequential decisions.
-> - **Read with care:** The abstract reports simulation advantages when repositioning overhead is important but omits numerical margins and implementation-level motion, loss, and estimation assumptions.
+> - **Core mechanism:** Compares placement and roaming under finite antenna speed inside a unified cycle budget, deriving sum-rate trade-offs, dynamic-programming schedules, and an analytical unconstrained roaming rule.
+> - **Limits:** Abstract omits numerical margins, switching costs, waveguide-loss modeling, and robustness to imperfect position or CSI knowledge.

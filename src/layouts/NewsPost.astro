@@ -1,16 +1,29 @@
 ---
 import NewsCover from '@components/news/NewsCover.astro';
+import ReadingProgress from '@components/ReadingProgress.astro';
+import TOC from '@components/TOC.astro';
 import { site } from '@config/site';
-import { assertBilingualNewsPairs, type NewsEntry, newsRoute, translatedNews } from '@utils/news';
+import { withBase } from '@utils/base';
+import {
+  assertBilingualNewsPairs,
+  listedNews,
+  type NewsEntry,
+  newsRoute,
+  sortNews,
+  translatedNews,
+} from '@utils/news';
+import { readingTime as calcReadingTime } from '@utils/reading-time';
+import type { MarkdownHeading } from 'astro';
 import { getCollection } from 'astro:content';
 
 import Base from './Base.astro';
 
 interface Props {
   entry: NewsEntry;
+  headings?: MarkdownHeading[];
 }
 
-const { entry } = Astro.props;
+const { entry, headings = [] } = Astro.props;
 const { data } = entry;
 const locale = data.locale;
 const page = site.pages.localized[locale].news;
@@ -20,6 +33,17 @@ const newsRoot = locale === 'zh' ? '/zh/news/' : '/news/';
 const allNews = await getCollection('news');
 assertBilingualNewsPairs(allNews);
 const translation = translatedNews(entry, allNews);
+const localeNews = sortNews(listedNews(allNews, locale));
+const currentIndex = localeNews.findIndex((item) => item.id === entry.id);
+const previousEntry = currentIndex > 0 ? localeNews[currentIndex - 1] : undefined;
+const nextEntry =
+  currentIndex >= 0 && currentIndex < localeNews.length - 1
+    ? localeNews[currentIndex + 1]
+    : undefined;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const rt = entry.body ? calcReadingTime(entry.body, site.blog.wordsPerMinute) : 1;
+const hasInteractiveGames = (data.interactiveGames?.length ?? 0) > 0;
+const gameAssetBase = withBase('/pocket-play/');
 const canonicalURL = new URL(`${site.base}${newsRoute(entry)}`, site.url).toString();
 
 const formatDate = (date: Date) =>
@@ -49,6 +73,11 @@ const jsonLd = {
   pagefind={!data.archived}
 >
   <Fragment slot="head">
+    {
+      hasInteractiveGames && (
+        <script is:inline data-astro-rerun defer src={`${gameAssetBase}embed.js`} />
+      )
+    }
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script
       type="application/ld+json"
@@ -68,12 +97,15 @@ const jsonLd = {
     />
   </Fragment>
 
+  {site.features.progressBar && <ReadingProgress />}
+
   <div class="news-post page-container">
     <nav class="news-post__nav breadcrumb-nav" aria-label={page.title}>
       <a href={`${site.base}${newsRoot}`}>← {page.backAction}</a>
       {
         translation && (
           <a
+            class="news-post__lang"
             href={`${site.base}${newsRoute(translation)}`}
             hreflang={translation.data.locale === 'zh' ? 'zh-CN' : 'en'}
           >
@@ -86,8 +118,14 @@ const jsonLd = {
     <header class="news-post__header">
       <div class="news-post__copy">
         <p class="news-post__eyebrow">
-          {page.modules[data.module]}
-          {data.archived && <span>{page.archivedLabel}</span>}
+          <span>{page.modules[data.module]}</span>
+          <span class="news-post__eyebrow-sep">{rt} {page.readTimeLabel}</span>
+          {
+            hasInteractiveGames && (
+              <span class="news-post__eyebrow-sep">{page.interactiveBadge}</span>
+            )
+          }
+          {data.archived && <span class="news-post__eyebrow-sep">{page.archivedLabel}</span>}
         </p>
         <h1 data-pagefind-weight="10">{data.title}</h1>
         <p class="news-post__description">{data.description}</p>
@@ -117,22 +155,78 @@ const jsonLd = {
       }
     </ul>
 
-    <article class="prose article-prose news-post__body" id="news-content">
-      <slot />
-    </article>
+    <div
+      class:list={['news-post__layout', { 'news-post__layout--with-toc': tocHeadings.length > 0 }]}
+    >
+      <div class="news-post__main">
+        {
+          tocHeadings.length > 0 && (
+            <details class="news-mobile-toc lg:hidden">
+              <summary>{page.tocLabel}</summary>
+              <ul>
+                {tocHeadings.map((h) => (
+                  <li class:list={[{ 'news-mobile-toc-sub': h.depth === 3 }]}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+
+        <article class="prose article-prose news-post__body" id="news-content">
+          <slot />
+        </article>
+
+        {
+          (previousEntry || nextEntry) && (
+            <nav class="news-post__pager" aria-label={page.title}>
+              {previousEntry ? (
+                <a class="news-pager-card" href={`${site.base}${newsRoute(previousEntry)}`}>
+                  <span>← {page.previousLabel}</span>
+                  <strong>{previousEntry.data.title}</strong>
+                </a>
+              ) : (
+                <div />
+              )}
+              {nextEntry ? (
+                <a
+                  class="news-pager-card news-pager-card--next"
+                  href={`${site.base}${newsRoute(nextEntry)}`}
+                >
+                  <span>{page.nextLabel} →</span>
+                  <strong>{nextEntry.data.title}</strong>
+                </a>
+              ) : (
+                <div />
+              )}
+            </nav>
+          )
+        }
+      </div>
+
+      {
+        tocHeadings.length > 0 && (
+          <aside class="news-post__toc-rail hidden lg:block">
+            <TOC headings={headings} label={page.tocLabel} />
+          </aside>
+        )
+      }
+    </div>
   </div>
 </Base>
 
 <style>
   .news-post {
     min-height: calc(100vh - 57px);
-    padding-top: clamp(2rem, 6vw, 4.5rem);
+    padding-top: clamp(2rem, 5vw, 4rem);
     padding-bottom: 5rem;
   }
 
   .news-post__nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
   }
@@ -140,72 +234,86 @@ const jsonLd = {
   .news-post__nav a {
     color: var(--global-theme-color);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-decoration: none;
   }
 
+  .news-post__lang {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+  }
+
+  .news-post__lang:hover {
+    border-color: var(--global-theme-color);
+  }
+
   .news-post__header {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
-    gap: clamp(2rem, 6vw, 4.5rem);
+    grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.6fr);
+    gap: clamp(1.75rem, 5vw, 4rem);
     align-items: center;
-    margin-top: clamp(2rem, 5vw, 3.5rem);
+    margin-top: clamp(1.75rem, 4vw, 3rem);
   }
 
   .news-post__eyebrow {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
     margin: 0;
     color: var(--global-theme-color);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
-  .news-post__eyebrow span {
+  .news-post__eyebrow-sep {
     padding-left: 0.5rem;
     border-left: 1px solid var(--global-divider-color);
     color: var(--global-text-color-light);
+    font-weight: 600;
+    text-transform: none;
   }
 
   h1 {
     margin: 0.75rem 0 0;
-    font-family: var(--font-condensed);
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    letter-spacing: -0.025em;
-    line-height: 0.98;
+    font-family: var(--font-sans);
+    font-size: clamp(1.95rem, 4.4vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
 
   .news-post__description {
     max-width: 46rem;
-    margin: 1.25rem 0 0;
+    margin: 1rem 0 0;
     color: var(--global-text-color-light);
-    font-size: clamp(1rem, 2vw, 1.17rem);
+    font-size: clamp(1rem, 1.8vw, 1.14rem);
     line-height: 1.7;
   }
 
   .news-post__meta {
     display: grid;
-    gap: 0.65rem;
-    margin: 1.5rem 0 0;
+    gap: 0.55rem;
+    margin: 1.35rem 0 0;
   }
 
   .news-post__meta div {
     display: grid;
-    grid-template-columns: minmax(6rem, 0.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(6rem, 0.34fr) minmax(0, 1fr);
     gap: 0.75rem;
   }
 
   .news-post__meta dt,
   .news-post__meta dd {
     margin: 0;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     line-height: 1.5;
   }
 
@@ -221,7 +329,7 @@ const jsonLd = {
 
   .news-post__header :global(.news-cover) {
     border: 1px solid var(--global-divider-color);
-    border-radius: 0.9rem;
+    border-radius: 0.95rem;
     box-shadow: 0 0.8rem 2.5rem rgb(15 23 42 / 12%);
   }
 
@@ -229,15 +337,15 @@ const jsonLd = {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    margin: clamp(2rem, 5vw, 3.5rem) 0 0;
-    padding: 1rem 0;
+    margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+    padding: 0.95rem 0;
     border-top: 1px solid var(--global-divider-color);
     border-bottom: 1px solid var(--global-divider-color);
     list-style: none;
   }
 
   .news-post__keywords li {
-    padding: 0.3rem 0.55rem;
+    padding: 0.28rem 0.58rem;
     border-radius: 999px;
     background: color-mix(in srgb, var(--global-theme-color) 10%, transparent);
     color: var(--global-theme-color);
@@ -245,9 +353,124 @@ const jsonLd = {
     font-size: 0.66rem;
   }
 
+  .news-post__layout {
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .news-post__layout--with-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+    gap: clamp(2rem, 5vw, 3.75rem);
+    align-items: start;
+  }
+
+  .news-post__main {
+    min-width: 0;
+    max-width: 47rem;
+  }
+
+  .news-post__layout:not(.news-post__layout--with-toc) .news-post__main {
+    margin: 0 auto;
+  }
+
+  .news-post__toc-rail {
+    min-width: 0;
+  }
+
+  .news-mobile-toc {
+    margin: 0 0 1.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.75rem;
+    background: var(--global-card-bg-color);
+  }
+
+  .news-mobile-toc summary {
+    color: var(--global-text-color);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .news-mobile-toc ul {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .news-mobile-toc-sub {
+    padding-left: 0.9rem;
+  }
+
+  .news-mobile-toc a {
+    color: var(--global-text-color-light);
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+
+  .news-mobile-toc a:hover {
+    color: var(--global-theme-color);
+  }
+
   .news-post__body {
-    max-width: 48rem;
-    margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+    max-width: none;
+  }
+
+  .news-post__pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .news-pager-card {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.85rem;
+    background: var(--global-card-bg-color);
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .news-pager-card:hover {
+    border-color: var(--global-theme-color);
+    transform: translateY(-2px);
+  }
+
+  .news-pager-card span {
+    color: var(--global-theme-color);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .news-pager-card strong {
+    color: var(--global-text-color);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .news-pager-card--next {
+    text-align: right;
+  }
+
+  @media (max-width: 1023px) {
+    .news-post__layout--with-toc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .news-post__main {
+      max-width: none;
+    }
   }
 
   @media (max-width: 760px) {
@@ -256,9 +479,19 @@ const jsonLd = {
     }
 
     .news-post__header :global(.news-cover) {
-      width: min(100%, 24rem);
+      width: min(100%, 22rem);
       justify-self: center;
       order: -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .news-post__pager {
+      grid-template-columns: 1fr;
+    }
+
+    .news-pager-card--next {
+      text-align: left;
     }
   }
 

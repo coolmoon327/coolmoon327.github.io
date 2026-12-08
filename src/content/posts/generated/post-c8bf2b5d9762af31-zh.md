@@ -11,6 +11,8 @@ translationKey: "post-c8bf2b5d9762af31"
 generated: true
 draft: false
 math: true
+pinned: true
+interactiveGames: ["movable", "pinching"]
 ---
 
 无线系统中的许多设计都可以写成优化问题，例如分配发射功率、设计波束、调度用户、放置计算任务，或平衡能耗与时延。真正困难的往往不是调用求解器，而是把变量、目标和约束定义准确，并判断问题结构究竟支持怎样的最优性结论。
@@ -116,6 +118,37 @@ $$
 8. 记录模型、随机种子、求解器版本和停止条件。
 
 优化结果的可信度取决于结论是否与模型匹配：经过验证的凸问题可以报告全局最优解，松弛方法应报告可认证的界，非凸设计则应如实报告经过充分评估的驻点解。
+
+
+## 互动实验
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">互动实验 01 · 非凸波束几何优化</span>
+      <strong class="post-game-embed__title">可移动天线实验（Movable Antenna Lab）</strong>
+      <p class="post-game-embed__hint">亲手转动四座基站上的 12 副扇区天线，观察覆盖区与干扰区如何互相拉扯；调完后再点开自动搜索，看看算法能否跳出你的局部最优解。</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/movable/?lang=zh-CN" target="_blank" rel="noopener noreferrer">单独打开 ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="movable" height="720" lang="zh-CN" label="可移动天线交互实验" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
+
+<figure class="post-game-embed">
+  <figcaption>
+    <div>
+      <span class="post-game-embed__kicker">互动实验 02 · 连续位置 + 离散朝向</span>
+      <strong class="post-game-embed__title">夹持天线实验（Pinching Antenna Lab）</strong>
+      <p class="post-game-embed__hint">沿波导滑动 4 个辐射点并切换发射侧，在“服务更多用户”和“减少波束重叠干扰”之间找平衡，体会混合变量优化的直觉。</p>
+    </div>
+    <a class="post-game-embed__link" href="/pocket-play/games/pinching/?lang=zh-CN" target="_blank" rel="noopener noreferrer">单独打开 ↗</a>
+  </figcaption>
+  <div class="post-game-embed__stage">
+    <pocket-game game="pinching" height="680" lang="zh-CN" label="夹持天线交互实验" base="/pocket-play/" loading="lazy"></pocket-game>
+  </div>
+</figure>
 
 ## 延伸阅读
 

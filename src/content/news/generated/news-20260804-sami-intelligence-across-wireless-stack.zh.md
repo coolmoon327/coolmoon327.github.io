@@ -7,6 +7,7 @@
   "translationKey": "news-20260804-sami-intelligence-across-wireless-stack",
   "generated": true,
   "date": "2026-08-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-04-16",
   "coverageEnd": "2025-09-12",
   "module": "advisors",

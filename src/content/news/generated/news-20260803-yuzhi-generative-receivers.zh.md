@@ -7,6 +7,7 @@
   "translationKey": "news-20260803-yuzhi-generative-receivers",
   "generated": true,
   "date": "2026-08-03",
+  "lastmod": "2026-12-08",
   "coverageStart": "2025-06-23",
   "coverageEnd": "2026-03-09",
   "module": "interests",

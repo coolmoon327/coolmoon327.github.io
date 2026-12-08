@@ -7,6 +7,7 @@
   "translationKey": "news-20260804-xingqiu-efficient-edge-and-leo",
   "generated": true,
   "date": "2026-08-04",
+  "lastmod": "2026-12-08",
   "coverageStart": "2024-01-08",
   "coverageEnd": "2025-07-10",
   "module": "interests",

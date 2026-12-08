@@ -7,6 +7,7 @@
   "translationKey": "news-20260903-haps-connectivity-percolation",
   "generated": true,
   "date": "2026-09-03",
+  "lastmod": "2026-12-08",
   "coverageStart": "2026-09-02",
   "coverageEnd": "2026-09-02",
   "module": "fields",
@@ -25,27 +26,27 @@
 }
 ---
 
-High-altitude platform stations (HAPSs) can extend wireless service across regions where fiber and dense terrestrial infrastructure are difficult to deploy. Coverage footprints alone, however, do not prove that a large random deployment forms a continuously connected service region. A collection of isolated coverage islands can still leave long paths broken.
+High-altitude platform stations (HAPSs) offer a way to extend wireless coverage across vast regions where laying fiber or building dense cellular grids is impractical. Even when each stratospheric platform illuminates a wide footprint on the ground, scattering platforms randomly across a territory can easily produce a patchwork of isolated coverage islands—leaving users locally served while long-range paths fracture at the gaps between footprints.
 
-A new public preprint studies this system-level transition using percolation theory. Rather than asking whether one user is covered, it asks when an unbounded network model develops a large connected component.
+A new arXiv preprint applies percolation theory to pin down when this fragmented geometry merges into a continuous, network-wide fabric. The analysis shifts the question from single-user link availability to the system-level threshold at which an unbounded random network forms a spanning connected component.
 
-## Three architectures distribute the relay burden differently
+## How three architectures reshape random network topology
 
-The paper compares direct HAPS-to-device service, a HAPS-to-gateway-to-device architecture, and a hybrid of the two. In the direct scheme, aerial density and air-to-ground coverage dominate. The gateway-assisted design also depends on the spatial availability of terrestrial gateways. The hybrid can use either path, expanding the possible connectivity graph.
+The authors evaluate three distinct deployment paradigms: direct HAPS-to-device access, gateway-assisted relaying (HAPS-to-gateway-to-device), and a hybrid architecture that supports both paths simultaneously.
 
-These are not merely three link budgets. They create different random network topologies and therefore different thresholds for the emergence of continuous connectivity.
+Under direct access, global connectivity hinges on aerial platform density and the reach of air-to-ground links. Introducing terrestrial gateways adds a second spatial layer, making the distribution of ground stations a co-determinant of end-to-end reach. The hybrid design allows traffic to traverse either link type, enriching the edge structure of the random connectivity graph and widening the set of viable paths. Because each architecture induces a different underlying random topology, each obeys its own critical density threshold for large-scale continuity.
 
-## Connectivity changes abruptly around a critical density
+## Percolation probability and the density-driven phase transition
 
-Percolation probability is the primary metric. The analysis distinguishes subcritical regimes, where only finite connected clusters exist, from supercritical regimes, where a network-spanning component appears with nonzero probability.
+To capture this structural shift, the study centers on percolation probability—the metric separating the subcritical regime, where links coalesce only into finite, disconnected clusters, from the supercritical regime, where a network-spanning giant component emerges with strictly nonzero probability.
 
-The authors show that increasing HAPS density or gateway density produces a phase transition from zero to nonzero percolation probability. Numerical results place the critical-condition curve between derived lower and upper bounds for the evaluated coverage models.
+Increasing either HAPS density or terrestrial gateway density drives a sharp phase transition in which percolation probability jumps from zero to a positive value. For the coverage models examined, the authors derive analytical lower and upper bounds on the critical density curve; numerical evaluations confirm that the empirical transition curve lies within these theoretical envelopes.
 
-## Bounds can guide deployment before exact design is known
+## From analytical bounds to real-world deployment limits
 
-A bounded critical region can help planners reject densities that are clearly insufficient and avoid treating every denser deployment as equally necessary. The public abstract suggests this can reduce upfront cost when selecting among direct, gateway-assisted, and hybrid architectures.
+Well-bracketed critical regions give network planners a practical filter before committing to granular site engineering. The lower bound flags under-provisioned densities that remain trapped in fragmented subcritical clusters, while the upper bound guards against costly over-provisioning—helping operators weigh upfront capital trade-offs across direct, gateway-assisted, and hybrid designs.
 
-That conclusion remains model-dependent. Percolation in an infinite random geometry is a planning abstraction, not a site plan. Finite boundaries, terrain, atmospheric loss, backhaul capacity, energy availability, failures, regulation, and correlated placement can shift the practical threshold.
+As an asymptotic abstraction grounded in infinite stochastic geometry, percolation analysis stops short of a field-ready site plan. In operational deployments, finite geographic boundaries, terrain obstruction, atmospheric attenuation, backhaul bottlenecks, onboard energy budgets, hardware failures, regulatory constraints, and spatially correlated node placement can all shift the true connectivity threshold away from idealized bounds.
 
 ## Research notes
 
@@ -53,10 +54,10 @@ That conclusion remains model-dependent. Percolation in an infinite random geome
 >
 > Authors: Hao Lin, Mustafa A Kishk, and Mohamed-Slim Alouini.
 >
-> Status: Public arXiv record dated 2 September 2026.
+> Status: Public arXiv preprint posted on 2 September 2026.
 >
-> What the public evidence establishes: The work applies percolation theory to direct, gateway-assisted, and hybrid HAPS networks and derives bounds around density-driven connectivity phase transitions.
+> Scope: Applies percolation theory to direct, gateway-assisted, and hybrid HAPS networks, characterizing density-driven connectivity phase transitions and deriving analytical lower and upper bounds on critical density curves.
 >
-> Limits: Infinite-network and stochastic-geometry results do not by themselves establish finite-site coverage, cost, reliability, or behavior under correlated infrastructure and real propagation.
+> Limits: Asymptotic results from infinite random-geometry models do not substitute for finite-site design, nor do they capture realistic propagation, correlated infrastructure placement, reliability, or full deployment economics.
 >
 > [Primary record](https://arxiv.org/abs/2609.02536)

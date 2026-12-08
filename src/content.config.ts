@@ -99,6 +99,8 @@ const posts = defineCollection({
     gallery: z.boolean().optional().default(false),
     /** Enable Disqus comments on this post. */
     disqus: z.boolean().optional().default(false),
+    /** Embedded Pocket Play interactive game IDs used in this post. */
+    interactiveGames: z.array(z.string()).optional().default([]),
   }),
 });
 
@@ -156,6 +158,8 @@ const news = defineCollection({
       /** Archived/superseded entries keep their route but leave the chronological feed. */
       archived: z.boolean().optional().default(false),
       lastmod: z.coerce.date().optional(),
+      /** Embedded Pocket Play interactive game IDs used in this update. */
+      interactiveGames: z.array(z.string()).optional().default([]),
     })
     .superRefine((entry, context) => {
       if (entry.coverageEnd.getTime() < entry.coverageStart.getTime()) {

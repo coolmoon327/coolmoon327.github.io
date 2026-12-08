@@ -4,7 +4,6 @@ import { withBase } from '@utils/base';
 import { type PostLocale, postRoute } from '@utils/posts';
 import { readingTime } from '@utils/reading-time';
 import type { CollectionEntry } from 'astro:content';
-import { Icon } from 'astro-icon/components';
 
 type LocalPost = CollectionEntry<'posts'>;
 
@@ -19,6 +18,7 @@ interface ExternalPost {
     tags: string[];
     categories: string[];
     image?: string;
+    interactiveGames?: string[];
   };
   body?: undefined;
 }
@@ -28,15 +28,19 @@ type PostEntry = LocalPost | ExternalPost;
 interface Props {
   post: PostEntry;
   locale?: PostLocale;
+  featured?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, featured = false } = Astro.props;
 const isExternal = 'external' in post && post.external === true;
 const localPost = isExternal ? undefined : (post as LocalPost);
 const locale = Astro.props.locale ?? localPost?.data.locale ?? 'en';
 const languageTag = locale === 'zh' ? 'zh-CN' : 'en-US';
+const blogCopy = site.pages.localized[locale].blog;
+const categoryLabels = blogCopy.categoryLabels as Record<string, string>;
 
 const { title, date, description, tags = [], categories = [] } = post.data;
+const interactiveGames = post.data.interactiveGames ?? [];
 const thumbnail = post.data.image;
 const thumbnailSrc = thumbnail ? withBase(thumbnail) : undefined;
 const href = isExternal ? (post as ExternalPost).url : `${site.base}${postRoute(localPost!)}`;
@@ -52,103 +56,196 @@ const readingLabel = minutes
 const published = date instanceof Date ? date : new Date(date);
 const formattedDate = published.toLocaleDateString(languageTag, {
   year: 'numeric',
-  month: 'long',
+  month: 'short',
   day: 'numeric',
 });
-const blogRoot = locale === 'zh' ? '/zh/blog/' : '/blog/';
 ---
 
-<article class:list={['post-card', { 'has-image': Boolean(thumbnailSrc) }]}>
-  <div class="post-card-content">
-    <h2>
-      <a
-        class="post-title"
-        href={href}
-        {...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
-      >
-        {title}
-        {
-          isExternal && (
-            <span class="external-mark" aria-hidden="true">
-              ↗
-            </span>
-          )
-        }
-      </a>
-    </h2>
-
-    {description && <p class="post-description">{description}</p>}
-
-    <p class="post-meta">
-      <time datetime={published.toISOString()}>{formattedDate}</time>
+<article
+  class:list={[
+    'post-card',
+    {
+      'post-card--featured': featured,
+      'has-image': Boolean(thumbnailSrc),
+    },
+  ]}
+>
+  <div class="post-card-top">
+    <div class="post-card-badges">
       {
-        readingLabel && (
-          <>
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{readingLabel}</span>
-            </>
-          </>
+        categories.map((category) => (
+          <button type="button" class="card-category-pill" data-blog-pick-category={category}>
+            {categoryLabels[category] ?? category}
+          </button>
+        ))
+      }
+      {
+        interactiveGames.length > 0 && (
+          <span class="card-interactive-pill">{blogCopy.interactiveBadge}</span>
         )
       }
-    </p>
+    </div>
+    {readingLabel && <span class="card-reading-time">{readingLabel}</span>}
+  </div>
+
+  <div class="post-card-body">
+    <div class="post-card-content">
+      <h2>
+        <a
+          class="post-title"
+          href={href}
+          {...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+        >
+          {title}
+          {
+            isExternal && (
+              <span class="external-mark" aria-hidden="true">
+                ↗
+              </span>
+            )
+          }
+        </a>
+      </h2>
+
+      {description && <p class="post-description">{description}</p>}
+    </div>
 
     {
-      (tags.length > 0 || categories.length > 0) && (
-        <p class="post-tags">
-          <a href={`${site.base}${blogRoot}`} aria-label={formattedDate}>
-            <Icon name="fa-solid:calendar" aria-hidden="true" />
-            <span>{published.getFullYear()}</span>
-          </a>
-          {tags.map((tag) => (
-            <span class="post-taxonomy">
-              <Icon name="fa-solid:hashtag" aria-hidden="true" />
-              {tag}
-            </span>
-          ))}
-          {categories.map((category) => (
-            <span class="post-taxonomy">
-              <Icon name="fa-solid:tag" aria-hidden="true" />
-              {category}
-            </span>
-          ))}
-        </p>
+      thumbnailSrc && (
+        <img
+          class="post-thumbnail"
+          src={thumbnailSrc}
+          alt=""
+          loading="lazy"
+          width="180"
+          height="128"
+        />
       )
     }
   </div>
 
-  {
-    thumbnailSrc && (
-      <img
-        class="post-thumbnail"
-        src={thumbnailSrc}
-        alt=""
-        loading="lazy"
-        width="180"
-        height="128"
-      />
-    )
-  }
+  <div class="post-card-footer">
+    <time datetime={published.toISOString()}>{formattedDate}</time>
+    {
+      tags.length > 0 && (
+        <div class="post-tags">
+          {tags.slice(0, 4).map((tag) => (
+            <button type="button" class="post-taxonomy" data-blog-pick-tag={tag}>
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </div>
 </article>
 
 <style>
   .post-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 1.35rem 1.45rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.95rem;
+    background: var(--global-card-bg-color);
+    transition:
+      transform 0.16s ease,
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
   }
 
-  .post-card.has-image {
-    grid-template-columns: minmax(0, 1fr) minmax(8rem, 11.25rem);
+  .post-card:hover {
+    border-color: color-mix(in srgb, var(--global-theme-color) 55%, var(--global-divider-color));
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+  }
+
+  .post-card--featured {
+    padding: clamp(1.5rem, 3.5vw, 2rem);
+    border-color: color-mix(in srgb, var(--global-theme-color) 42%, var(--global-divider-color));
+    background: color-mix(in srgb, var(--global-theme-color) 5%, var(--global-card-bg-color));
+  }
+
+  .post-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .post-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .card-category-pill,
+  .card-interactive-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.58rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .card-category-pill {
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 28%, var(--global-divider-color));
+    background: color-mix(in srgb, var(--global-theme-color) 8%, var(--global-bg-color));
+    color: var(--global-theme-color);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .card-category-pill:hover {
+    background: color-mix(in srgb, var(--global-theme-color) 16%, var(--global-bg-color));
+  }
+
+  .card-interactive-pill {
+    border: 1px solid var(--global-theme-color);
+    background: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+
+  .card-reading-time {
+    color: var(--global-text-color-light);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .post-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    flex: 1;
+  }
+
+  .post-card.has-image .post-card-body {
+    grid-template-columns: minmax(0, 1fr) minmax(7rem, 10rem);
   }
 
   h2 {
     margin: 0;
-    font-family: var(--font-condensed);
-    font-size: clamp(1.45rem, 4vw, 2rem);
-    line-height: 1.18;
+    font-family: var(--font-sans);
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
     overflow-wrap: anywhere;
+  }
+
+  .post-card--featured h2 {
+    font-size: clamp(1.45rem, 3vw, 1.85rem);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
   }
 
   .post-title {
@@ -162,43 +259,53 @@ const blogRoot = locale === 'zh' ? '/zh/blog/' : '/blog/';
 
   .external-mark {
     margin-left: 0.3em;
-    font-size: 0.65em;
+    font-size: 0.7em;
     opacity: 0.6;
   }
 
   .post-description {
-    max-width: 46rem;
-    margin: 0.75rem 0 0;
+    max-width: 52rem;
+    margin: 0.65rem 0 0;
     color: var(--global-text-color-light);
-    line-height: 1.65;
+    font-size: 0.92rem;
+    line-height: 1.68;
   }
 
-  .post-meta,
+  .post-card--featured .post-description {
+    font-size: 0.98rem;
+  }
+
+  .post-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--global-divider-color);
+    color: var(--global-text-color-light);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
   .post-tags {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem;
-    margin: 0.8rem 0 0;
-    color: var(--global-text-color-light);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
   }
 
-  .post-tags {
-    gap: 0.65rem;
-  }
-
-  .post-tags a,
   .post-taxonomy {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--global-text-color-light);
-    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.15s ease;
   }
 
-  .post-tags a:hover {
+  .post-taxonomy:hover {
     color: var(--global-theme-color);
   }
 
@@ -207,17 +314,17 @@ const blogRoot = locale === 'zh' ? '/zh/blog/' : '/blog/';
     aspect-ratio: 1.4;
     object-fit: cover;
     border: 1px solid var(--global-divider-color);
-    border-radius: 0.45rem;
+    border-radius: 0.55rem;
   }
 
   @media (max-width: 560px) {
-    .post-card.has-image {
+    .post-card.has-image .post-card-body {
       grid-template-columns: 1fr;
     }
 
     .post-thumbnail {
       order: -1;
-      max-height: 12rem;
+      max-height: 11rem;
     }
   }
 </style>

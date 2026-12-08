@@ -125,6 +125,11 @@ const {
     flex-direction: column;
     justify-content: flex-end;
     padding: clamp(1rem, 7%, 1.55rem);
+    background: radial-gradient(
+      circle at 86% 14%,
+      color-mix(in srgb, var(--news-cover-accent) 18%, transparent),
+      transparent 58%
+    );
     isolation: isolate;
   }
 
@@ -167,11 +172,11 @@ const {
 
   .news-cover__title {
     margin: 0;
-    font-family: var(--font-condensed);
-    font-size: clamp(1.45rem, 3vw, 2.3rem);
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 2.5vw, 1.85rem);
     font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 0.98;
+    line-height: 1.15;
     overflow-wrap: anywhere;
     text-wrap: balance;
   }

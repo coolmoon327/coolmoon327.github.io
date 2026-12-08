@@ -21,6 +21,10 @@ export const newsKeywordGroups = {
   ],
   active: [
     'learning-enabled-wireless',
+    'data-driven-communications',
+    'isac',
+    'backscatter-communications',
+    'time-reversal-communications',
     'resource-allocation',
     'online-optimization',
     'wireless-optimization',
@@ -44,7 +48,6 @@ export const newsKeywordGroups = {
     'movable-antennas',
     'ris',
     'noma',
-    'isac',
     'ai-native-wireless',
     'generative-wireless-receivers',
     'distributed-and-gpu-systems',
