@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="区块链应用、设计与系统：交互式精讲全书" data-title-en="Blockchain Applications, Design & Systems — Interactive Study Book">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain Systems Study Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="book.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-shell">
+      <a href="index.html" class="navbar-brand">
+        <span data-lang="zh">区块链精讲全书</span>
+        <span data-lang="en">Blockchain Study Book</span>
+      </a>
+      <div class="navbar-controls">
+        <button type="button" class="language-switch" data-lang-toggle aria-label="Switch language">English</button>
+        <button type="button" class="theme-toggle" data-light-toggle aria-label="Toggle theme" title="Toggle theme">
+          <span data-light-toggle-icon="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span data-light-toggle-icon="sun" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="nav-group"><span data-lang="zh">全书导航</span><span data-lang="en">Chapters</span></div>
+      <a href="index.html" class="active"><span data-lang="zh">📖 封面、总目录与术语字典</span><span data-lang="en">📖 Overview &amp; Master Glossary</span></a>
+      <a href="ch1_part1_foundations.html"><span data-lang="zh">第 1 章：基础与 PoW 挖矿</span><span data-lang="en">Ch 1: Foundations &amp; PoW</span></a>
+      <a href="ch2_part2_and_pki.html"><span data-lang="zh">第 2 章：侧链与 PKI/数字签名</span><span data-lang="en">Ch 2: Sidechains, Signatures &amp; PKI</span></a>
+      <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">第 3 章：以太坊、Gas 与存储</span><span data-lang="en">Ch 3: Ethereum, Gas, Oracles &amp; Storage</span></a>
+      <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">第 4 章：共识、扩容与 DLT</span><span data-lang="en">Ch 4: Consensus, Scaling, HD &amp; DLT</span></a>
+      <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">第 5 章：私有链（Quorum / HLF）</span><span data-lang="en">Ch 5: Private BC (Quorum / HLF)</span></a>
+      <a href="ch6_sequence_diagrams_and_mock.html"><span data-lang="zh">第 6 章：四大时序图与实战</span><span data-lang="en">Ch 6: Sequence Diagrams &amp; Practice</span></a>
+
+      <div class="nav-group"><span data-lang="zh">本页速览</span><span data-lang="en">On This Page</span></div>
+      <div class="toc-local">
+        <a href="#chapters"><span data-lang="zh">全书章节地图</span><span data-lang="en">Chapter Roadmap</span></a>
+        <a href="#master-glossary"><span data-lang="zh">全书缩写总字典</span><span data-lang="en">Master Acronym Glossary</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="chapter-header">
+        <div class="kicker">Interactive Bilingual Study Book · 6 Chapters · Vector Diagrams &amp; Q&amp;A</div>
+        <h1>
+          <span data-lang="zh">区块链应用、设计与系统：零基础交互式全书</span>
+          <span data-lang="en">Blockchain Applications, Design &amp; Systems — Complete Study Book</span>
+        </h1>
+        <p>
+          <span data-lang="zh">从零系统梳理现代区块链底层架构、密码学、以太坊 EVM 与 Gas、8 大共识算法、可扩展性与 DLT、Hyperledger Fabric 及智能合约时序图。支持中英文与明暗主题同步切换，每章配有高清矢量图与可折叠自测题。</span>
+          <span data-lang="en">A ground-up interactive book covering blockchain foundations, Bitcoin PoW, digital signatures &amp; PKI, Ethereum EVM &amp; Gas mechanics, 8 consensus algorithms, scalability &amp; DLT architectures, Hyperledger Fabric, and smart-contract sequence diagrams.</span>
+        </p>
+      </header>
+
+      <section id="chapters">
+        <h2>
+          <span data-lang="zh">一、全书章节地图</span>
+          <span data-lang="en">1. Chapter Roadmap</span>
+        </h2>
+        <div class="chapter-cards">
+          <a class="chapter-card" href="ch1_part1_foundations.html">
+            <div class="ch-num">Chapter 1 · Foundations &amp; PoW</div>
+            <div class="ch-title"><span data-lang="zh">区块链基石、核心性质、选型树与 PoW</span><span data-lang="en">Foundations, Properties, Decision Tree &amp; PoW</span></div>
+            <p class="ch-desc"><span data-lang="zh">6 大性质、4 大支柱、双花解决、Distributed vs Decentralized、GAO/Peck 决策树、Merkle Tree、防窃取已挖区块、Nonce 耗尽与治理。</span><span data-lang="en">6 traits, 4 pillars, double-spend, Distributed vs Decentralized, GAO/Peck tree, Merkle Tree, Coinbase block-theft defense, Nonce exhaustion &amp; governance.</span></p>
+          </a>
+          <a class="chapter-card" href="ch2_part2_and_pki.html">
+            <div class="ch-num">Chapter 2 · Sidechains &amp; PKI</div>
+            <div class="ch-title"><span data-lang="zh">生态应用、侧链与数字签名 / PKI</span><span data-lang="en">Ecosystem, Sidechains, Signatures &amp; PKI</span></div>
+            <p class="ch-desc"><span data-lang="zh">Slock.it、Sidechains（Two-Way Peg）、数字签名（签摘要 vs 机密性）、BTC 交易包 5 字段、CA/X.509/PKI 与 BTC/ETH/HLF 身份管理对比。</span><span data-lang="en">Slock.it, Sidechains (Two-Way Peg), signing the digest vs confidentiality, BTC 5-field Tx, CA/X.509/PKI, and BTC/ETH/HLF identity management.</span></p>
+          </a>
+          <a class="chapter-card" href="ch3_part3_ethereum_sc_gas.html">
+            <div class="ch-num">Chapter 3 · Ethereum &amp; Storage</div>
+            <div class="ch-title"><span data-lang="zh">以太坊、Gas 防死循环、预言机与三大存储</span><span data-lang="en">Ethereum, Gas, Oracles, Nodes &amp; Storage</span></div>
+            <p class="ch-desc"><span data-lang="zh">EOA vs Contract Account（SC 无公私钥）、Gas 与 Block Gas Limit、Reputation Average 公式、ChainLink/TEE、Eclipse 攻击、IPFS/Kademlia DHT 与三大存储。</span><span data-lang="en">EOA vs Contract Account (no keys), Gas infinite-loop prevention, Reputation Average formula, ChainLink/TEE, Eclipse attacks, IPFS/Kademlia DHT &amp; 3 storage mechanisms.</span></p>
+          </a>
+          <a class="chapter-card" href="ch4_part4_consensus_scalability_dag.html">
+            <div class="ch-num">Chapter 4 · Consensus, Scaling &amp; DLT</div>
+            <div class="ch-title"><span data-lang="zh">World State、分叉、HD 爆破、8 大共识与 DLT</span><span data-lang="en">World State, Forks, HD Brute-Force, Consensus &amp; DLT</span></div>
+            <p class="ch-desc"><span data-lang="zh">UTXO vs Account-Balance（MPT 三树解耦）、Soft/Hard Fork 与确认数、HD Wallet 与 ETH Nonce、8 大共识（含 pBFT/Raft 深拆）、Sharding 与 DLT 四大架构。</span><span data-lang="en">UTXO vs Account-Balance (MPT tries), Soft/Hard Forks &amp; confirmations, HD Wallet &amp; ETH Nonce, 8 consensus algorithms (pBFT/Raft), Sharding, and 4 DLT architectures.</span></p>
+          </a>
+          <a class="chapter-card" href="ch5_part5_part6_private_hlf.html">
+            <div class="ch-num">Chapter 5 · Enterprise Private BC</div>
+            <div class="ch-title"><span data-lang="zh">私有链：Quorum、Besu 与 Hyperledger Fabric</span><span data-lang="en">Private Blockchains: Quorum, Besu &amp; HLF</span></div>
+            <p class="ch-desc"><span data-lang="zh">Quorum 混合加密与 4 大缺陷、Besu（Orion/EthSigner）、HLF 5 大核心实体、Private Channel 5 层隔离与 Orderer/Committer 和 Raft 层级辨析。</span><span data-lang="en">Quorum hybrid encryption &amp; 4 shortcomings, Besu (Orion/EthSigner), HLF 5 core entities, 5-layer Channel isolation, and Orderer/Committer vs. Raft roles.</span></p>
+          </a>
+          <a class="chapter-card" href="ch6_sequence_diagrams_and_mock.html">
+            <div class="ch-num">Chapter 6 · Sequence Diagrams</div>
+            <div class="ch-title"><span data-lang="zh">四大智能合约时序图与综合实战</span><span data-lang="en">4 Sequence Diagrams &amp; Architecture Scenarios</span></div>
+            <p class="ch-desc"><span data-lang="zh">Voting、Auctioning、Escrow（二手托管）、Smart Lock Rental（PIN 加密+哈希完整性）四大高清矢量时序图与综合架构场景题。</span><span data-lang="en">Vector sequence diagrams for Voting, Auctioning, Escrow, and Smart Lock Rental (encrypted PIN + hash integrity), plus end-to-end architecture scenarios.</span></p>
+          </a>
+        </div>
+      </section>
+
+      <section id="master-glossary">
+        <h2>
+          <span data-lang="zh">二、全书高频英文缩写与术语总字典</span>
+          <span data-lang="en">2. Master Acronym &amp; Terminology Glossary</span>
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;"><span data-lang="zh">缩写</span><span data-lang="en">Acronym</span></th>
+              <th style="width:34%;"><span data-lang="zh">英文全称</span><span data-lang="en">Full Term</span></th>
+              <th style="width:48%;"><span data-lang="zh">核心含义</span><span data-lang="en">Core Definition</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>BC / DLT</code></td><td>Blockchain / Distributed Ledger Technology</td><td><span data-lang="zh">DLT 是父概念，Blockchain、DAG、Block Lattice、DHT 均属 DLT。</span><span data-lang="en">DLT is the umbrella category covering Blockchain, DAG, Block Lattice, and DHT.</span></td></tr>
+            <tr><td><code>GAO</code></td><td>U.S. Government Accountability Office</td><td><span data-lang="zh">提出“是否需要区块链”的 5 条核心判据与双花解决 5 要素。</span><span data-lang="en">Defines the 5 fit criteria ("To BC or not to BC") and 5 double-spend solution elements.</span></td></tr>
+            <tr><td><code>PoW / PoS / DPoS</code></td><td>Proof of Work / Stake / Delegated PoS</td><td><span data-lang="zh">工作量证明 / 权益证明（ETH 32 ETH）/ 委托权益证明（EOS）。</span><span data-lang="en">Hash puzzle mining / staked validator attestation (32 ETH) / voted block producers (EOS).</span></td></tr>
+            <tr><td><code>PoB / PoA / PoET</code></td><td>Proof of Burn / Authority / Elapsed Time</td><td><span data-lang="zh">黑洞地址烧币 / 身份声誉不连续 RR / Intel SGX 随机等待抽奖。</span><span data-lang="en">Burn coins to eater address / identity+reputation non-consecutive RR / SGX random wait lottery.</span></td></tr>
+            <tr><td><code>pBFT / Raft</code></td><td>Practical Byzantine Fault Tolerance / Raft</td><td><span data-lang="zh">pBFT 容忍 &lt;1/3 恶意（O(n²)，即时最终性）；Raft 任期 T 选主、51% 同意、仅容崩溃（CFT）。</span><span data-lang="en">pBFT tolerates &lt;1/3 malicious nodes (O(n²), instant finality); Raft uses term-T leader &amp; 51% majority (CFT only).</span></td></tr>
+            <tr><td><code>RR</code></td><td>Round-Robin</td><td><span data-lang="zh">轮询机制（轮流坐庄）。PoA 中要求 non-consecutive RR 防垄断。</span><span data-lang="en">Cyclic turn-taking schedule; PoA enforces non-consecutive RR to prevent validator monopoly.</span></td></tr>
+            <tr><td><code>UTXO</code></td><td>Unspent Transaction Output</td><td><span data-lang="zh">Bitcoin 的 World State 模型，花费时必须花掉整张 UTXO 并找零。</span><span data-lang="en">Bitcoin's World State DB; must spend an entire UTXO and return change to prevent double-spending.</span></td></tr>
+            <tr><td><code>EOA / EA</code></td><td>Externally Owned Account / Ethereum Address</td><td><span data-lang="zh">外部账户（有公私钥，可主动发交易）/ 20 字节以太坊地址（0x + 40 hex）。</span><span data-lang="en">Human/wallet-controlled account with key pair / 20-byte hex address (last 20B of Keccak-256).</span></td></tr>
+            <tr><td><code>EVM / SC</code></td><td>Ethereum Virtual Machine / Smart Contract</td><td><span data-lang="zh">安全沙箱 + 可移植虚拟机 / 被动代理合约（有 EA 但无公私钥）。</span><span data-lang="en">Sandboxed portable runtime / passive on-chain code with an EA but no public/private keys.</span></td></tr>
+            <tr><td><code>MPT</code></td><td>Merkle Patricia Trie</td><td><span data-lang="zh">以太坊状态树（stateRoot）、合约存储树（storageRoot）、交易树、收据树的底层结构。</span><span data-lang="en">Ethereum's radix+Merkle hash tree backing stateRoot, storageRoot, transactionsRoot, and receiptsRoot.</span></td></tr>
+            <tr><td><code>HD Wallet</code></td><td>Hierarchical Deterministic Wallet</td><td><span data-lang="zh">由 12 词助记词 + 计数器派生子私钥；已知公钥/BTCA 理论上可正向暴力破解。</span><span data-lang="en">Derives child keys from a 12-word mnemonic + counter; theoretically brute-forceable via Guess→Hash→Compare.</span></td></tr>
+            <tr><td><code>PKI / CA / CRL</code></td><td>Public Key Infrastructure / Certificate Authority / CRL</td><td><span data-lang="zh">防 MITM 攻击的证书体系；CA 签发 X.509 证书且不掌握用户私钥。</span><span data-lang="en">Prevents MITM attacks via CA-signed X.509 certificates; compromised CA still cannot decrypt messages.</span></td></tr>
+            <tr><td><code>TEE / SGX</code></td><td>Trusted Execution Environment / Intel SGX</td><td><span data-lang="zh">硬件安全飞地（Enclave），用于 Town Crier 预言机与 PoET 共识。</span><span data-lang="en">Hardware-isolated enclave with remote attestation; used by Town Crier oracles and PoET consensus.</span></td></tr>
+            <tr><td><code>IPFS / CID / DHT</code></td><td>InterPlanetary File System / Content ID / Distributed Hash Table</td><td><span data-lang="zh">内容寻址 P2P 存储 / 文件内容哈希指纹 / Kademlia O(log N) 路由表（默认不加密，需 Pinning）。</span><span data-lang="en">Content-addressed P2P storage / hash fingerprint / Kademlia O(log N) routing (unencrypted by default; needs Pinning).</span></td></tr>
+            <tr><td><code>ENS</code></td><td>Ethereum Naming Service</td><td><span data-lang="zh">以太坊域名服务，链上交易存小数据（EA 绑定组织名/物理地址）的经典例子。</span><span data-lang="en">Maps an Ethereum Address to human-readable org info/URL on-chain (small on-chain data example).</span></td></tr>
+            <tr><td><code>DAG</code></td><td>Directed Acyclic Graph</td><td><span data-lang="zh">有向无环图（IOTA Tangle），无区块、无挖矿，新交易批准 1–2 笔旧交易。</span><span data-lang="en">Blockless, minerless DLT where each new Tx approves 1–2 prior Txs for high throughput.</span></td></tr>
+            <tr><td><code>HLF / MSP</code></td><td>Hyperledger Fabric / Membership Service Provider</td><td><span data-lang="zh">企业私有链黄金标准 / 基于 PKI 管理注册的实体（VerifierMSP + SignerMSP）。</span><span data-lang="en">Enterprise permissioned BC gold standard / PKI identity manager (channel VerifierMSP + local SignerMSP).</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="chapter-nav">
+        <span></span>
+        <a href="ch1_part1_foundations.html"><span data-lang="zh">开始阅读 第 1 章：基础与 PoW 挖矿 →</span><span data-lang="en">Start Chapter 1: Foundations &amp; PoW →</span></a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

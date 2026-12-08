@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="第 1 章：区块链基础、核心性质与 PoW 挖矿" data-title-en="Chapter 1: Blockchain Foundations, Properties & PoW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1 — Blockchain Study Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="book.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-shell">
+      <a href="index.html" class="navbar-brand">
+        <span data-lang="zh">区块链精讲全书</span>
+        <span data-lang="en">Blockchain Study Book</span>
+      </a>
+      <div class="navbar-controls">
+        <button type="button" class="language-switch" data-lang-toggle aria-label="Switch language">English</button>
+        <button type="button" class="theme-toggle" data-light-toggle aria-label="Toggle theme" title="Toggle theme">
+          <span data-light-toggle-icon="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span data-light-toggle-icon="sun" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="nav-group"><span data-lang="zh">全书导航</span><span data-lang="en">Chapters</span></div>
+      <a href="index.html"><span data-lang="zh">📖 封面、总目录与术语字典</span><span data-lang="en">📖 Overview &amp; Master Glossary</span></a>
+      <a href="ch1_part1_foundations.html" class="active"><span data-lang="zh">第 1 章：基础与 PoW 挖矿</span><span data-lang="en">Ch 1: Foundations &amp; PoW</span></a>
+      <a href="ch2_part2_and_pki.html"><span data-lang="zh">第 2 章：侧链与 PKI/数字签名</span><span data-lang="en">Ch 2: Sidechains, Signatures &amp; PKI</span></a>
+      <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">第 3 章：以太坊、Gas 与存储</span><span data-lang="en">Ch 3: Ethereum, Gas, Oracles &amp; Storage</span></a>
+      <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">第 4 章：共识、扩容与 DLT</span><span data-lang="en">Ch 4: Consensus, Scaling, HD &amp; DLT</span></a>
+      <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">第 5 章：私有链（Quorum / HLF）</span><span data-lang="en">Ch 5: Private BC (Quorum / HLF)</span></a>
+      <a href="ch6_sequence_diagrams_and_mock.html"><span data-lang="zh">第 6 章：四大时序图与实战</span><span data-lang="en">Ch 6: Sequence Diagrams &amp; Practice</span></a>
+
+      <div class="nav-group"><span data-lang="zh">本章小节</span><span data-lang="en">Sections</span></div>
+      <div class="toc-local">
+        <a href="#s1-1"><span data-lang="zh">1.1 定义、支柱与核心性质</span><span data-lang="en">1.1 Definition, Pillars &amp; Traits</span></a>
+        <a href="#s1-2"><span data-lang="zh">1.2 Distributed vs Decentralized</span><span data-lang="en">1.2 Distributed vs Decentralized</span></a>
+        <a href="#s1-3"><span data-lang="zh">1.3 To BC or Not to BC</span><span data-lang="en">1.3 To BC or Not to BC</span></a>
+        <a href="#s1-4"><span data-lang="zh">1.4 区块结构与防窃取区块</span><span data-lang="en">1.4 Block Structure &amp; Anti-Theft</span></a>
+        <a href="#s1-5"><span data-lang="zh">1.5 PoW 难度、Nonce 与并行挖矿</span><span data-lang="en">1.5 PoW, Nonce &amp; Parallel Mining</span></a>
+        <a href="#s1-6"><span data-lang="zh">1.6 挑战、治理与高 Gas 应对</span><span data-lang="en">1.6 Challenges &amp; Governance</span></a>
+        <a href="#s1-qa"><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Practice Q&amp;A</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="chapter-header">
+        <div class="kicker">Chapter 1 · Foundations, Decision Framework &amp; Proof of Work</div>
+        <h1>
+          <span data-lang="zh">第 1 章：区块链底层基石、核心性质、选型树与 PoW 挖矿</span>
+          <span data-lang="en">Chapter 1: Blockchain Foundations, Properties, Decision Tree &amp; PoW</span>
+        </h1>
+        <p>
+          <span data-lang="zh">系统梳理 6 大核心性质、AI vs BC、GAO/Peck 决策树、区块结构与 Merkle Tree、防窃取已挖区块（Coinbase）、256 位 Target 难度公式、Nonce 耗尽与社区治理。</span>
+          <span data-lang="en">Covers the 6 core properties, AI vs BC, GAO/Peck decision tree, Block &amp; Merkle Tree structure, Coinbase block-theft prevention, 256-bit Target difficulty, Nonce exhaustion, and governance.</span>
+        </p>
+      </header>
+
+      <section id="s1-1">
+        <h2><span data-lang="zh">1.1 核心定义、四大支柱、六大性质与双花问题</span><span data-lang="en">1.1 Core Definition, 4 Pillars, 6 Traits &amp; Double-Spend</span></h2>
+        <p data-lang="zh"><span class="term">Blockchain</span> 被定义为：一个 <strong>public（公开）、permanent（永久）、append-only（只能追加不能删改）的 distributed ledger（分布式账本）</strong>。它依靠 <strong>4 大支柱</strong> 与 <strong>GAO 5 要素</strong> 解决数字货币的 <span class="term">Double-Spend Problem（双花问题）</span>：</p>
+        <p data-lang="en">A <span class="term">Blockchain</span> is defined as a <strong>public, permanent, append-only distributed ledger</strong>. It solves the <span class="term">Double-Spend Problem</span> without a central intermediary via <strong>4 Pillars</strong> and <strong>5 GAO Elements</strong>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang="zh">4 大支柱</span><span data-lang="en">4 Pillars</span></th>
+              <th><span data-lang="zh">核心作用</span><span data-lang="en">Core Role</span></th>
+              <th><span data-lang="zh">GAO 双花解决 5 要素</span><span data-lang="en">GAO 5 Double-Spend Solutions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Shared Ledger</strong></td><td><span data-lang="zh">全网节点同步保存同一份不可篡改历史账本。</span><span data-lang="en">All full nodes replicate the same append-only history.</span></td><td>Distributed Public Ledger + Timestamped Append-Only History</td></tr>
+            <tr><td><strong>2. Cryptography</strong></td><td><span data-lang="zh">哈希锁死链条防篡改；公私钥数字签名验证资产所有权。</span><span data-lang="en">Hashing ensures integrity; public-key signatures prove ownership.</span></td><td>Public Key Cryptography</td></tr>
+            <tr><td><strong>3. Consensus</strong></td><td><span data-lang="zh">互不信任的节点按统一协议验证交易并决定记账权。</span><span data-lang="en">Math &amp; network nodes validate transactions without a trusted 3rd party.</span></td><td>Network Consensus</td></tr>
+            <tr><td><strong>4. Smart Contracts</strong></td><td><span data-lang="zh">将业务规则写成链上自动执行的可编程代码。</span><span data-lang="en">Transactions can be programmed to self-execute business logic.</span></td><td>Programmable (Smart Contracts)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <div class="callout-title"><span data-lang="zh">区块链核心性质词库</span><span data-lang="en">Core Blockchain Properties</span></div>
+          <ul>
+            <li><strong>6 Key Traits:</strong> <code>Decentralized</code>, <code>Trust</code>, <code>Integrity</code>, <code>Resiliency</code>, <code>Transparency</code>, <code>Auditing</code>.</li>
+            <li><strong>AI ("Yin") vs. Blockchain ("Yang"):</strong> Blockchain is <code>Deterministic</code>, <code>Permanent / Immutable</code>, and a <code>Verifiable Audit Trail</code>—contrasting AI's probabilistic, changing nature.</li>
+            <li><strong>IEEE 4 Core Technical Benefits:</strong> <code>Cost savings</code>, <code>Security &amp; Immutability</code>, <code>Availability &amp; Transparency</code>, <code>Decentralization</code> (no single point of attack/failure).</li>
+            <li><strong>Supply Chain / Healthcare High-Value Keywords:</strong> <code>Immutability</code>, <code>Traceability</code>, <code>Provenance</code>, <code>Auditability</code>, <code>Authenticity</code>, <code>Disintermediation</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="s1-2">
+        <h2><span data-lang="zh">1.2 概念辨析：Distributed vs. Decentralized</span><span data-lang="en">1.2 Distributed vs. Decentralized</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang="zh">维度</span><span data-lang="en">Aspect</span></th>
+              <th>Distributed</th>
+              <th>Decentralized</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span data-lang="zh">本质层级</span><span data-lang="en">Layer</span></strong></td>
+              <td><strong>Network Architecture</strong> <span data-lang="zh">（网络物理架构）</span></td>
+              <td><strong>Governance Mechanism</strong> <span data-lang="zh">（网络之上的治理机制）</span></td>
+            </tr>
+            <tr>
+              <td><strong><span data-lang="zh">控制权</span><span data-lang="en">Control</span></strong></td>
+              <td><span data-lang="zh">节点地理分散，但<strong>通常仍由单一主服务器（Master Server）中心控制</strong>。</span><span data-lang="en">Nodes spread geographically, but <strong>typically centrally controlled by a master server</strong> (issues managed by owner).</span></td>
+              <td><span data-lang="zh"><strong>无单一中心控制者</strong>，由全网共识算法共同确认交易与治理。</span><span data-lang="en"><strong>NOT centrally controlled</strong>; governed collectively by a consensus algorithm that confirms all transactions.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s1-3">
+        <h2><span data-lang="zh">1.3 架构选型：To BC, or Not to BC？</span><span data-lang="en">1.3 Decision Framework: To BC, or Not to BC?</span></h2>
+        <p data-lang="zh"><strong>GAO 5 条判断准则</strong>：① <code>Shared Data</code>（共享数据）；② <code>Multiple Writers</code>（多方写入）；③ <code>Absence / Low Trust</code>（缺乏完全信任）；④ <code>Opportunity for Disintermediation</code>（去中介需求）；⑤ <code>Transaction Interaction</code>（交易间存在逻辑交互）。满足后按 Peck 决策树选型：</p>
+        <p data-lang="en"><strong>GAO 5 Fit Criteria:</strong> (1) <code>Shared Data</code>, (2) <code>Multiple Writers</code>, (3) <code>Absence / Low Trust</code>, (4) <code>Opportunity for Disintermediation</code>, (5) <code>Transaction Interaction</code>. Then route via the Peck decision tree:</p>
+
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs><marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+              <rect x="18" y="120" width="160" height="64" rx="10" fill="#1c1c1d"/>
+              <text x="98" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">GAO 5 Criteria</text>
+              <text x="98" y="167" text-anchor="middle" fill="#68c0d9" font-size="11">Multiple writers &amp; low trust?</text>
+
+              <line x1="98" y1="184" x2="98" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#arr1)"/>
+              <text x="112" y="222" fill="#dc2626" font-size="12" font-weight="700">NO</text>
+              <rect x="18" y="256" width="160" height="56" rx="10" fill="#ffe8e8" stroke="#cc0000" stroke-width="1.8"/>
+              <text x="98" y="280" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="700">Don't Need BC</text>
+              <text x="98" y="299" text-anchor="middle" fill="#7f1d1d" font-size="11">Traditional DB (Fast)</text>
+
+              <line x1="178" y1="152" x2="245" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arr1)"/>
+              <text x="210" y="142" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">YES</text>
+
+              <rect x="252" y="114" width="195" height="76" rx="10" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="349" y="142" text-anchor="middle" fill="#6b0565" font-size="12.5" font-weight="700">Need Private Data?</text>
+              <text x="349" y="162" text-anchor="middle" fill="#8a0686" font-size="11">Restrict read/write access?</text>
+
+              <line x1="447" y1="132" x2="545" y2="78" stroke="#475569" stroke-width="2" marker-end="url(#arr1)"/>
+              <text x="488" y="92" fill="#16a34a" font-size="12" font-weight="700">YES</text>
+              <rect x="552" y="34" width="286" height="82" rx="10" fill="#fff8d8" stroke="#e7c000" stroke-width="2"/>
+              <text x="695" y="60" text-anchor="middle" fill="#6b5900" font-size="13.5" font-weight="700">Permissioned / Private BC</text>
+              <text x="695" y="80" text-anchor="middle" fill="#6b5900" font-size="11.5">e.g., Hyperledger Fabric (Medium Speed)</text>
+              <text x="695" y="99" text-anchor="middle" fill="#8a7300" font-size="11">Supply Chain · Healthcare · Banking</text>
+
+              <line x1="447" y1="170" x2="515" y2="218" stroke="#475569" stroke-width="2" marker-end="url(#arr1)"/>
+              <text x="470" y="210" fill="#dc2626" font-size="12" font-weight="700">NO</text>
+
+              <rect x="522" y="190" width="145" height="68" rx="10" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="594" y="218" text-anchor="middle" fill="#6b0565" font-size="12" font-weight="700">Control Software</text>
+              <text x="594" y="238" text-anchor="middle" fill="#8a0686" font-size="11">Upgrades?</text>
+
+              <line x1="594" y1="190" x2="645" y2="122" stroke="#475569" stroke-width="2" marker-end="url(#arr1)"/>
+              <text x="632" y="162" fill="#16a34a" font-size="11" font-weight="700">YES</text>
+
+              <line x1="667" y1="224" x2="710" y2="224" stroke="#475569" stroke-width="2" marker-end="url(#arr1)"/>
+              <text x="688" y="214" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">NO</text>
+              <rect x="716" y="184" width="128" height="80" rx="10" fill="#e2f5ec" stroke="#42b983" stroke-width="2"/>
+              <text x="780" y="213" text-anchor="middle" fill="#215d42" font-size="13.5" font-weight="700">Public BC</text>
+              <text x="780" y="233" text-anchor="middle" fill="#215d42" font-size="11">BTC / Ethereum</text>
+              <text x="780" y="250" text-anchor="middle" fill="#359469" font-size="10.5">(Slow · Open)</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 1.1：</strong>GAO 5 标准与 Peck 决策树。</span>
+            <span data-lang="en"><strong>Fig. 1.1:</strong> GAO 5 Criteria &amp; Peck Blockchain Decision Flowchart.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="s1-4">
+        <h2><span data-lang="zh">1.4 区块结构、Merkle Tree 与“防窃取已挖区块”</span><span data-lang="en">1.4 Block Structure, Merkle Tree &amp; Anti-Theft Defense</span></h2>
+        <p data-lang="zh">每个区块分为 <strong>Block Header（区块头）</strong>（含 <code>Version</code>、<code>Previous Block Hash</code>、<code>Merkle Root</code>、<code>Timestamp / Difficulty Target</code>、<code>32-bit Nonce</code>）和 <strong>Block Body（交易列表）</strong>。<strong>第 1 笔交易永远是 <span class="term">Coinbase Transaction</span></strong>（凭空铸造新币给矿工，无前置 UTXO 输入，因此<strong>本身不需要数字签名</strong>）。</p>
+        <p data-lang="en">Each block contains a <strong>Block Header</strong> (<code>Version</code>, <code>Previous Block Hash</code>, <code>Merkle Root</code>, <code>Timestamp / Difficulty Target</code>, <code>32-bit Nonce</code>) and a <strong>List of Transactions</strong>. The <strong>first transaction is always the <span class="term">Coinbase Transaction</span></strong> (minting newly generated coins to the winning miner; it has no prior UTXO input and is therefore <strong>not digitally signed itself</strong>).</p>
+
+        <div class="callout exam">
+          <div class="callout-title"><span data-lang="zh">核心机制：如何防止他人窃取已挖出的区块（Stealing a Mined Block）？</span><span data-lang="en">Core Mechanism: Preventing Stealing a Mined Block</span></div>
+          <p data-lang="zh">恶意矿工截获矿工 A 解出的区块后，若把第 1 笔 <code>Coinbase Transaction</code> 中的领奖地址改成自己的地址并复用原 <code>Nonce</code>：① <strong>Coinbase 绑定在 Merkle Tree 中</strong>，改地址立刻改变 <code>Merkle Root</code>；② <strong>Hashing 雪崩效应</strong>导致 <code>Block Header</code> 变化，原 <code>Nonce</code> 立即失效（不再小于 <code>Target</code>），攻击者被迫从头重挖；③ 区块内其他普通交易均受发送方 <strong>Digital Signatures</strong> 保护，同样无法篡改。</p>
+          <p data-lang="en">If a malicious miner intercepts a solved block and replaces the winning miner's BTC/ETH address in the <strong>Coinbase Transaction</strong>: (1) changing Coinbase changes its hash and therefore the <strong>Merkle Root</strong> inside the <strong>Block Header</strong>; (2) due to cryptographic <strong>Hashing</strong>, the original <strong>Nonce</strong> immediately becomes invalid (hash no longer below Target), forcing the attacker to re-mine from scratch; (3) all regular user transactions are protected by senders' <strong>Digital Signatures</strong>.</p>
+        </div>
+
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#cc0000"/></marker>
+                <marker id="arrPurp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker>
+              </defs>
+              <rect x="18" y="16" width="380" height="158" rx="10" fill="#f8f9fa" stroke="#1c1c1d" stroke-width="1.8"/>
+              <rect x="18" y="16" width="380" height="30" rx="8" fill="#1c1c1d"/>
+              <text x="208" y="36" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">Block Header (Hashed by PoW)</text>
+              <text x="32" y="66" fill="#334155" font-size="11.5">• Version | Timestamp | Difficulty Target (256-bit)</text>
+              <text x="32" y="88" fill="#334155" font-size="11.5">• Previous Block Hash</text>
+              <rect x="30" y="99" width="356" height="27" rx="6" fill="#ffe8e8" stroke="#cc0000"/>
+              <text x="40" y="117" fill="#991b1b" font-size="11.5" font-weight="700">• Merkle Root ← Changes on Coinbase edit!</text>
+              <rect x="30" y="134" width="356" height="27" rx="6" fill="#fff8d8" stroke="#e7c000"/>
+              <text x="40" y="152" fill="#6b5900" font-size="11.5" font-weight="700">• Nonce (32-bit) ← Old Nonce invalidated!</text>
+
+              <line x1="398" y1="95" x2="462" y2="95" stroke="#cc0000" stroke-width="2.2" marker-end="url(#arrRed)"/>
+              <rect x="468" y="42" width="372" height="106" rx="10" fill="#ffe8e8" stroke="#cc0000" stroke-width="1.8"/>
+              <text x="654" y="68" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="700">PoW Verification Fails Immediately</text>
+              <text x="654" y="91" text-anchor="middle" fill="#7f1d1d" font-size="11.5">H(Modified Header + Old Nonce) &gt; Target</text>
+              <text x="654" y="114" text-anchor="middle" fill="#7f1d1d" font-size="11">Network rejects stolen block; attacker must re-mine.</text>
+
+              <rect x="132" y="198" width="152" height="30" rx="6" fill="#ffe8e8" stroke="#cc0000"/>
+              <text x="208" y="218" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="700">Root = H(H01 || H23)</text>
+              <line x1="208" y1="198" x2="208" y2="128" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+              <rect x="38" y="246" width="122" height="26" rx="6" fill="#ffe8e8" stroke="#cc0000"/>
+              <text x="99" y="263" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">H01 = H(H0||H1)</text>
+              <rect x="256" y="246" width="122" height="26" rx="6" fill="#f3e8ff" stroke="#b509ac"/>
+              <text x="317" y="263" text-anchor="middle" fill="#6b0565" font-size="11">H23 = H(H2||H3)</text>
+              <line x1="118" y1="246" x2="178" y2="228" stroke="#cc0000" stroke-width="1.8" marker-end="url(#arrRed)"/>
+              <line x1="298" y1="246" x2="238" y2="228" stroke="#b509ac" stroke-width="1.5" marker-end="url(#arrPurp)"/>
+
+              <rect x="16" y="290" width="154" height="36" rx="6" fill="#cc0000"/>
+              <text x="93" y="306" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Tx0: Coinbase Tx</text>
+              <text x="93" y="320" text-anchor="middle" fill="#fecaca" font-size="9.5">Attacker edits addr → H0 changes</text>
+
+              <rect x="182" y="290" width="90" height="36" rx="6" fill="#f3f4f6" stroke="#6c757d"/>
+              <text x="227" y="306" text-anchor="middle" fill="#1a1a1a" font-size="10.5" font-weight="700">Tx1 (Signed)</text>
+              <text x="227" y="320" text-anchor="middle" fill="#6c757d" font-size="9.5">Digital Sig</text>
+              <rect x="284" y="290" width="90" height="36" rx="6" fill="#f3f4f6" stroke="#6c757d"/>
+              <text x="329" y="306" text-anchor="middle" fill="#1a1a1a" font-size="10.5" font-weight="700">Tx2 (Signed)</text>
+              <text x="329" y="320" text-anchor="middle" fill="#6c757d" font-size="9.5">Digital Sig</text>
+              <rect x="386" y="290" width="90" height="36" rx="6" fill="#f3f4f6" stroke="#6c757d"/>
+              <text x="431" y="306" text-anchor="middle" fill="#1a1a1a" font-size="10.5" font-weight="700">Tx3 (Signed)</text>
+              <text x="431" y="320" text-anchor="middle" fill="#6c757d" font-size="9.5">Digital Sig</text>
+
+              <line x1="86" y1="290" x2="86" y2="274" stroke="#cc0000" stroke-width="1.8" marker-end="url(#arrRed)"/>
+              <line x1="215" y1="290" x2="128" y2="274" stroke="#6c757d" stroke-width="1.3"/>
+              <line x1="320" y1="290" x2="310" y2="274" stroke="#6c757d" stroke-width="1.3"/>
+              <line x1="420" y1="290" x2="340" y2="274" stroke="#6c757d" stroke-width="1.3"/>
+
+              <rect x="502" y="196" width="338" height="128" rx="10" fill="#e2f5ec" stroke="#42b983" stroke-width="1.6"/>
+              <text x="671" y="222" text-anchor="middle" fill="#215d42" font-size="12.5" font-weight="700">Defense Layer 2: Digital Signatures</text>
+              <text x="518" y="248" fill="#215d42" font-size="11">• Regular Txs (Tx1..Tx3) carry sender signatures</text>
+              <text x="518" y="270" fill="#215d42" font-size="11">• Any node verifies via sender's Public Key</text>
+              <text x="518" y="292" fill="#215d42" font-size="11">• Coinbase reward can later only be spent by</text>
+              <text x="518" y="310" fill="#215d42" font-size="11">  the honest miner holding its Private Key</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 1.2：</strong>区块结构、Merkle Tree 与防窃取已挖区块连锁机制。</span>
+            <span data-lang="en"><strong>Fig. 1.2:</strong> Block Structure, Merkle Tree &amp; Coinbase Anti-Theft Chain Reaction.</span>
+          </figcaption>
+        </figure>
+        <div class="formula">BTC Avg TPS: (1,048,576 bytes / 380.04 bytes) ≈ 2,759.12 Tx / 600 s ≈ 4.6 TPS</div>
+      </section>
+
+      <section id="s1-5">
+        <h2><span data-lang="zh">1.5 PoW 难度公式、256 位 Target、Nonce 耗尽与并行挖矿</span><span data-lang="en">1.5 PoW Difficulty, 256-bit Target, Nonce Exhaustion &amp; Parallel Mining</span></h2>
+        <div class="formula">difficulty = max_target / current_target    (recalculated every 2,016 blocks)<br/>max_target = 0x00000000FFFF0000000000000000000000000000000000000000000000000000</div>
+        <ul data-lang="zh">
+          <li><strong>Target 是什么？</strong>256 位无符号大整数（64 位十六进制）。挖矿判据是 <code>SHA256(Block Header) &lt; current_target</code>——<code>current_target</code> 越小（开头 <code>0</code> 越多），中奖区间越窄，<code>difficulty</code> 越大。</li>
+          <li><strong>32 位 Nonce 耗尽怎么办？</strong>2^32 ≈ 40 亿次试完仍无解时，改变区块头中任意 1 bit（微调 <code>Timestamp</code> 几秒、丢弃 1 笔交易或重排交易改变 <code>Merkle Root</code>），再从 0 重新枚举。</li>
+          <li><strong>并行挖矿 3 种方式</strong>：① 并行校验交易（余额+签名）；② 并行算 Merkle Tree；③ 切片 40 亿 Nonce 搜索空间（矿池 <code>Mining Pools</code> 导致重新中心化）。</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>What is Target?</strong> A 256-bit unsigned integer (64 hex chars). Mining requires <code>SHA256(Block Header) &lt; current_target</code>; smaller <code>current_target</code> (more leading zeros) means higher <code>difficulty</code>.</li>
+          <li><strong>32-bit Nonce Exhaustion:</strong> After all 2^32 (~4B) tries fail, flip 1 bit in the header (adjust <code>Timestamp</code> by a few seconds, drop 1 Tx, or rearrange Txs to change <code>Merkle Root</code>) and loop again.</li>
+          <li><strong>3 Ways to Parallelize Mining:</strong> (1) Validate collected Txs (balance &amp; signature), (2) compute the Merkle Tree, (3) slice the 4B Nonce search space (caveat: <code>Mining Pools</code> re-centralize hash power).</li>
+        </ul>
+      </section>
+
+      <section id="s1-6">
+        <h2><span data-lang="zh">1.6 挑战（含量子计算）、社区治理与高 Gas 应对</span><span data-lang="en">1.6 Challenges (incl. Quantum), Governance &amp; High ETH Cost</span></h2>
+        <ul data-lang="zh">
+          <li><strong>非安全挑战</strong>：<code>Scalability</code>、<code>Blocktime</code>、<code>Power consumption</code>、<code>Governance</code>、<code>Interoperability</code>、<code>GDPR</code>、SC 的 <code>Un-upgradable / Deterministic / Oracles</code>。</li>
+          <li><strong>安全挑战</strong>：<code>Trusted oracles</code>、<code>SC bugs</code>、<code>Privacy</code>、<code>Key management</code>、<code>51% attacks</code>、<strong>Quantum Computing</strong>（<code>RSA / ECDSA / DSA</code> 不再安全；<code>AES / SHA-2 / SHA-3</code> 需增大密钥/输出长度）。</li>
+          <li><strong>治理对比</strong>：Bitcoin 走保守的 <code>BIPs</code> + <code>Bitcoin Core</code> + 链下社会共识（SegWit, Taproot）；Ethereum 走敏捷的 <code>EIPs</code> + 多客户端（Geth/Nethermind）+ <code>AllCoreDevs</code>（EIP-1559, The Merge）。</li>
+          <li><strong>应对高昂 ETH 成本</strong>：① Private BC（免费）；② Layer 2（zkSync, Arbitrum）；③ Sidechains（Polygon, BSC, Fantom）；④ PoS 链（Cardano）。</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>Non-Security Challenges:</strong> <code>Scalability</code>, <code>Blocktime</code>, <code>Power consumption</code>, <code>Governance</code>, <code>Interoperability</code>, <code>GDPR</code>, Smart Contracts (<code>Un-upgradable, Deterministic, Limited, Oracles</code>).</li>
+          <li><strong>Security Challenges:</strong> <code>Trusted oracles</code>, <code>SC vulnerabilities</code>, <code>Privacy</code>, <code>Key storage &amp; management</code>, <code>51% attacks</code>, and <strong>Quantum Computing</strong> (<code>RSA / ECDSA / DSA</code> become insecure; <code>AES / SHA-2 / SHA-3</code> require larger key/output sizes).</li>
+          <li><strong>Governance:</strong> Bitcoin uses conservative <code>BIPs</code> + <code>Bitcoin Core</code> + off-chain social consensus (SegWit, Taproot); Ethereum uses agile <code>EIPs</code> + multiple clients (Geth, Nethermind) + <code>AllCoreDevs</code> (EIP-1559, Merge).</li>
+          <li><strong>Addressing High ETH Cost:</strong> Private BC (free), Layer 2 (zkSync, Arbitrum), Sidechains (Polygon, BSC, Fantom), or PoS chains (Cardano).</li>
+        </ul>
+      </section>
+
+      <section id="s1-qa">
+        <h2><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Chapter 1 Practice Q&amp;A</span></h2>
+
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Core</span>Q1: How does a blockchain prevent a malicious miner from stealing an already mined block by replacing the winner's address in the Coinbase transaction?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">
+              The miner's reward address is inside the first transaction (<strong>Coinbase transaction</strong>), which is hashed into the block's <strong>Merkle Tree</strong>. Replacing the address changes the Coinbase hash, which alters the <strong>Merkle Root</strong> in the <strong>Block Header</strong>. Because of cryptographic <strong>hashing</strong>, the old <strong>Nonce</strong> no longer produces a header hash below the <strong>Difficulty Target</strong>, so the network rejects the stolen block and forces the attacker to re-mine from scratch. Meanwhile, all regular user transactions are protected by senders' <strong>Digital Signatures</strong>.
+            </div>
+          </details>
+        </div>
+
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Concept</span>Q2: Distinguish between a "Distributed" system and a "Decentralized" system.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">
+              <strong>Distributed</strong> is a <strong>network architecture</strong> where nodes are geographically spread out yet typically centrally controlled by a master server. <strong>Decentralized</strong> is a <strong>governance mechanism</strong> on top of a network with no central authority; transactions and state are governed collectively by a consensus algorithm.
+            </div>
+          </details>
+        </div>
+
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">What-if</span>Q3: What happens when a Bitcoin miner exhausts all 2^32 values of the 32-bit Nonce without solving the PoW puzzle?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">
+              The miner changes at least <strong>1 bit in the Block Header</strong>—by adjusting the <strong>Timestamp</strong> by a few seconds, dropping one transaction, or rearranging transactions (which changes the <strong>Merkle Root</strong>)—and loops through the 32-bit Nonce space again.
+            </div>
+          </details>
+        </div>
+
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Scenario</span>Q4: Competing pharmaceutical companies want to track drug provenance without a central intermediary while keeping pricing private. Traditional DB, Public BC, or Permissioned BC?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">
+              A <strong>Permissioned / Private Consortium Blockchain</strong> (e.g., Hyperledger Fabric). The use case meets all <strong>GAO criteria</strong> (shared data, multiple writers, low trust, disintermediation, interacting transactions), ruling out a traditional DB. Because commercial pricing requires <strong>data privacy</strong> and controlled membership/software governance, a Permissioned BC is required over a Public BC.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a href="index.html"><span data-lang="zh">← 返回全书总目录</span><span data-lang="en">← Overview &amp; Glossary</span></a>
+        <a href="ch2_part2_and_pki.html"><span data-lang="zh">下一章：第 2 章 侧链与 PKI/数字签名 →</span><span data-lang="en">Next: Ch 2 Sidechains &amp; PKI →</span></a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

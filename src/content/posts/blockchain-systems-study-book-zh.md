@@ -14,6 +14,7 @@ sourceId: "manual-blockchain-systems-study-book"
 translationKey: "manual-blockchain-systems-study-book"
 generated: false
 draft: false
+bookEmbed: "/books/blockchain-study-book/index.html"
 ---
 
 这篇长文以“书”的结构从零系统梳理现代区块链的核心原理与工程架构：从比特币工作量证明、密码学与 PKI 身份体系出发，深入以太坊 EVM、Gas 防死循环与 MPT 状态树，再到 8 大共识算法对比、可扩展性与 DAG、企业级私有链 Hyperledger Fabric，以及完整的智能合约时序图实战。每章末尾均附有可折叠的自测题与参考答案。

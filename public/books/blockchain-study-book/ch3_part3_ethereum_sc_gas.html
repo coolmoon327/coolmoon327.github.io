@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="第 3 章：以太坊、EVM、Gas、预言机与三大存储" data-title-en="Chapter 3: Ethereum, EVM, Gas, Oracles & Storage">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3 — Blockchain Study Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="book.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-shell">
+      <a href="index.html" class="navbar-brand">
+        <span data-lang="zh">区块链精讲全书</span>
+        <span data-lang="en">Blockchain Study Book</span>
+      </a>
+      <div class="navbar-controls">
+        <button type="button" class="language-switch" data-lang-toggle aria-label="Switch language">English</button>
+        <button type="button" class="theme-toggle" data-light-toggle aria-label="Toggle theme" title="Toggle theme">
+          <span data-light-toggle-icon="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span data-light-toggle-icon="sun" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="nav-group"><span data-lang="zh">全书导航</span><span data-lang="en">Chapters</span></div>
+      <a href="index.html"><span data-lang="zh">📖 封面、总目录与术语字典</span><span data-lang="en">📖 Overview &amp; Master Glossary</span></a>
+      <a href="ch1_part1_foundations.html"><span data-lang="zh">第 1 章：基础与 PoW 挖矿</span><span data-lang="en">Ch 1: Foundations &amp; PoW</span></a>
+      <a href="ch2_part2_and_pki.html"><span data-lang="zh">第 2 章：侧链与 PKI/数字签名</span><span data-lang="en">Ch 2: Sidechains, Signatures &amp; PKI</span></a>
+      <a href="ch3_part3_ethereum_sc_gas.html" class="active"><span data-lang="zh">第 3 章：以太坊、Gas 与存储</span><span data-lang="en">Ch 3: Ethereum, Gas, Oracles &amp; Storage</span></a>
+      <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">第 4 章：共识、扩容与 DLT</span><span data-lang="en">Ch 4: Consensus, Scaling, HD &amp; DLT</span></a>
+      <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">第 5 章：私有链（Quorum / HLF）</span><span data-lang="en">Ch 5: Private BC (Quorum / HLF)</span></a>
+      <a href="ch6_sequence_diagrams_and_mock.html"><span data-lang="zh">第 6 章：四大时序图与实战</span><span data-lang="en">Ch 6: Sequence Diagrams &amp; Practice</span></a>
+
+      <div class="nav-group"><span data-lang="zh">本章小节</span><span data-lang="en">Sections</span></div>
+      <div class="toc-local">
+        <a href="#s3-1"><span data-lang="zh">3.1 EVM 与 SC 为何无公私钥</span><span data-lang="en">3.1 EVM &amp; Why SC Has No Keys</span></a>
+        <a href="#s3-2"><span data-lang="zh">3.2 Oracle Problem（ChainLink / TEE）</span><span data-lang="en">3.2 Oracles (ChainLink / TEE)</span></a>
+        <a href="#s3-3"><span data-lang="zh">3.3 Full vs Light Node &amp; Eclipse</span><span data-lang="en">3.3 Nodes &amp; Eclipse Attack</span></a>
+        <a href="#s3-4"><span data-lang="zh">3.4 三大存储机制与 IPFS/DHT</span><span data-lang="en">3.4 Three Storage Mechanisms</span></a>
+        <a href="#s3-5"><span data-lang="zh">3.5 Gas 防死循环与 Block Gas Limit</span><span data-lang="en">3.5 Gas &amp; Infinite Loop Defense</span></a>
+        <a href="#s3-6"><span data-lang="zh">3.6 省 Gas 编程（Reputation Avg）</span><span data-lang="en">3.6 Gas-Efficient Coding</span></a>
+        <a href="#s3-7"><span data-lang="zh">3.7 可升级合约与 ERC-20</span><span data-lang="en">3.7 Upgradable SC &amp; ERC-20</span></a>
+        <a href="#s3-qa"><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Practice Q&amp;A</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="chapter-header">
+        <div class="kicker">Chapter 3 · Ethereum, EVM, Gas, Oracles &amp; Decentralized Storage</div>
+        <h1>
+          <span data-lang="zh">第 3 章：以太坊、EVM、Gas 防死循环、预言机与三大存储</span>
+          <span data-lang="en">Chapter 3: Ethereum, EVM, Gas Defense, Oracles &amp; 3 Storage Mechanisms</span>
+        </h1>
+        <p>
+          <span data-lang="zh">深度解析 SC 为何无公私钥、ChainLink/TEE 预言机、Eclipse 攻击、IPFS/Kademlia DHT/Cloud/On-chain 三大存储、Gas 防死循环与 Reputation Average 公式。</span>
+          <span data-lang="en">Covers why Smart Contracts lack keys, ChainLink/TEE Oracles, Eclipse attacks, 3 storage mechanisms (with IPFS Kademlia DHT), Gas infinite-loop prevention, and the O(1) Reputation Average formula.</span>
+        </p>
+      </header>
+
+      <section id="s3-1">
+        <h2><span data-lang="zh">3.1 EVM 与核心机制：为什么智能合约没有 Public/Private Keys？</span><span data-lang="en">3.1 EVM &amp; Why Smart Contracts Have NO Public/Private Keys</span></h2>
+        <p data-lang="zh"><strong>EVM 两目标</strong>：① <code>Security</code>（安全沙箱，禁止合约访问宿主机文件系统或网络）；② <code>Portability</code>（跨平台可移植性）。<strong>SC 编程 5 特性</strong>：多节点重复执行、<code>Deterministic</code>、高金融风险、需付 Gas、部署后 <code>Immutable</code>。</p>
+        <p data-lang="en"><strong>EVM 2 Goals:</strong> (1) <code>Security</code> (sandboxed from host filesystem/network), (2) <code>Portability</code>. <strong>SC Traits:</strong> replicated execution across thousands of nodes, strictly <code>Deterministic</code>, high financial stakes, requires Gas, permanently <code>Immutable</code>.</p>
+
+        <div class="callout exam">
+          <div class="callout-title"><span data-lang="zh">核心问题：Why does a Smart Contract have an EA, but NO Public/Private Keys?</span><span data-lang="en">Core Question: Why a Smart Contract Has an EA but NO Keys</span></div>
+          <ol data-lang="zh">
+            <li><strong>公开账本无法保密私钥</strong>：合约代码公开存储在全网节点上由矿工执行，无法在透明公链上保守私钥秘密。</li>
+            <li><strong>被动代理（Passive Agent）</strong>：合约不能主动发起交易，只能在收到 EOA 已签名交易或合约消息时才被动触发，因此无需私钥签名。</li>
+            <li><strong>需要固定 EA 持币与被调用</strong>：Account-Balance 模型赋予合约固定地址，使其能直接托管 ETH（如押金 Escrow）并被外部按地址调用。</li>
+          </ol>
+          <ol data-lang="en">
+            <li><strong>Cannot hide a secret on a public ledger:</strong> Smart Contract bytecode and state live publicly on-chain across all nodes; a private key cannot stay secret.</li>
+            <li><strong>Passive Agent:</strong> A Smart Contract cannot initiate transactions on its own—it is only triggered by signed EOA transactions or messages.</li>
+            <li><strong>Fixed EA for holding funds &amp; invocation:</strong> Under Ethereum's Account-Balance model, the EA lets the contract escrow ETH and receive calls.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="s3-2">
+        <h2><span data-lang="zh">3.2 Oracle Problem：为什么 SC 不能直接调外部 API？</span><span data-lang="en">3.2 The Oracle Problem: Why SCs Cannot Call External APIs</span></h2>
+        <p data-lang="zh"><strong>原因</strong>：若每个矿工节点各自直接调用外部 API（如实时天气、股价），不同节点在不同毫秒拿到不同结果，会破坏 <strong>Determinism（确定性）</strong> 导致全网无法达成共识。</p>
+        <p data-lang="en"><strong>Why:</strong> Every mining node executes the contract independently; calling an external API directly yields different values at different timestamps (or timeouts), breaking <strong>Determinism</strong> and preventing consensus.</p>
+
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker>
+                <marker id="arr3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#42b983"/></marker>
+              </defs>
+              <rect x="14" y="14" width="430" height="192" rx="12" fill="#f8f9fa" stroke="#1c1c1d" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <text x="28" y="34" fill="#1c1c1d" font-size="11.5" font-weight="700">On-Chain (Deterministic)</text>
+              <rect x="26" y="76" width="115" height="66" rx="8" fill="#1c1c1d"/>
+              <text x="83" y="104" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">USER-SC</text>
+              <text x="83" y="124" text-anchor="middle" fill="#68c0d9" font-size="10.5">Request / Callback</text>
+
+              <rect x="192" y="44" width="236" height="148" rx="10" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="310" y="64" text-anchor="middle" fill="#6b0565" font-size="12" font-weight="700">CHAINLINK-SC (3 Sub-Contracts)</text>
+              <rect x="206" y="74" width="208" height="27" rx="5" fill="#fff" stroke="#b509ac"/><text x="310" y="92" text-anchor="middle" fill="#6b0565" font-size="10.5" font-weight="700">1. Reputation Contract</text>
+              <rect x="206" y="109" width="208" height="27" rx="5" fill="#fff" stroke="#b509ac"/><text x="310" y="127" text-anchor="middle" fill="#6b0565" font-size="10.5" font-weight="700">2. Order-Matching Contract</text>
+              <rect x="206" y="144" width="208" height="32" rx="5" fill="#e2f5ec" stroke="#42b983"/><text x="310" y="164" text-anchor="middle" fill="#215d42" font-size="10.5" font-weight="700">3. Aggregating Contract</text>
+
+              <line x1="141" y1="98" x2="189" y2="98" stroke="#b509ac" stroke-width="2" marker-end="url(#arr3)"/>
+              <line x1="192" y1="160" x2="144" y2="128" stroke="#42b983" stroke-width="2" marker-end="url(#arr3g)"/>
+
+              <rect x="492" y="30" width="166" height="42" rx="8" fill="#fff8d8" stroke="#e7c000" stroke-width="1.5"/>
+              <text x="575" y="48" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="700">ChainLink Node 1</text>
+              <text x="575" y="64" text-anchor="middle" fill="#8a7300" font-size="10">Core + External Adapter</text>
+              <rect x="492" y="88" width="166" height="42" rx="8" fill="#fff8d8" stroke="#e7c000" stroke-width="1.5"/>
+              <text x="575" y="106" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="700">ChainLink Node 2</text>
+              <text x="575" y="122" text-anchor="middle" fill="#8a7300" font-size="10">Core + External Adapter</text>
+              <rect x="492" y="146" width="166" height="42" rx="8" fill="#fff8d8" stroke="#e7c000" stroke-width="1.5"/>
+              <text x="575" y="164" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="700">ChainLink Node N</text>
+              <text x="575" y="180" text-anchor="middle" fill="#8a7300" font-size="10">Core + External Adapter</text>
+
+              <rect x="712" y="68" width="132" height="82" rx="10" fill="#f3f4f6" stroke="#6c757d" stroke-width="1.8"/>
+              <text x="778" y="100" text-anchor="middle" fill="#1a1a1a" font-size="12.5" font-weight="700">External API</text>
+              <text x="778" y="120" text-anchor="middle" fill="#6c757d" font-size="10.5">Weather / Stock</text>
+              <text x="778" y="137" text-anchor="middle" fill="#6c757d" font-size="10.5">Price / Flight</text>
+
+              <line x1="428" y1="120" x2="489" y2="51" stroke="#b509ac" stroke-width="1.5" marker-end="url(#arr3)"/>
+              <line x1="428" y1="124" x2="489" y2="109" stroke="#b509ac" stroke-width="1.5" marker-end="url(#arr3)"/>
+              <line x1="428" y1="128" x2="489" y2="167" stroke="#b509ac" stroke-width="1.5" marker-end="url(#arr3)"/>
+              <line x1="658" y1="51" x2="709" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arr3)"/>
+              <line x1="658" y1="109" x2="709" y2="109" stroke="#475569" stroke-width="1.5" marker-end="url(#arr3)"/>
+              <line x1="658" y1="167" x2="709" y2="128" stroke="#475569" stroke-width="1.5" marker-end="url(#arr3)"/>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 3.1：</strong>ChainLink 去中心化预言机内部实体架构；另配 <strong>Timer Oracle</strong> 定时触发截止事件，以及 <strong>TEE (Intel SGX / Town Crier)</strong> 硬件飞地远程证明方案。</span>
+            <span data-lang="en"><strong>Fig. 3.1:</strong> ChainLink Decentralized Oracle entities; complemented by <strong>Timer Oracles</strong> for deadlines and <strong>TEE (Intel SGX / Town Crier)</strong> attested enclaves.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="s3-3">
+        <h2><span data-lang="zh">3.3 Full Node vs. Light Node 与 Eclipse Attack</span><span data-lang="en">3.3 Full vs. Light Nodes &amp; Eclipse Attacks</span></h2>
+        <p data-lang="zh"><strong>Full Node（如 Geth）</strong>下载并验证全链，<code>Trustless</code> 但存储开销大；<strong>Light Node</strong> 仅下载 <code>Block Headers</code>，依赖全节点查询，因此易遭 <strong>Eclipse Attack（日蚀攻击）</strong>——攻击者把轻节点所有邻居换成恶意节点，隔离诚实网络并喂假数据。<strong>缓解措施</strong>：同时连接多个独立 Full Nodes / Block Explorers，并利用 Gossip 协议检测分区。</p>
+        <p data-lang="en">A <strong>Full Node (e.g., Geth)</strong> validates the entire chain trustlessly at high storage cost; a <strong>Light Node</strong> downloads only <code>Block Headers</code> and relies on Full Nodes, exposing it to <strong>Eclipse Attacks</strong> (attacker isolates it on a malicious partition). <strong>Mitigation:</strong> connect to multiple independent Full Nodes/explorers and use gossip-based detection.</p>
+      </section>
+
+      <section id="s3-4">
+        <h2><span data-lang="zh">3.4 区块链 3 种数据存储机制与 IPFS / Kademlia DHT</span><span data-lang="en">3.4 Three Storage Mechanisms &amp; IPFS / Kademlia DHT</span></h2>
+        <table>
+          <thead>
+            <tr><th><span data-lang="zh">存储方式</span><span data-lang="en">Mechanism</span></th><th><span data-lang="zh">适用场景</span><span data-lang="en">Best Fit</span></th><th><span data-lang="zh">优缺点与避坑点</span><span data-lang="en">Pros, Cons &amp; Caveats</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. IPFS</strong></td>
+              <td><span data-lang="zh">大文件（图/PDF/视频）且不信任单一云厂商</span><span data-lang="en">Large files (images/PDFs/video) without trusting a single cloud</span></td>
+              <td><span data-lang="zh">内容寻址（<strong>CID</strong>）、<strong>Merkle DAG</strong>（&lt;256KB Blobs）、<strong>Kademlia DHT</strong>、<strong>BitSwap</strong>、自动去重；<strong>默认不加密</strong>（敏感文件先加密），需 <strong>Pinning</strong> 防清理（Filecoin 加激励，IPNS 可变命名）。</span><span data-lang="en">Content addressing (<strong>CID</strong>), <strong>Merkle DAG</strong> (&lt;256KB blobs), <strong>Kademlia DHT</strong>, <strong>BitSwap</strong>, deduplication. <strong>Unencrypted by default</strong>; needs <strong>Pinning</strong> (Filecoin adds incentives; IPNS gives mutable names).</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Cloud Storage</strong></td>
+              <td><span data-lang="zh">信任云服务商或企业私有云</span><span data-lang="en">Trusted cloud / enterprise private cloud needing fast access control</span></td>
+              <td><span data-lang="zh">读写快、权限成熟，但属中心化信任；通常将文件哈希锚定链上防篡改。</span><span data-lang="en">Fast, mature ACLs, centralized trust; usually paired with on-chain file hashes.</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. On-chain within Tx</strong></td>
+              <td><span data-lang="zh">极小体量数据（如 <strong>ENS</strong> 注册信息、哈希/CID）</span><span data-lang="en">Tiny critical data only (e.g., <strong>ENS</strong> registration, hashes/CIDs)</span></td>
+              <td><span data-lang="zh">最高不可篡改性，但 Gas 极贵、账本膨胀，严禁存大文件。</span><span data-lang="en">Maximum immutability, but very expensive Gas &amp; ledger bloat—never store large files on-chain.</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout info">
+          <div class="callout-title"><span data-lang="zh">底层原理延伸：IPFS 里的 Kademlia DHT 是怎么在 O(log N) 步内找到文件的？</span><span data-lang="en">Under the Hood: How IPFS Kademlia DHT Locates Content in O(log N) Hops</span></div>
+          <ol data-lang="zh">
+            <li><strong>统一 ID 空间</strong>：把每台机器的 <code>Peer ID</code> 和每份文件的 <code>CID</code> 哈希映射到同一个 256 位数字空间，使“节点”和“数据”可直接算距离。</li>
+            <li><strong>XOR 异或距离</strong>：用 <code>distance(A, B) = A ⊕ B</code> 衡量距离（高位共同前缀越长，距离越近）；某份记录固定存放在离它哈希最近的 <code>k</code> 个节点手里。</li>
+            <li><strong>近密远疏路由表（K-Buckets）</strong>：每个节点只记少量联系人——离自己越近记得越细，越远只记少数代表。</li>
+            <li><strong>迭代查询</strong>：查找 <code>CID</code> 时，先问路由表里离它最近的邻居，每问一轮距离减半；哪怕全网有 100 万个节点（约 2²⁰），最多约 <strong>20 跳（O(log N)）</strong> 即可查出 <code>CID → Peer ID → IP</code>，再交给 <strong>BitSwap</strong> 下载文件块。</li>
+          </ol>
+          <ol data-lang="en">
+            <li><strong>Unified ID Space:</strong> Both <code>Peer IDs</code> and content <code>CIDs</code> are hashed into the same 256-bit space so nodes and keys have a well-defined distance.</li>
+            <li><strong>XOR Metric:</strong> Distance is computed via bitwise XOR (<code>A ⊕ B</code>; longer shared prefix = closer). Each record is replicated on the <code>k</code> nodes whose IDs are closest to the key.</li>
+            <li><strong>K-Buckets Routing Table:</strong> Each node knows many close neighbors and progressively fewer distant representatives.</li>
+            <li><strong>Iterative O(log N) Lookup:</strong> Queries ask the closest known peers for even closer ones, halving XOR distance each round—locating <code>CID → Peer ID → IP</code> in ~20 hops across 1M nodes before <strong>BitSwap</strong> fetches blocks.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="s3-5">
+        <h2><span data-lang="zh">3.5 Gas 防死循环机制与 Block Gas Limit</span><span data-lang="en">3.5 Gas &amp; Infinite Loop Prevention</span></h2>
+        <div class="formula">1 ETH = 10^18 Wei = 10^9 Gwei  |  1 BTC = 10^8 Satoshi  |  Block Gas Limit ≈ 30,000,000<br/>Total Tx Cost = Execution + Base (~21,000) + Deployment (~32,000) + Input Data (4/zero-byte, 64/non-zero)</div>
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 235" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs><marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+              <rect x="14" y="58" width="176" height="84" rx="10" fill="#1c1c1d"/>
+              <text x="102" y="84" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1. Escrow Upfront</text>
+              <text x="102" y="106" text-anchor="middle" fill="#68c0d9" font-size="11">StartGas × GasPrice</text>
+              <text x="102" y="125" text-anchor="middle" fill="#cbd5e1" font-size="10">RemainingGas = StartGas</text>
+
+              <line x1="190" y1="100" x2="228" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#arrG)"/>
+              <rect x="234" y="58" width="186" height="84" rx="10" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="327" y="84" text-anchor="middle" fill="#6b0565" font-size="12" font-weight="700">2. EVM Opcode Loop</text>
+              <text x="327" y="106" text-anchor="middle" fill="#8a0686" font-size="10.5">Deduct fixed opcode gas</text>
+              <text x="327" y="125" text-anchor="middle" fill="#8a0686" font-size="10">ADD=3, SLOAD=200, SSTORE=20k</text>
+
+              <line x1="420" y1="80" x2="480" y2="48" stroke="#42b983" stroke-width="2" marker-end="url(#arrG)"/>
+              <rect x="486" y="14" width="358" height="70" rx="10" fill="#e2f5ec" stroke="#42b983" stroke-width="1.8"/>
+              <text x="665" y="38" text-anchor="middle" fill="#215d42" font-size="12" font-weight="700">Success: State Updated + Refund</text>
+              <text x="665" y="58" text-anchor="middle" fill="#215d42" font-size="10.5">Miner: (StartGas - RemainingGas) × GasPrice</text>
+              <text x="665" y="74" text-anchor="middle" fill="#215d42" font-size="10.5">Sender Refunded: RemainingGas × GasPrice</text>
+
+              <line x1="420" y1="120" x2="480" y2="144" stroke="#cc0000" stroke-width="2" marker-end="url(#arrG)"/>
+              <rect x="486" y="100" width="358" height="72" rx="10" fill="#ffe8e8" stroke="#cc0000" stroke-width="1.8"/>
+              <text x="665" y="124" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700">Out of Gas Exception (Infinite Loop Stopped!)</text>
+              <text x="665" y="144" text-anchor="middle" fill="#7f1d1d" font-size="10.5">• All state changes REVERTED</text>
+              <text x="665" y="161" text-anchor="middle" fill="#7f1d1d" font-size="10.5">• Miner STILL keeps ALL escrowed ETH</text>
+
+              <rect x="14" y="186" width="830" height="38" rx="8" fill="#fff8d8" stroke="#e7c000" stroke-width="1.8"/>
+              <text x="429" y="210" text-anchor="middle" fill="#6b5900" font-size="12" font-weight="700">Hard Ceiling: Block Gas Limit (~30,000,000) — Stops even an attacker with infinite ETH!</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 3.2：</strong>Gas 预托管、Out of Gas 回滚扣费与 Block Gas Limit 双重防死循环机制。另：提高 <code>GasPrice</code> 激励矿工优先打包；EIP-1559：<code>Burnt = Base × GasUsed</code>，<code>Txn Savings = (Max - GasPrice) × GasUsed</code>。</span>
+            <span data-lang="en"><strong>Fig. 3.2:</strong> Gas escrow, Out-of-Gas revert, and Block Gas Limit infinite-loop defense. Higher <code>GasPrice</code> incentivizes faster mining; EIP-1559: <code>Burnt = Base × GasUsed</code>, <code>Txn Savings = (Max - GasPrice) × GasUsed</code>.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="s3-6">
+        <h2><span data-lang="zh">3.6 省 Gas 智能合约编程（Reputation Average 公式）</span><span data-lang="en">3.6 Gas-Efficient SC Coding (Reputation Average Formula)</span></h2>
+        <div class="callout exam">
+          <div class="callout-title"><span data-lang="zh">O(1) 增量均值公式</span><span data-lang="en">O(1) On-the-fly Reputation Average</span></div>
+          <p data-lang="zh">不存历史评分数组，链上仅存当前均值 <code>S_bar_n</code> 和总人数 <code>n</code>：</p>
+          <p data-lang="en">Avoid storing an array of past scores; store only the running average <code>S_bar_n</code> and count <code>n</code>:</p>
+          <div class="formula">S_bar_(n+1) = ( S_bar_n × n + S_(n+1) ) / (n + 1)     ;     n = n + 1</div>
+        </div>
+        <p data-lang="zh"><strong>其余 4 条省 Gas 原则</strong>：① 用 <code>public</code> 变量或 <code>events</code> 代替手写 getter / storage 日志；② 用 <code>bytes32 / bytes2</code> 代替 <code>string</code> 和数组；③ 避免跨合约调用（Cross-contract calls）；④ 大文件存 IPFS、链上只存 CID。</p>
+        <p data-lang="en"><strong>4 Additional Gas Rules:</strong> (1) Use <code>public</code> state variables (auto-generated free <code>view</code> getters) or <code>events</code> instead of custom getters; (2) use <code>bytes32/bytes2</code> instead of <code>string</code>/arrays; (3) avoid cross-contract calls; (4) store large files on IPFS and only CIDs on-chain.</p>
+      </section>
+
+      <section id="s3-7">
+        <h2><span data-lang="zh">3.7 可升级智能合约与 ERC-20</span><span data-lang="en">3.7 Upgradable Smart Contracts &amp; ERC-20</span></h2>
+        <p data-lang="zh"><strong>Upgradable SC</strong>：采用 <code>Proxy SC → Logic SC + Data SC</code>；旧合约可用 <code>selfdestruct(owner)</code> 销毁（<strong>警告</strong>：不可逆，销毁后继续转入该地址的 ETH 永久丢失）。<strong>ERC-20</strong>：6 函数（<code>totalSupply</code>、<code>balanceOf</code>、<code>transfer</code>、<code>approve</code>、<code>allowance</code>、<code>transferFrom</code>）+ 2 事件（<code>Transfer</code>、<code>Approval</code>）。</p>
+        <p data-lang="en"><strong>Upgradable SC:</strong> Separate via <code>Proxy SC → Logic SC + Data SC</code>; <code>selfdestruct(owner)</code> irreversibly kills old SCs (warning: any ETH sent afterward is lost forever). <strong>ERC-20:</strong> 6 functions (<code>totalSupply, balanceOf, transfer, approve, allowance, transferFrom</code>) + 2 events (<code>Transfer, Approval</code>).</p>
+      </section>
+
+      <section id="s3-qa">
+        <h2><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Chapter 3 Practice Q&amp;A</span></h2>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Core</span>Q1: Why does a deployed Ethereum Smart Contract have an Ethereum Address, but NO public and private keys?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">(1) A Smart Contract is public code on-chain executed by all nodes, so it cannot keep a secret private key. (2) It is a <strong>passive agent</strong> that cannot initiate transactions on its own (only triggered by EOA transactions or messages). (3) It has a fixed EA under the Account-Balance model to hold funds and receive calls.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Core</span>Q2: How does Ethereum prevent an infinite loop inside a Smart Contract from stalling miners indefinitely?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">Every EVM opcode has fixed Gas cost. The sender escrows <code>StartGas × GasPrice</code> upfront; if a loop exhausts <code>RemainingGas</code>, an <strong>Out of Gas exception</strong> reverts all state changes while the miner keeps all escrowed ETH. Additionally, the <strong>Block Gas Limit</strong> (~30,000,000) stops even an attacker with infinite ETH.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Formula</span>Q3: How do you compute a Reputation Average gas-efficiently on-chain without storing past scores in an array?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">Store only the running average <code>S_bar_n</code> and count <code>n</code>, and update in O(1) on each new score <code>S_(n+1)</code>: <code>S_bar_(n+1) = (S_bar_n * n + S_(n+1)) / (n + 1)</code>, then increment <code>n</code>.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Storage</span>Q4: Name the three blockchain storage mechanisms and when to use each.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">(1) <strong>IPFS</strong> for large files when no single cloud is trusted (encrypt first if sensitive; store CID on-chain); (2) <strong>Cloud Storage</strong> if participants trust a cloud provider; (3) <strong>On-chain within the transaction</strong> strictly for tiny records such as <strong>ENS</strong> registration or hashes.</div>
+          </details>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a href="ch2_part2_and_pki.html"><span data-lang="zh">← 上一章：第 2 章 侧链与 PKI</span><span data-lang="en">← Ch 2: Sidechains &amp; PKI</span></a>
+        <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">下一章：第 4 章 共识、扩容、HD 爆破与 DLT →</span><span data-lang="en">Next: Ch 4 Consensus, Scaling &amp; DLT →</span></a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

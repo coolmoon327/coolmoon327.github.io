@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="第 5 章：企业私有链（Quorum、Besu 与 Hyperledger Fabric）" data-title-en="Chapter 5: Enterprise Private Blockchains (Quorum, Besu & HLF)">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 5 — Blockchain Study Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="book.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-shell">
+      <a href="index.html" class="navbar-brand">
+        <span data-lang="zh">区块链精讲全书</span>
+        <span data-lang="en">Blockchain Study Book</span>
+      </a>
+      <div class="navbar-controls">
+        <button type="button" class="language-switch" data-lang-toggle aria-label="Switch language">English</button>
+        <button type="button" class="theme-toggle" data-light-toggle aria-label="Toggle theme" title="Toggle theme">
+          <span data-light-toggle-icon="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span data-light-toggle-icon="sun" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="nav-group"><span data-lang="zh">全书导航</span><span data-lang="en">Chapters</span></div>
+      <a href="index.html"><span data-lang="zh">📖 封面、总目录与术语字典</span><span data-lang="en">📖 Overview &amp; Master Glossary</span></a>
+      <a href="ch1_part1_foundations.html"><span data-lang="zh">第 1 章：基础与 PoW 挖矿</span><span data-lang="en">Ch 1: Foundations &amp; PoW</span></a>
+      <a href="ch2_part2_and_pki.html"><span data-lang="zh">第 2 章：侧链与 PKI/数字签名</span><span data-lang="en">Ch 2: Sidechains, Signatures &amp; PKI</span></a>
+      <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">第 3 章：以太坊、Gas 与存储</span><span data-lang="en">Ch 3: Ethereum, Gas, Oracles &amp; Storage</span></a>
+      <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">第 4 章：共识、扩容与 DLT</span><span data-lang="en">Ch 4: Consensus, Scaling, HD &amp; DLT</span></a>
+      <a href="ch5_part5_part6_private_hlf.html" class="active"><span data-lang="zh">第 5 章：私有链（Quorum / HLF）</span><span data-lang="en">Ch 5: Private BC (Quorum / HLF)</span></a>
+      <a href="ch6_sequence_diagrams_and_mock.html"><span data-lang="zh">第 6 章：四大时序图与实战</span><span data-lang="en">Ch 6: Sequence Diagrams &amp; Practice</span></a>
+
+      <div class="nav-group"><span data-lang="zh">本章小节</span><span data-lang="en">Sections</span></div>
+      <div class="toc-local">
+        <a href="#s5-1"><span data-lang="zh">5.1 私有链两大阵营</span><span data-lang="en">5.1 Private BC Taxonomy</span></a>
+        <a href="#s5-2"><span data-lang="zh">5.2 Quorum 混合加密与 4 缺陷</span><span data-lang="en">5.2 Quorum &amp; 4 Shortcomings</span></a>
+        <a href="#s5-3"><span data-lang="zh">5.3 Hyperledger Besu 实体</span><span data-lang="en">5.3 Hyperledger Besu</span></a>
+        <a href="#s5-4"><span data-lang="zh">5.4 Hyperledger Fabric 5 实体</span><span data-lang="en">5.4 HLF 5 Core Entities</span></a>
+        <a href="#s5-qa"><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Practice Q&amp;A</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="chapter-header">
+        <div class="kicker">Chapter 5 · Enterprise Permissioned Blockchains (Quorum, Besu &amp; HLF)</div>
+        <h1>
+          <span data-lang="zh">第 5 章：企业私有链——Quorum、Besu 与 Hyperledger Fabric</span>
+          <span data-lang="en">Chapter 5: Enterprise Private Blockchains — Quorum, Besu &amp; HLF</span>
+        </h1>
+        <p>
+          <span data-lang="zh">深入对比企业私有链两大阵营：Quorum 混合加密与 4 大缺陷、Besu（Orion/EthSigner），以及行业黄金标准 <strong>Hyperledger Fabric</strong> 的 5 大核心实体、Channel 5 层隔离与 Raft 层级辨析。</span>
+          <span data-lang="en">Compares Quorum's hybrid encryption &amp; shortcomings, Hyperledger Besu (Orion/EthSigner), and <strong>Hyperledger Fabric</strong>—its 5 core entities, 5-layer Channel isolation, and Raft role boundaries.</span>
+        </p>
+      </header>
+
+      <section id="s5-1">
+        <h2><span data-lang="zh">5.1 私有链两大阵营</span><span data-lang="en">5.1 Private Blockchain Taxonomy</span></h2>
+        <p data-lang="zh"><strong>Private Ethereum</strong>：Quorum（Split Public/Private DB）与 Hyperledger Besu（Orion Privacy Groups）。<strong>Hyperledger Fabric (HLF)</strong>：由 IBM 发起、现归 Hyperledger Foundation / Linux Foundation 管理，支持 <code>Channels (Ch1, Ch2, Ch3)</code> 与 <code>pBFT / Raft</code> 共识，是企业联盟链的行业黄金标准。</p>
+        <p data-lang="en"><strong>Private Ethereum:</strong> Quorum (Split Public/Private DB) &amp; Hyperledger Besu (Orion Privacy Groups). <strong>Hyperledger Fabric (HLF):</strong> Initiated by IBM and hosted by Hyperledger/Linux Foundation, featuring <code>Channels (Ch1, Ch2, Ch3)</code> and <code>pBFT / Raft</code> consensus—the enterprise gold standard.</p>
+      </section>
+
+      <section id="s5-2">
+        <h2><span data-lang="zh">5.2 Quorum 实体拆解、混合加密与 4 大缺陷</span><span data-lang="en">5.2 Quorum Entities, Hybrid Encryption &amp; 4 Shortcomings</span></h2>
+        <p data-lang="zh">Quorum 是 Geth 分支（Permissioning、<code>privateFor</code> 隐私、QuorumChain/Raft/IBFT、~300 TPS、<code>gasPrice=0</code>）。核心实体：① <strong>Quorum Node</strong>（维护 <code>Split State Patricia Trie</code>：Public State + Private State）；② <strong>Constellation / Tessera</strong>（内部含 <strong>Transaction Manager</strong> + <strong>Crypto Enclave</strong>）。</p>
+        <p data-lang="en">Quorum forks Geth with permissioning, <code>privateFor</code> privacy, voting consensus (QuorumChain/Raft/IBFT), ~300 TPS, and <code>gasPrice=0</code>. Entities: (1) <strong>Quorum Node</strong> (<code>Split State Patricia Trie</code>: Public + Private State), (2) <strong>Constellation / Tessera</strong> (<strong>Transaction Manager</strong> + <strong>Crypto Enclave</strong>).</p>
+
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 225" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs><marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker></defs>
+              <rect x="14" y="16" width="224" height="192" rx="12" fill="#f8f9fa" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="126" y="40" text-anchor="middle" fill="#6b0565" font-size="12.5" font-weight="700">Node A (Sender · PrivateFor A,B)</text>
+              <rect x="28" y="54" width="196" height="42" rx="6" fill="#f3e8ff"/><text x="126" y="72" text-anchor="middle" fill="#6b0565" font-size="10.5" font-weight="700">Crypto Enclave (Symmetric K)</text><text x="126" y="88" text-anchor="middle" fill="#8a0686" font-size="10">Compute E_K(Tx)</text>
+              <rect x="28" y="104" width="196" height="42" rx="6" fill="#fff8d8"/><text x="126" y="122" text-anchor="middle" fill="#6b5900" font-size="10.5" font-weight="700">Encrypt K w/ PubKeys</text><text x="126" y="138" text-anchor="middle" fill="#8a7300" font-size="10">E_PA(K)  &amp;  E_PB(K)</text>
+              <rect x="28" y="154" width="196" height="40" rx="6" fill="#1c1c1d"/><text x="126" y="178" text-anchor="middle" fill="#68c0d9" font-size="10.5" font-weight="700">Public State + Private State</text>
+
+              <line x1="238" y1="106" x2="274" y2="106" stroke="#b509ac" stroke-width="2" marker-end="url(#arr5)"/>
+              <rect x="280" y="38" width="286" height="142" rx="10" fill="#1c1c1d"/>
+              <text x="423" y="62" text-anchor="middle" fill="#68c0d9" font-size="12" font-weight="700">Broadcast Packet (Tessera TM)</text>
+              <rect x="294" y="74" width="258" height="26" rx="5" fill="#2c3237"/><text x="423" y="91" text-anchor="middle" fill="#fff" font-size="10.5">Private For: P_A, P_B | E_K(Tx)</text>
+              <rect x="294" y="106" width="258" height="26" rx="5" fill="#6b5900"/><text x="423" y="123" text-anchor="middle" fill="#fff8d8" font-size="10.5" font-weight="700">H(E_K(Tx)) ← Stored on Public Ledger!</text>
+              <rect x="294" y="138" width="258" height="26" rx="5" fill="#2c3237"/><text x="423" y="155" text-anchor="middle" fill="#fff" font-size="10.5">E_PA(K) | E_PB(K)</text>
+
+              <line x1="566" y1="80" x2="604" y2="64" stroke="#42b983" stroke-width="2" marker-end="url(#arr5)"/>
+              <rect x="610" y="16" width="234" height="90" rx="10" fill="#e2f5ec" stroke="#42b983" stroke-width="1.8"/>
+              <text x="727" y="40" text-anchor="middle" fill="#215d42" font-size="12" font-weight="700">Node B (Authorized)</text>
+              <text x="727" y="60" text-anchor="middle" fill="#215d42" font-size="10">K = D_SKB(E_PB(K)) → Decrypt Tx</text>
+              <text x="727" y="80" text-anchor="middle" fill="#215d42" font-size="10.5" font-weight="700">Executes in local Private State</text>
+
+              <line x1="566" y1="138" x2="604" y2="160" stroke="#cc0000" stroke-width="2" marker-end="url(#arr5)"/>
+              <rect x="610" y="120" width="234" height="88" rx="10" fill="#ffe8e8" stroke="#cc0000" stroke-width="1.8"/>
+              <text x="727" y="144" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700">Node C (Other Nodes)</text>
+              <text x="727" y="164" text-anchor="middle" fill="#7f1d1d" font-size="10">No SK_A / SK_B → Cannot decrypt K</text>
+              <text x="727" y="184" text-anchor="middle" fill="#7f1d1d" font-size="10">Sees only H(E_K(Tx)); skips execution</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 5.1：</strong>Quorum 混合加密私有交易机制。<strong>Quorum 4 大缺陷</strong>：① 所有节点均收广播（无通道隔离）；② 缺乏完善组织注册；③ 无专门时间排序；④ 缺乏背书/排序/提交策略强制执行。</span>
+            <span data-lang="en"><strong>Fig. 5.1:</strong> Quorum hybrid-encrypted private Tx flow. <strong>4 Shortcomings:</strong> no channel isolation, no built-in org identity registration, no dedicated time ordering, no endorsement/ordering/commitment policy enforcement.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="s5-3">
+        <h2><span data-lang="zh">5.3 Hyperledger Besu 核心实体</span><span data-lang="en">5.3 Hyperledger Besu Entities</span></h2>
+        <p data-lang="zh">Java Apache 2.0 客户端，支持 PoA/PoW/IBFT，底层用 <strong>RocksDB</strong>；<strong>Orion</strong> 管理私有交易并引入类似 HLF 通道的 <strong>Privacy Groups</strong>（Restricted vs. Unrestricted）；<strong>EthSigner</strong> 管理外部密钥/Enclave。</p>
+        <p data-lang="en">Java Apache 2.0 Ethereum client (PoA/PoW/IBFT, <strong>RocksDB</strong>); uses <strong>Orion</strong> for private Txs &amp; <strong>Privacy Groups</strong> (restricted vs. unrestricted) and <strong>EthSigner</strong> for external key management.</p>
+      </section>
+
+      <section id="s5-4">
+        <h2><span data-lang="zh">5.4 Hyperledger Fabric (HLF) 5 大核心实体与 Channel 隔离</span><span data-lang="en">5.4 Hyperledger Fabric's 5 Core Entities &amp; Channel Isolation</span></h2>
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 272" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs><marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker></defs>
+              <rect x="14" y="12" width="832" height="46" rx="10" fill="#1c1c1d"/>
+              <text x="430" y="32" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">MSP (Membership Service Provider) + Fabric-CA (PKI / X.509)</text>
+              <text x="430" y="49" text-anchor="middle" fill="#68c0d9" font-size="10.5">Org Registration &amp; Auth: VerifierMSP (Channel Verify) + SignerMSP (Local SK Sign)</text>
+
+              <rect x="14" y="70" width="832" height="190" rx="12" fill="#f8f9fa" stroke="#b509ac" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <text x="28" y="91" fill="#6b0565" font-size="11.5" font-weight="700">Private Channel (e.g., Ch1 — Confidential Subnet)</text>
+
+              <rect x="28" y="122" width="118" height="84" rx="10" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="87" y="152" text-anchor="middle" fill="#6b0565" font-size="12" font-weight="700">Client App</text>
+              <text x="87" y="172" text-anchor="middle" fill="#8a0686" font-size="10">SignerMSP Signs</text>
+              <text x="87" y="189" text-anchor="middle" fill="#8a0686" font-size="10">Tx Proposal</text>
+
+              <line x1="146" y1="164" x2="198" y2="164" stroke="#b509ac" stroke-width="2" marker-end="url(#arrH)"/>
+              <rect x="204" y="106" width="186" height="118" rx="10" fill="#fff8d8" stroke="#e7c000" stroke-width="1.8"/>
+              <text x="297" y="129" text-anchor="middle" fill="#6b5900" font-size="12" font-weight="700">1. Endorsers</text>
+              <text x="297" y="149" text-anchor="middle" fill="#8a7300" font-size="10.5">• Simulate Chaincode</text>
+              <text x="297" y="168" text-anchor="middle" fill="#8a7300" font-size="10.5">• Validate &amp; Endorse</text>
+              <text x="297" y="187" text-anchor="middle" fill="#6b5900" font-size="10.5" font-weight="700">• e.g., 2/3 Policy</text>
+              <text x="297" y="210" text-anchor="middle" fill="#8a7300" font-size="9.5">[Execute Phase]</text>
+
+              <line x1="390" y1="164" x2="436" y2="164" stroke="#b509ac" stroke-width="2" marker-end="url(#arrH)"/>
+              <rect x="442" y="106" width="178" height="118" rx="10" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="531" y="129" text-anchor="middle" fill="#6b0565" font-size="12" font-weight="700">2. Orderer</text>
+              <text x="531" y="149" text-anchor="middle" fill="#8a0686" font-size="10.5">• Elected via Raft</text>
+              <text x="531" y="168" text-anchor="middle" fill="#8a0686" font-size="10.5">• Periodically Rotated</text>
+              <text x="531" y="187" text-anchor="middle" fill="#6b0565" font-size="10.5" font-weight="700">• Orders &amp; Builds Block</text>
+              <text x="531" y="210" text-anchor="middle" fill="#8a0686" font-size="9.5">[Order Phase]</text>
+
+              <line x1="620" y1="164" x2="660" y2="164" stroke="#42b983" stroke-width="2" marker-end="url(#arrH)"/>
+              <rect x="666" y="106" width="166" height="118" rx="10" fill="#e2f5ec" stroke="#42b983" stroke-width="1.8"/>
+              <text x="749" y="129" text-anchor="middle" fill="#215d42" font-size="12" font-weight="700">3. Committers</text>
+              <text x="749" y="149" text-anchor="middle" fill="#215d42" font-size="10.5">• Final Policy Check</text>
+              <text x="749" y="168" text-anchor="middle" fill="#215d42" font-size="10.5">• Append Approved Block</text>
+              <text x="749" y="187" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">• Chain into Ledger</text>
+              <text x="749" y="210" text-anchor="middle" fill="#215d42" font-size="9.5">[Validate &amp; Commit]</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 5.2：</strong>Hyperledger Fabric 5 大核心实体与 Execute → Order → Commit 全流程。</span>
+            <span data-lang="en"><strong>Fig. 5.2:</strong> Hyperledger Fabric's 5 core entities and Execute → Order → Commit lifecycle.</span>
+          </figcaption>
+        </figure>
+
+        <h3><span data-lang="zh">Private Channel 底层是怎么做到彻底隔离的？（5 层机制）</span><span data-lang="en">How HLF Private Channels Achieve Complete Isolation (5 Layers)</span></h3>
+        <ol data-lang="zh">
+          <li><strong>一通道一账本（Separate Ledger per Channel）</strong>：每个 Channel 拥有完全独立的区块链与 World State（State DB）。同一个 Peer 若同时加入 <code>Ch1</code> 和 <code>Ch2</code>，本地物理分开维护两本互不干扰的账本。</li>
+          <li><strong>通道配置创世块（Channel Configuration / Genesis Block）</strong>：新建通道时写死获准加入的组织名单、各自根证书及通道级 <strong>Endorsement Policy</strong>（例如 2/3 Endorsers 同意）。</li>
+          <li><strong>通道级门禁（<code>VerifierMSP</code> + <code>SignerMSP</code>）</strong>：节点用本地 <code>SignerMSP</code>（存私钥 SK）签名，而每个 Channel 维护专属的 <code>VerifierMSP</code>（仅存本通道成员的 Root CA 与 CRL）；非通道成员连入时在 TLS 与 MSP 验签阶段直接被拒。</li>
+          <li><strong>按通道隔离排序与分发（Orderer + Scoped Gossip）</strong>：Orderer 内部按 <code>Channel ID</code> 独立排队打包，并只将区块分发给该 Channel 成员；Gossip 同步也严格限制在通道边界内，外部组织连广播都听不到。</li>
+          <li><strong>通道专属智能合约（Per-Channel Chaincode）</strong>：Chaincode 按 Channel 独立部署与审批，执行结果仅对通道成员可见。</li>
+        </ol>
+        <ol data-lang="en">
+          <li><strong>Separate Ledger per Channel:</strong> Each Channel maintains its own isolated blockchain and World State (State DB); a Peer belonging to both <code>Ch1</code> and <code>Ch2</code> stores two completely separate ledgers.</li>
+          <li><strong>Channel Configuration (Genesis Block):</strong> Defines authorized organizations, their root CA certificates, and the channel's <strong>Endorsement Policy</strong> (e.g., 2/3 Endorsers).</li>
+          <li><strong>Channel-Scoped Identity Gate (<code>VerifierMSP</code> + <code>SignerMSP</code>):</strong> Nodes sign with local <code>SignerMSP</code> (holding SK), while each Channel checks membership against its own <code>VerifierMSP</code> (Root CAs &amp; CRLs); unauthorized orgs are rejected at TLS/MSP verification.</li>
+          <li><strong>Scoped Ordering &amp; Gossip:</strong> The Ordering Service queues and builds blocks per <code>Channel ID</code> and delivers them strictly to channel members; Gossip never leaks blocks outside the channel.</li>
+          <li><strong>Per-Channel Chaincode:</strong> Smart contracts (Chaincode) are deployed and approved independently per Channel.</li>
+        </ol>
+
+        <div class="callout warn">
+          <div class="callout-title"><span data-lang="zh">高频概念辨析：Orderer 是 Raft Leader，那 Committer 是 Raft Follower 吗？</span><span data-lang="en">Common Misconception: Is Orderer the Raft Leader and Committer the Raft Follower?</span></div>
+          <ul data-lang="zh">
+            <li><strong>不是！Raft 的 <code>Leader</code> 和 <code>Follower</code> 全部都在 Orderer 集群内部</strong>：HLF 的排序服务由多台 Orderer 节点组成（如 5 台），它们之间跑 Raft——1 台当选 <strong>Raft Leader</strong> 负责排序出块，其余 4 台当 <strong>Raft Followers</strong> 同步复制日志防宕机。</li>
+            <li><strong>Committer 是各组织的 Peer 节点，不参与 Raft 选举</strong>：Orderer 集群切好成品区块后分发给 Committers；Committer 负责最后一道独立把关（校验 Endorser 背书策略与读写集无双花冲突），通过后把区块链进本地账本。</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>No! Both Raft <code>Leader</code> and <code>Followers</code> live inside the Orderer cluster:</strong> HLF's Ordering Service consists of multiple Orderer nodes (e.g., 5) running Raft among themselves—1 elected <strong>Raft Leader</strong> orders transactions and cuts blocks while the other 4 act as <strong>Raft Followers</strong> replicating logs for crash fault tolerance.</li>
+            <li><strong>Committers are organizational Peers outside Raft:</strong> After the Orderer cluster delivers finalized blocks, Committers independently verify endorsement policies and read/write-set conflicts (MVCC) before chaining the block into their local ledger.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="s5-qa">
+        <h2><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Chapter 5 Practice Q&amp;A</span></h2>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Core</span>Q1: Define Private Channel, MSP, Endorser, Orderer, and Committer in Hyperledger Fabric.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body"><strong>Private Channel:</strong> isolated private subnet for a subset of orgs. <strong>MSP:</strong> PKI/X.509 identity registration &amp; auth (<code>VerifierMSP</code> per channel + local <code>SignerMSP</code>). <strong>Endorser:</strong> simulates Chaincode and signs endorsements (e.g., 2/3 policy). <strong>Orderer:</strong> periodically rotated via Raft to order Txs and build blocks. <strong>Committer:</strong> validates and chains approved blocks into the local ledger.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Quorum</span>Q2: How does Quorum ensure only nodes A and B can decrypt a private transaction, and why do enterprises often prefer HLF?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">Quorum's Constellation/Tessera encrypts <code>Tx</code> with a random symmetric key <code>K</code> (<code>E_K(Tx)</code>), encrypts <code>K</code> with A's and B's public keys, and writes only <code>H(E_K(Tx))</code> to the public ledger; only A and B hold the private keys to recover <code>K</code> and execute <code>Tx</code> in their Private State. Enterprises prefer HLF because Quorum lacks channel isolation, built-in org identity registration, dedicated time ordering, and endorsement/ordering/commitment policy enforcement.</div>
+          </details>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">← 上一章：第 4 章 共识与 DLT</span><span data-lang="en">← Ch 4: Consensus &amp; DLT</span></a>
+        <a href="ch6_sequence_diagrams_and_mock.html"><span data-lang="zh">下一章：第 6 章 四大时序图与实战 →</span><span data-lang="en">Next: Ch 6 Sequence Diagrams →</span></a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

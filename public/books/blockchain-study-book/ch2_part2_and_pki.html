@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="第 2 章：生态应用、侧链与数字签名 / PKI" data-title-en="Chapter 2: Ecosystem, Sidechains, Signatures & PKI">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2 — Blockchain Study Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="book.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-shell">
+      <a href="index.html" class="navbar-brand">
+        <span data-lang="zh">区块链精讲全书</span>
+        <span data-lang="en">Blockchain Study Book</span>
+      </a>
+      <div class="navbar-controls">
+        <button type="button" class="language-switch" data-lang-toggle aria-label="Switch language">English</button>
+        <button type="button" class="theme-toggle" data-light-toggle aria-label="Toggle theme" title="Toggle theme">
+          <span data-light-toggle-icon="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span data-light-toggle-icon="sun" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="nav-group"><span data-lang="zh">全书导航</span><span data-lang="en">Chapters</span></div>
+      <a href="index.html"><span data-lang="zh">📖 封面、总目录与术语字典</span><span data-lang="en">📖 Overview &amp; Master Glossary</span></a>
+      <a href="ch1_part1_foundations.html"><span data-lang="zh">第 1 章：基础与 PoW 挖矿</span><span data-lang="en">Ch 1: Foundations &amp; PoW</span></a>
+      <a href="ch2_part2_and_pki.html" class="active"><span data-lang="zh">第 2 章：侧链与 PKI/数字签名</span><span data-lang="en">Ch 2: Sidechains, Signatures &amp; PKI</span></a>
+      <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">第 3 章：以太坊、Gas 与存储</span><span data-lang="en">Ch 3: Ethereum, Gas, Oracles &amp; Storage</span></a>
+      <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">第 4 章：共识、扩容与 DLT</span><span data-lang="en">Ch 4: Consensus, Scaling, HD &amp; DLT</span></a>
+      <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">第 5 章：私有链（Quorum / HLF）</span><span data-lang="en">Ch 5: Private BC (Quorum / HLF)</span></a>
+      <a href="ch6_sequence_diagrams_and_mock.html"><span data-lang="zh">第 6 章：四大时序图与实战</span><span data-lang="en">Ch 6: Sequence Diagrams &amp; Practice</span></a>
+
+      <div class="nav-group"><span data-lang="zh">本章小节</span><span data-lang="en">Sections</span></div>
+      <div class="toc-local">
+        <a href="#s2-1"><span data-lang="zh">2.1 生态应用与 Sidechains</span><span data-lang="en">2.1 Ecosystem &amp; Sidechains</span></a>
+        <a href="#s2-2"><span data-lang="zh">2.2 数字签名与安全目标</span><span data-lang="en">2.2 Digital Signatures</span></a>
+        <a href="#s2-3"><span data-lang="zh">2.3 密钥分发、CA 与 PKI</span><span data-lang="en">2.3 Keys, MITM, CA &amp; PKI</span></a>
+        <a href="#s2-4"><span data-lang="zh">2.4 BTC / ETH / HLF 身份对比</span><span data-lang="en">2.4 BTC / ETH / HLF Identity</span></a>
+        <a href="#s2-qa"><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Practice Q&amp;A</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="chapter-header">
+        <div class="kicker">Chapter 2 · Ecosystem, Sidechains, Digital Signatures &amp; PKI</div>
+        <h1>
+          <span data-lang="zh">第 2 章：生态应用、侧链（Sidechains）与数字签名 / PKI 体系</span>
+          <span data-lang="en">Chapter 2: Ecosystem, Sidechains, Digital Signatures &amp; PKI</span>
+        </h1>
+        <p>
+          <span data-lang="zh">覆盖生态应用与 Sidechains 双向锚定，并彻底讲透数字签名（签摘要 vs 机密性）、标准比特币交易包 <code>S | K_U | Value | Dest_BA | Src_BA</code>、CA/PKI 与三大平台密钥与身份体系。</span>
+          <span data-lang="en">Covers Sidechains (Two-Way Peg), signing the digest vs. confidentiality, Bitcoin Tx structure (<code>S | K_U | Value | Dest_BA | Src_BA</code>), CA/PKI, and BTC/ETH/HLF key &amp; identity regimes.</span>
+        </p>
+      </header>
+
+      <section id="s2-1">
+        <h2><span data-lang="zh">2.1 区块链生态应用与侧链（Sidechains）</span><span data-lang="en">2.1 Blockchain Ecosystem &amp; Sidechains</span></h2>
+        <ul data-lang="zh">
+          <li><strong>Slock.it（共享经济智能锁）</strong>：房东通过智能合约设置押金与租金，房客付押金解锁使用，退房后合约扣除租金并退还剩余押金。</li>
+          <li><strong>Ripple &amp; ICOs</strong>：Ripple 专注银行跨境汇款（~1,500 TPS）；ICOs 基于 <code>ERC-20</code> 标准众筹融资。</li>
+          <li><strong>Sidechains（侧链）</strong>：独立运行的辅助链，通过 <strong>Two-Way Peg（双向锚定：主链锁币→侧链铸币，反向销毁解锁）</strong> 与 <strong>Merged Mining（合并挖矿）</strong> 与主链相连，是扩容的重要手段之一。</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>Slock.it (Sharing Economy):</strong> Owner sets deposit &amp; price in a Smart Contract; guest pays deposit to unlock, and deposit minus rental fees is refunded upon closing.</li>
+          <li><strong>Ripple &amp; ICOs:</strong> Ripple targets cross-border bank remittance (~1,500 TPS); ICOs raise funds via <code>ERC-20</code> tokens.</li>
+          <li><strong>Sidechains:</strong> Auxiliary chains attached to a Mainchain via a <strong>Two-Way Peg</strong> (lock on Mainchain → mint on Sidechain; burn on Sidechain → unlock on Mainchain) and <strong>Merged Mining</strong>.</li>
+        </ul>
+
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 840 210" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker>
+                <marker id="arr2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#42b983"/></marker>
+              </defs>
+              <rect x="20" y="24" width="250" height="150" rx="12" fill="#1c1c1d"/>
+              <text x="145" y="54" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Mainchain</text>
+              <text x="145" y="76" text-anchor="middle" fill="#9e9e9e" font-size="11.5">Bitcoin / Ethereum Mainnet</text>
+              <rect x="44" y="96" width="202" height="58" rx="8" fill="#2c3237" stroke="#2698ba"/>
+              <text x="145" y="120" text-anchor="middle" fill="#68c0d9" font-size="12" font-weight="700">Locked Vault</text>
+              <text x="145" y="139" text-anchor="middle" fill="#e0e0e0" font-size="11">Mainchain coins locked</text>
+
+              <rect x="570" y="24" width="250" height="150" rx="12" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="695" y="54" text-anchor="middle" fill="#6b0565" font-size="14" font-weight="700">Sidechain</text>
+              <text x="695" y="76" text-anchor="middle" fill="#8a0686" font-size="11.5">Polygon / BSC / Custom Chain</text>
+              <rect x="594" y="96" width="202" height="58" rx="8" fill="#ffffff" stroke="#b509ac"/>
+              <text x="695" y="120" text-anchor="middle" fill="#6b0565" font-size="12" font-weight="700">Pegged Tokens</text>
+              <text x="695" y="139" text-anchor="middle" fill="#334155" font-size="11">Fast, low-cost transactions</text>
+
+              <line x1="270" y1="74" x2="562" y2="74" stroke="#b509ac" stroke-width="2.4" marker-end="url(#arr2)"/>
+              <rect x="308" y="42" width="224" height="24" rx="5" fill="#f3e8ff"/>
+              <text x="420" y="58" text-anchor="middle" fill="#6b0565" font-size="11.5" font-weight="700">1. Lock on Mainchain → Mint on Sidechain</text>
+
+              <line x1="570" y1="134" x2="278" y2="134" stroke="#42b983" stroke-width="2.4" marker-end="url(#arr2g)"/>
+              <rect x="308" y="142" width="224" height="24" rx="5" fill="#e2f5ec"/>
+              <text x="420" y="158" text-anchor="middle" fill="#215d42" font-size="11.5" font-weight="700">2. Burn on Sidechain → Unlock on Mainchain</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 2.1：</strong>Sidechain 双向锚定（Two-Way Peg）工作原理。</span>
+            <span data-lang="en"><strong>Fig. 2.1:</strong> Sidechain Two-Way Peg Asset Lock/Mint &amp; Burn/Unlock Flow.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="s2-2">
+        <h2><span data-lang="zh">2.2 信息安全目标与数字签名机制</span><span data-lang="en">2.2 Security Services &amp; Digital Signatures</span></h2>
+        <div class="callout warn">
+          <div class="callout-title"><span data-lang="zh">关键辨析：数字签名提供什么？不提供什么？</span><span data-lang="en">Key Distinction: What Does a Digital Signature Provide vs. NOT Provide?</span></div>
+          <ul data-lang="zh">
+            <li><strong>提供（Provides）</strong>：① <strong>Authentication（认证）</strong>（包含 Data Origin 数据来源认证 + Data Integrity 数据完整性，依赖抗碰撞哈希）；② <strong>Non-Repudiation（不可抵赖性）</strong>。</li>
+            <li><strong>不提供（Does NOT Provide）</strong>：<strong>Confidentiality / Privacy（机密性）！</strong>消息原文是明文附带的，若要保密必须额外加密。</li>
+            <li><strong>签的是什么？</strong>是对<strong>整个交易主体（除签名本身外的所有核心字段：<code>Src_BA + Dest_BA + Value</code> 等）</strong>的哈希摘要（Message Digest）签名，绝不能只签 <code>Value</code>，否则收款地址可被中途篡改。</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>Provides:</strong> (1) <strong>Authentication</strong> (Data Origin + Data Integrity via collision-free hashing), and (2) <strong>Non-Repudiation</strong>.</li>
+            <li><strong>Does NOT Provide:</strong> <strong>Confidentiality / Privacy</strong>! The plaintext message travels alongside the signature; encryption is required separately for confidentiality.</li>
+            <li><strong>What is hashed?</strong> The <strong>entire transaction body</strong> (all key fields such as <code>Src_BA + Dest_BA + Value</code>, plus Nonce/Gas in ETH), never just <code>Value</code> alone—otherwise an attacker could alter <code>Dest_BA</code> undetected.</li>
+          </ul>
+        </div>
+
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 255" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs><marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+              <rect x="14" y="16" width="322" height="222" rx="12" fill="#f8f9fa" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="175" y="40" text-anchor="middle" fill="#6b0565" font-size="13" font-weight="700">Sender: Alice (Sign Digest)</text>
+              <rect x="34" y="58" width="110" height="34" rx="6" fill="#f3e8ff" stroke="#b509ac"/>
+              <text x="89" y="80" text-anchor="middle" fill="#6b0565" font-size="11.5" font-weight="700">Message (M)</text>
+              <line x1="89" y1="92" x2="89" y2="122" stroke="#475569" stroke-width="1.8" marker-end="url(#arrD)"/>
+              <rect x="34" y="126" width="110" height="34" rx="6" fill="#fff8d8" stroke="#e7c000"/>
+              <text x="89" y="147" text-anchor="middle" fill="#6b5900" font-size="11.5" font-weight="700">Digest = H(M)</text>
+              <line x1="144" y1="143" x2="184" y2="143" stroke="#475569" stroke-width="1.8" marker-end="url(#arrD)"/>
+              <rect x="188" y="116" width="132" height="54" rx="6" fill="#ffe8e8" stroke="#cc0000"/>
+              <text x="254" y="138" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">Encrypt Digest w/</text>
+              <text x="254" y="156" text-anchor="middle" fill="#b71c1c" font-size="11" font-weight="700">Alice PrivKey (SK_A)</text>
+              <rect x="34" y="188" width="286" height="34" rx="6" fill="#1c1c1d"/>
+              <text x="177" y="209" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Send:  [ Plaintext M  |  Signed Digest (S) ]</text>
+
+              <line x1="336" y1="205" x2="454" y2="205" stroke="#b509ac" stroke-width="2.2" marker-end="url(#arrD)"/>
+              <text x="395" y="194" text-anchor="middle" fill="#6b0565" font-size="10.5" font-weight="700">Public Network</text>
+              <text x="395" y="222" text-anchor="middle" fill="#cc0000" font-size="10">(M is NOT encrypted!)</text>
+
+              <rect x="462" y="16" width="384" height="222" rx="12" fill="#f8f9fa" stroke="#42b983" stroke-width="1.8"/>
+              <text x="654" y="40" text-anchor="middle" fill="#215d42" font-size="13" font-weight="700">Receiver: Bob (Verify Digest)</text>
+              <rect x="480" y="60" width="135" height="34" rx="6" fill="#fff8d8" stroke="#e7c000"/>
+              <text x="547" y="81" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="700">Digest 1 = H(M)</text>
+              <rect x="480" y="124" width="174" height="52" rx="6" fill="#e2f5ec" stroke="#42b983"/>
+              <text x="567" y="145" text-anchor="middle" fill="#215d42" font-size="11" font-weight="700">Decrypt S w/ Alice</text>
+              <text x="567" y="163" text-anchor="middle" fill="#215d42" font-size="11" font-weight="700">PubKey (PK_A) → Digest 2</text>
+              <line x1="615" y1="77" x2="705" y2="112" stroke="#475569" stroke-width="1.8" marker-end="url(#arrD)"/>
+              <line x1="654" y1="150" x2="705" y2="128" stroke="#475569" stroke-width="1.8" marker-end="url(#arrD)"/>
+              <rect x="710" y="88" width="122" height="62" rx="8" fill="#42b983"/>
+              <text x="771" y="114" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Digest 1 == 2?</text>
+              <text x="771" y="135" text-anchor="middle" fill="#e2f5ec" font-size="10.5">Match ⇒ Valid!</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 2.2：</strong>数字签名（Signing the Digest）签名与验证流程。</span>
+            <span data-lang="en"><strong>Fig. 2.2:</strong> Digital Signature (Signing the Digest) Creation and Verification Flow.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="s2-3">
+        <h2><span data-lang="zh">2.3 密钥分发、MITM 攻击、CA 与 PKI</span><span data-lang="en">2.3 Key Distribution, MITM, CAs &amp; PKI</span></h2>
+        <ul data-lang="zh">
+          <li><strong>Diffie-Hellman &amp; KDC</strong>：Diffie-Hellman 密钥交换若无身份认证易遭 <strong>MITM（中间人攻击）</strong>；KDC 由可信中心分发会话密钥。</li>
+          <li><strong>CA 与 X.509 证书</strong>：CA 核实身份后用 CA 私钥给用户公钥签发 <strong>X.509 Certificate</strong>（<strong>注意：CA 签发的是证书，私钥始终留在用户本地！</strong>）。CA <strong>不必时刻在线</strong>；即使 CA 被攻破，也<strong>无法解密</strong>用户加密通信；私钥泄露时写入 <strong>CRL（证书吊销列表）</strong>。</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>Diffie-Hellman &amp; KDC:</strong> Unauthenticated DH is vulnerable to <strong>MITM (Man-in-the-Middle)</strong> attacks; KDC distributes session keys centrally.</li>
+          <li><strong>CAs &amp; X.509 Certificates:</strong> A CA verifies identity and signs the user's public key into an <strong>X.509 Certificate</strong> (<strong>crucially, the user's private key stays local and is never held by the CA</strong>). CAs do not need to stay online; a <strong>compromised CA cannot decrypt conversations</strong>; revoked certs are listed in <strong>CRLs</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="s2-4">
+        <h2><span data-lang="zh">2.4 三大平台身份、密钥生成体制与交易字段对比</span><span data-lang="en">2.4 Key Generation, Identity &amp; Transaction Fields Across BTC, ETH, and HLF</span></h2>
+        <div class="callout info">
+          <div class="callout-title"><span data-lang="zh">核心辨析：为什么 HLF 靠 CA，而 BTC / ETH 靠 Passphrase 确定性推导？</span><span data-lang="en">Key Distinction: CA-Backed PKI (HLF) vs. Deterministic Self-Derived Keys (BTC / ETH)</span></div>
+          <ul data-lang="zh">
+            <li><strong>BTC &amp; ETH（无许可公有链）</strong>：没有任何中心化 CA；用户完全在本地从高熵随机数 / <strong>12 词助记词（Passphrase）</strong>按公开确定性规则依次算出 <code>Private Key → Public Key → BTCA / EA</code>。任何节点只需看到公钥 <code>K_U</code> 就能验证签名并核对 <code>H(K_U) == Src_BA</code>，不需要知道你是谁。</li>
+            <li><strong>Hyperledger Fabric（许可私有链）</strong>：企业联盟必须实行强实名准入（无匿名），因此由 <strong>Fabric-CA</strong>（或商用 CA）核实组织身份后签发标准 <strong>X.509 证书</strong>（把“现实组织身份”绑定到公钥上，<strong>私钥依然由节点本地生成并保管在 <code>SignerMSP</code> 中，CA 不掌握用户私钥</strong>）。</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>BTC &amp; ETH (Permissionless Public Chains):</strong> No central CA exists. Users derive keys locally from high-entropy randomness / a <strong>12-word Mnemonic (Passphrase)</strong> via public deterministic rules: <code>Passphrase → Private Key → Public Key → BTCA / EA</code>. Nodes verify signatures using the attached public key without knowing real-world identity.</li>
+            <li><strong>Hyperledger Fabric (Permissioned Private Chain):</strong> Enterprise consortia require strict identity accountability (no anonymity). <strong>Fabric-CA</strong> (or a commercial CA) verifies organizational identity and signs an <strong>X.509 Certificate</strong> binding identity to the public key (the <strong>private key still stays local in <code>SignerMSP</code></strong> and is never held by the CA).</li>
+          </ul>
+        </div>
+
+        <p data-lang="zh"><strong>Bitcoin 标准交易包 5 字段逐项拆解</strong>：<code>S | K_U | Value | Dest_BA | Src_BA</code></p>
+        <p data-lang="en"><strong>Bitcoin Transaction 5-Field Breakdown:</strong> <code>S | K_U | Value | Dest_BA | Src_BA</code></p>
+        <ul data-lang="zh">
+          <li><code>S</code>（<strong>Signature</strong>）：发送方用自己的私钥对<strong>整笔交易主体摘要（<code>H(Value | Dest_BA | Src_BA | ...)</code>）</strong>做出的数字签名——绝不仅仅签 <code>Value</code>，否则黑客可以中途把 <code>Dest_BA</code> 改成自己的地址而签名依然有效。</li>
+          <li><code>K_U</code>（<strong>Sender's Public Key</strong>）：附带发送方公钥，供全网节点做两重校验：① 用 <code>K_U</code> 验签 <code>S</code>；② 对 <code>K_U</code> 做哈希确认 <code>RIPEMD160(SHA256(K_U)) == Src_BA</code>，证明签名人确实是该地址主人。</li>
+          <li><code>Value</code>：转账金额（以 Satoshi 计）。</li>
+          <li><code>Dest_BA</code>：收款方的 Bitcoin Address；<code>Src_BA</code>：付款方的 Bitcoin Address（对应要花费的 UTXO 锁定地址）。</li>
+        </ul>
+        <ul data-lang="en">
+          <li><code>S</code> (<strong>Signature</strong>): Sender's signature over the hash digest of the <strong>entire transaction body</strong> (<code>H(Value | Dest_BA | Src_BA | ...)</code>)—never just <code>Value</code> alone, or an attacker could swap <code>Dest_BA</code> without invalidating <code>S</code>.</li>
+          <li><code>K_U</code> (<strong>Sender's Public Key</strong>): Attached so every node can perform two checks: (1) verify signature <code>S</code> with <code>K_U</code>, and (2) verify <code>RIPEMD160(SHA256(K_U)) == Src_BA</code> to prove ownership of the source address.</li>
+          <li><code>Value</code>: Transfer amount (in Satoshis).</li>
+          <li><code>Dest_BA</code> / <code>Src_BA</code>: Destination and Source Bitcoin Addresses.</li>
+        </ul>
+
+        <table>
+          <thead>
+            <tr><th>Platform</th><th><span data-lang="zh">地址与密钥机制</span><span data-lang="en">Key &amp; Address Derivation</span></th><th><span data-lang="zh">身份管理与 PKI</span><span data-lang="en">Identity &amp; PKI</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Bitcoin</strong></td><td><code>Passphrase → SK → PK (K_U) → BTCA = RIPEMD160(SHA256(K_U))</code> + <code>0x00</code> + 4B checksum → Base58Check</td><td><span data-lang="zh">无 CA/无实名注册，伪匿名（Pseudonymous）</span><span data-lang="en">No CA or identity registration; pseudonymous</span></td></tr>
+            <tr><td><strong>Ethereum</strong></td><td><code>Passphrase → 32B SK → 64B PK (ECDSA) → Keccak-256 → last 20B (0x + 40 hex)</code></td><td><span data-lang="zh">不强制绑定身份；可用 <strong>ENS</strong> 在链上将 EA 绑定组织名/URL/X.509 属性</span><span data-lang="en">Optional identity via <strong>ENS (Ethereum Naming Service)</strong> linking EA to org name/URL</span></td></tr>
+            <tr><td><strong>Hyperledger Fabric</strong></td><td>Standard PKI + X.509 certificates (ECDSA/RSA) signed by <strong>Fabric-CA</strong> or commercial CA</td><td><span data-lang="zh">强实名无匿名，靠 <strong>MSP</strong>：<code>VerifierMSP</code>（通道级验签）+ <code>SignerMSP</code>（本地存私钥 SK 签名）</span><span data-lang="en">No anonymity; <strong>MSP</strong> splits into channel-level <code>VerifierMSP</code> (verify) &amp; local <code>SignerMSP</code> (hold SK &amp; sign)</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s2-qa">
+        <h2><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Chapter 2 Practice Q&amp;A</span></h2>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Core</span>Q1: What security services does a Digital Signature provide, and does it provide confidentiality? Explain how signing the digest works.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">A Digital Signature provides <strong>Authentication</strong> (Data Origin + Data Integrity via collision-free hashing) and <strong>Non-Repudiation</strong>. It does <strong>NOT provide Confidentiality</strong> because the message travels in plaintext. The sender hashes the full message/transaction body to obtain a digest <code>H(M)</code> and encrypts it with their Private Key; the receiver decrypts the signature using the sender's Public Key and verifies it matches their own computed <code>H(M)</code>.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">PKI</span>Q2: Why are Certificate Authorities (CAs) needed, and can a compromised CA decrypt users' past encrypted conversations?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">CAs prevent <strong>MITM / public-key fraud</strong> by signing verified user public keys into <strong>X.509 Certificates</strong>. Even if compromised, a CA <strong>cannot decrypt</strong> users' conversations because the CA only signs public keys and never possesses users' private keys.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Comparison</span>Q3: Compare identity management in Bitcoin, Ethereum, and Hyperledger Fabric.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body"><strong>Bitcoin</strong> has no CA/registration and uses pseudonymous hashed public keys (<code>BTCA</code>). <strong>Ethereum</strong> derives 20-byte addresses via Keccak-256 and supports optional on-chain registration via <strong>ENS</strong>. <strong>Hyperledger Fabric</strong> enforces strict PKI with <strong>Fabric-CA</strong> X.509 certificates and <strong>MSP</strong> (<code>VerifierMSP</code> per channel for signature verification; local <code>SignerMSP</code> holding the private key for signing).</div>
+          </details>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a href="ch1_part1_foundations.html"><span data-lang="zh">← 上一章：第 1 章 基础与 PoW</span><span data-lang="en">← Ch 1: Foundations &amp; PoW</span></a>
+        <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">下一章：第 3 章 以太坊、Gas 与三大存储 →</span><span data-lang="en">Next: Ch 3 Ethereum, Gas &amp; Storage →</span></a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

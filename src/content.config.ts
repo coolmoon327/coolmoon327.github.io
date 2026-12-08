@@ -59,6 +59,8 @@ const posts = defineCollection({
     image: z.string().optional(),
     /** Distill layout — renders as a Distill article. */
     distill: z.boolean().optional().default(false),
+    /** Embedded interactive multi-page book path under public/ (e.g. '/books/blockchain-study-book/index.html'). */
+    bookEmbed: z.string().optional(),
     /** Authors for Distill-style posts. */
     distillAuthors: z
       .array(

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="第 6 章：四大智能合约时序图与架构实战" data-title-en="Chapter 6: Smart Contract Sequence Diagrams & Architecture Scenarios">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 6 — Blockchain Study Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="book.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-shell">
+      <a href="index.html" class="navbar-brand">
+        <span data-lang="zh">区块链精讲全书</span>
+        <span data-lang="en">Blockchain Study Book</span>
+      </a>
+      <div class="navbar-controls">
+        <button type="button" class="language-switch" data-lang-toggle aria-label="Switch language">English</button>
+        <button type="button" class="theme-toggle" data-light-toggle aria-label="Toggle theme" title="Toggle theme">
+          <span data-light-toggle-icon="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span data-light-toggle-icon="sun" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="nav-group"><span data-lang="zh">全书导航</span><span data-lang="en">Chapters</span></div>
+      <a href="index.html"><span data-lang="zh">📖 封面、总目录与术语字典</span><span data-lang="en">📖 Overview &amp; Master Glossary</span></a>
+      <a href="ch1_part1_foundations.html"><span data-lang="zh">第 1 章：基础与 PoW 挖矿</span><span data-lang="en">Ch 1: Foundations &amp; PoW</span></a>
+      <a href="ch2_part2_and_pki.html"><span data-lang="zh">第 2 章：侧链与 PKI/数字签名</span><span data-lang="en">Ch 2: Sidechains, Signatures &amp; PKI</span></a>
+      <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">第 3 章：以太坊、Gas 与存储</span><span data-lang="en">Ch 3: Ethereum, Gas, Oracles &amp; Storage</span></a>
+      <a href="ch4_part4_consensus_scalability_dag.html"><span data-lang="zh">第 4 章：共识、扩容与 DLT</span><span data-lang="en">Ch 4: Consensus, Scaling, HD &amp; DLT</span></a>
+      <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">第 5 章：私有链（Quorum / HLF）</span><span data-lang="en">Ch 5: Private BC (Quorum / HLF)</span></a>
+      <a href="ch6_sequence_diagrams_and_mock.html" class="active"><span data-lang="zh">第 6 章：四大时序图与实战</span><span data-lang="en">Ch 6: Sequence Diagrams &amp; Practice</span></a>
+
+      <div class="nav-group"><span data-lang="zh">本章小节</span><span data-lang="en">Sections</span></div>
+      <div class="toc-local">
+        <a href="#s6-rules"><span data-lang="zh">6.1 时序图设计 5 要素</span><span data-lang="en">6.1 Design Checklist</span></a>
+        <a href="#s6-voting"><span data-lang="zh">6.2 Voting 投票合约</span><span data-lang="en">6.2 Voting SC</span></a>
+        <a href="#s6-auction"><span data-lang="zh">6.3 Auctioning 拍卖合约</span><span data-lang="en">6.3 Auctioning SC</span></a>
+        <a href="#s6-escrow"><span data-lang="zh">6.4 Escrow 二手托管</span><span data-lang="en">6.4 Escrow SC</span></a>
+        <a href="#s6-lock"><span data-lang="zh">6.5 Smart Lock 智能锁租赁</span><span data-lang="en">6.5 Smart Lock Rental SC</span></a>
+        <a href="#s6-mock"><span data-lang="zh">6.6 综合架构场景题</span><span data-lang="en">6.6 Architecture Scenarios</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="chapter-header">
+        <div class="kicker">Chapter 6 · Smart Contract Sequence Diagrams &amp; System Design</div>
+        <h1>
+          <span data-lang="zh">第 6 章：四大智能合约高清矢量时序图与综合架构实战</span>
+          <span data-lang="en">Chapter 6: Smart Contract Sequence Diagrams &amp; System Design</span>
+        </h1>
+        <p>
+          <span data-lang="zh">完整展示 Voting、Auctioning、Escrow（二手托管）与 Smart Lock Rental（PIN 加密+哈希完整性）四大高清矢量时序图及综合系统设计场景题。</span>
+          <span data-lang="en">Full vector sequence diagrams for Voting, Auctioning, Escrow, and Smart Lock Rental (encrypted PIN + hash integrity), paired with end-to-end architecture scenarios.</span>
+        </p>
+      </header>
+
+      <section id="s6-rules">
+        <h2><span data-lang="zh">6.1 智能合约时序图设计 5 要素</span><span data-lang="en">6.1 5-Point Smart Contract Sequence Diagram Checklist</span></h2>
+        <ol data-lang="zh">
+          <li><strong>顶栏列全实体</strong>：Actors（EOAs）、Smart Contract(s)、<code>IPFS</code>（大文件）、<code>Timer Oracle</code>（定时截止）、<code>Arbitrator / Judge</code>（争议仲裁）。</li>
+          <li><strong>区分箭头线型</strong>：实线 = 主动 <code>Function Call / Tx</code>（附带参数与押金 <code>$ / $$</code>）；虚线 = <code>Emitted Event / Broadcast</code>。</li>
+          <li><strong>权限与白名单校验</strong>（<code>Allowed EA1..EA5</code> / <code>require</code>）。</li>
+          <li><strong>双倍押金托管激励</strong>（防收货/退房赖账，确认后自动退押金并释放货款）。</li>
+          <li><strong>截止与争议兜底</strong>（<code>Timer Oracle</code> + <code>Arbitrator / Judge</code>）。</li>
+        </ol>
+        <ol data-lang="en">
+          <li><strong>Complete Lifelines:</strong> Actors (EOAs), Smart Contract(s), <code>IPFS</code> (large files), <code>Timer Oracle</code> (deadlines), <code>Arbitrator / Judge</code> (disputes).</li>
+          <li><strong>Arrow Conventions:</strong> Solid arrows = <code>Function Call / Tx</code> (with params &amp; deposits <code>$ / $$</code>); Dashed arrows = <code>Emitted Event / Broadcast</code>.</li>
+          <li><strong>Access Control:</strong> Whitelist / <code>require(...)</code> checks (e.g., <code>Allowed EA1..EA5</code>).</li>
+          <li><strong>Economic Escrow:</strong> Deposits / double-deposit incentives; automatic refund &amp; payout upon confirmation.</li>
+          <li><strong>Deadlines &amp; Disputes:</strong> <code>Timer Oracle</code> triggers close; <code>Arbitrator / Judge</code> resolves off-chain disputes.</li>
+        </ol>
+      </section>
+
+      <section id="s6-voting">
+        <h2><span data-lang="zh">6.2 时序图 1：Voting 投票合约</span><span data-lang="en">6.2 Diagram 1: Voting Smart Contract</span></h2>
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 840 325" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="sArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1c1d"/></marker>
+                <marker id="eArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker>
+              </defs>
+              <rect x="20" y="14" width="110" height="34" rx="8" fill="#1c1c1d"/><text x="75" y="36" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Admin</text>
+              <rect x="200" y="14" width="150" height="34" rx="8" fill="#b509ac"/><text x="275" y="36" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Voting SC</text>
+              <rect x="415" y="14" width="120" height="34" rx="8" fill="#1c1c1d"/><text x="475" y="36" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Voter 1 (EA1)</text>
+              <rect x="565" y="14" width="120" height="34" rx="8" fill="#1c1c1d"/><text x="625" y="36" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Voter 5 (EA5)</text>
+              <rect x="715" y="14" width="110" height="34" rx="8" fill="#e7c000"/><text x="770" y="36" text-anchor="middle" fill="#1c1c1d" font-size="12" font-weight="700">Timer Oracle</text>
+
+              <line x1="75" y1="48" x2="75" y2="312" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="275" y1="48" x2="275" y2="312" stroke="#d467d0" stroke-width="2.2" stroke-dasharray="5,5"/>
+              <line x1="475" y1="48" x2="475" y2="312" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="625" y1="48" x2="625" y2="312" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="770" y1="48" x2="770" y2="312" stroke="#e7c000" stroke-width="2" stroke-dasharray="5,5"/>
+
+              <line x1="75" y1="80" x2="270" y2="80" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr)"/>
+              <text x="172" y="72" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">1. Deploy SC (Allow EA1..EA5)</text>
+              <line x1="275" y1="118" x2="620" y2="118" stroke="#b509ac" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#eArr)"/>
+              <text x="450" y="110" text-anchor="middle" fill="#8a0686" font-size="11" font-weight="700">2. Event Broadcast: Voting Started</text>
+              <line x1="475" y1="158" x2="280" y2="158" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr)"/>
+              <text x="378" y="150" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">3. vote("A")  [i++; A++;]</text>
+              <line x1="625" y1="198" x2="280" y2="198" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr)"/>
+              <text x="455" y="190" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">4. vote("B")  [i++; B++;]</text>
+              <line x1="770" y1="240" x2="280" y2="240" stroke="#8a7300" stroke-width="2" marker-end="url(#sArr)"/>
+              <text x="530" y="232" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="700">5. Trigger: End Voting (12:00 PM)</text>
+              <line x1="275" y1="284" x2="620" y2="284" stroke="#b509ac" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#eArr)"/>
+              <line x1="275" y1="284" x2="80" y2="284" stroke="#b509ac" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#eArr)"/>
+              <text x="450" y="276" text-anchor="middle" fill="#8a0686" font-size="11.5" font-weight="700">6. emit Winner("A")  [or when i == 5]</text>
+            </svg>
+          </div>
+          <figcaption><strong>Fig. 6.1:</strong> Voting SC (<code>vote(v){ i++; A++; B++; if(i==5) emit Winner("A"); }</code>).</figcaption>
+        </figure>
+      </section>
+
+      <section id="s6-auction">
+        <h2><span data-lang="zh">6.3 时序图 2：Auctioning 拍卖合约</span><span data-lang="en">6.3 Diagram 2: Auctioning Smart Contract</span></h2>
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 375" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="sArr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1c1d"/></marker>
+                <marker id="eArr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker>
+                <marker id="gArr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#42b983"/></marker>
+              </defs>
+              <rect x="14" y="14" width="96" height="34" rx="8" fill="#1c1c1d"/><text x="62" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Seller</text>
+              <rect x="135" y="14" width="90" height="34" rx="8" fill="#2698ba"/><text x="180" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">IPFS</text>
+              <rect x="260" y="14" width="140" height="34" rx="8" fill="#b509ac"/><text x="330" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Auction SC</text>
+              <rect x="440" y="14" width="115" height="34" rx="8" fill="#1c1c1d"/><text x="497" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Bidder 1 (EA1)</text>
+              <rect x="585" y="14" width="115" height="34" rx="8" fill="#1c1c1d"/><text x="642" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Bidder 2 (EA2)</text>
+              <rect x="730" y="14" width="112" height="34" rx="8" fill="#e7c000"/><text x="786" y="36" text-anchor="middle" fill="#1c1c1d" font-size="11.5" font-weight="700">Timer Oracle</text>
+
+              <line x1="62" y1="48" x2="62" y2="362" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="180" y1="48" x2="180" y2="362" stroke="#68c0d9" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="330" y1="48" x2="330" y2="362" stroke="#d467d0" stroke-width="2.2" stroke-dasharray="5,5"/>
+              <line x1="497" y1="48" x2="497" y2="362" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="642" y1="48" x2="642" y2="362" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="786" y1="48" x2="786" y2="362" stroke="#e7c000" stroke-width="2" stroke-dasharray="5,5"/>
+
+              <line x1="62" y1="76" x2="175" y2="76" stroke="#1c1c1d" stroke-width="1.8" marker-end="url(#sArr2)"/><text x="118" y="69" text-anchor="middle" fill="#1c1c1d" font-size="10.5">1. Upload item</text>
+              <line x1="180" y1="100" x2="67" y2="100" stroke="#2698ba" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#eArr2)"/><text x="118" y="94" text-anchor="middle" fill="#2698ba" font-size="10.5">Return CID</text>
+              <line x1="62" y1="130" x2="325" y2="130" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr2)"/><text x="195" y="122" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">2. Deploy SC (CID, minBid, endTime) + Deposit</text>
+              <line x1="330" y1="162" x2="637" y2="162" stroke="#b509ac" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#eArr2)"/><text x="488" y="155" text-anchor="middle" fill="#8a0686" font-size="11" font-weight="700">3. Event: AuctionStarted(CID, minBid, endTime)</text>
+              <line x1="497" y1="196" x2="335" y2="196" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr2)"/><text x="418" y="188" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">4. placeBid() + 10 ETH</text>
+              <line x1="642" y1="230" x2="335" y2="230" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr2)"/><text x="492" y="222" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">5. placeBid() + 15 ETH (New Highest!)</text>
+              <line x1="330" y1="260" x2="492" y2="260" stroke="#42b983" stroke-width="2" marker-end="url(#gArr2)"/><text x="412" y="253" text-anchor="middle" fill="#215d42" font-size="10.5" font-weight="700">6. Refund 10 ETH to EA1</text>
+              <line x1="786" y1="296" x2="335" y2="296" stroke="#8a7300" stroke-width="2" marker-end="url(#sArr2)"/><text x="565" y="288" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="700">7. Trigger: endAuction() at endTime</text>
+              <line x1="330" y1="326" x2="67" y2="326" stroke="#42b983" stroke-width="2.2" marker-end="url(#gArr2)"/><text x="195" y="318" text-anchor="middle" fill="#215d42" font-size="11" font-weight="700">8. Release 15 ETH + Deposit to Seller</text>
+              <line x1="330" y1="352" x2="637" y2="352" stroke="#b509ac" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#eArr2)"/><text x="488" y="345" text-anchor="middle" fill="#8a0686" font-size="11" font-weight="700">9. Event: AuctionEnded(Winner: EA2, 15 ETH)</text>
+            </svg>
+          </div>
+          <figcaption><strong>Fig. 6.2:</strong> Auctioning SC with IPFS metadata, outbid refunds, and Timer Oracle settlement.</figcaption>
+        </figure>
+      </section>
+
+      <section id="s6-escrow">
+        <h2><span data-lang="zh">6.4 时序图 3：Escrow 二手商品托管交易</span><span data-lang="en">6.4 Diagram 3: Selling a Chair / Escrow SC</span></h2>
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 355" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="sArr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1c1d"/></marker>
+                <marker id="gArr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#42b983"/></marker>
+              </defs>
+              <rect x="14" y="14" width="96" height="34" rx="8" fill="#1c1c1d"/><text x="62" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Seller</text>
+              <rect x="135" y="14" width="85" height="34" rx="8" fill="#2698ba"/><text x="177" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">IPFS</text>
+              <rect x="255" y="14" width="135" height="34" rx="8" fill="#b509ac"/><text x="322" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Escrow SC</text>
+              <rect x="430" y="14" width="96" height="34" rx="8" fill="#1c1c1d"/><text x="478" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Buyer</text>
+              <rect x="560" y="14" width="110" height="34" rx="8" fill="#e7c000"/><text x="615" y="36" text-anchor="middle" fill="#1c1c1d" font-size="11.5" font-weight="700">DHL Delivery</text>
+              <rect x="705" y="14" width="138" height="34" rx="8" fill="#cc0000"/><text x="774" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Arbitrator</text>
+
+              <line x1="62" y1="48" x2="62" y2="342" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="177" y1="48" x2="177" y2="342" stroke="#68c0d9" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="322" y1="48" x2="322" y2="342" stroke="#d467d0" stroke-width="2.2" stroke-dasharray="5,5"/>
+              <line x1="478" y1="48" x2="478" y2="342" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="615" y1="48" x2="615" y2="342" stroke="#e7c000" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="774" y1="48" x2="774" y2="342" stroke="#fca5a5" stroke-width="2" stroke-dasharray="5,5"/>
+
+              <line x1="62" y1="74" x2="172" y2="74" stroke="#1c1c1d" stroke-width="1.8" marker-end="url(#sArr3)"/><text x="118" y="67" text-anchor="middle" fill="#1c1c1d" font-size="10.5">1. Photos → Hash</text>
+              <line x1="62" y1="108" x2="317" y2="108" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr3)"/><text x="190" y="100" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">2. Deploy SC (Info + IPFS Hash) + Deposit ($)</text>
+              <line x1="478" y1="140" x2="327" y2="140" stroke="#1c1c1d" stroke-width="1.8" marker-end="url(#sArr3)"/><text x="404" y="133" text-anchor="middle" fill="#1c1c1d" font-size="10.5">3. Buy Request</text>
+              <line x1="62" y1="170" x2="317" y2="170" stroke="#1c1c1d" stroke-width="1.8" marker-end="url(#sArr3)"/><text x="190" y="163" text-anchor="middle" fill="#1c1c1d" font-size="10.5">4. Seller Approve</text>
+              <line x1="478" y1="204" x2="327" y2="204" stroke="#1c1c1d" stroke-width="2.2" marker-end="url(#sArr3)"/><text x="404" y="196" text-anchor="middle" fill="#8a7300" font-size="11" font-weight="700">5. Pay Price + Deposit ($$)</text>
+              <line x1="62" y1="238" x2="610" y2="238" stroke="#8a7300" stroke-width="1.8" marker-end="url(#sArr3)"/><text x="340" y="231" text-anchor="middle" fill="#6b5900" font-size="10.5">6. Ship via DHL → Deliver to Buyer</text>
+              <line x1="478" y1="272" x2="327" y2="272" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr3)"/><text x="404" y="265" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">7. Confirm "Received"</text>
+              <line x1="322" y1="302" x2="473" y2="302" stroke="#42b983" stroke-width="2" marker-end="url(#gArr3)"/><text x="398" y="295" text-anchor="middle" fill="#215d42" font-size="10.5" font-weight="700">8a. Refund Deposit ($)</text>
+              <line x1="322" y1="328" x2="67" y2="328" stroke="#42b983" stroke-width="2" marker-end="url(#gArr3)"/><text x="190" y="321" text-anchor="middle" fill="#215d42" font-size="10.5" font-weight="700">8b. Release Price + Deposit ($$)</text>
+              <rect x="650" y="278" width="198" height="44" rx="6" fill="#ffe8e8" stroke="#cc0000"/><text x="749" y="297" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="700">Dispute Fallback</text><text x="749" y="313" text-anchor="middle" fill="#7f1d1d" font-size="10">Arbitrator resolves &amp; splits escrow</text>
+            </svg>
+          </div>
+          <figcaption><strong>Fig. 6.3:</strong> Escrow SC using double-deposit incentive (<code>$$</code>) to encourage honest confirmation.</figcaption>
+        </figure>
+      </section>
+
+      <section id="s6-lock">
+        <h2><span data-lang="zh">6.5 时序图 4：Smart Lock Rental 智能锁租赁</span><span data-lang="en">6.5 Diagram 4: Smart Lock Rental SC</span></h2>
+        <div class="callout exam">
+          <div class="callout-title"><span data-lang="zh">密码学核心：公开链上安全传递开门 PIN</span><span data-lang="en">Cryptographic Core: Confidential &amp; Verifiable PIN on a Public Chain</span></div>
+          <p><code>C = E_pubKey(PIN)</code> (Confidentiality) &nbsp;|&nbsp; <code>MD = H(PIN)</code> (Integrity) &nbsp;→&nbsp; Guest decrypts <code>PIN = D_privKey(C)</code>, checks <code>H(PIN) == MD</code>, sends <code>"PIN OK"</code>.</p>
+        </div>
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="sArr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1c1d"/></marker>
+                <marker id="eArr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker>
+              </defs>
+              <rect x="14" y="14" width="100" height="34" rx="8" fill="#1c1c1d"/><text x="64" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Owner</text>
+              <rect x="170" y="14" width="150" height="34" rx="8" fill="#b509ac"/><text x="245" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Rental SC</text>
+              <rect x="380" y="14" width="115" height="34" rx="8" fill="#1c1c1d"/><text x="437" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Guest (EA)</text>
+              <rect x="550" y="14" width="125" height="34" rx="8" fill="#42b983"/><text x="612" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Smart Lock</text>
+              <rect x="715" y="14" width="130" height="34" rx="8" fill="#cc0000"/><text x="780" y="36" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Judge / Timer</text>
+
+              <line x1="64" y1="48" x2="64" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="245" y1="48" x2="245" y2="345" stroke="#d467d0" stroke-width="2.2" stroke-dasharray="5,5"/>
+              <line x1="437" y1="48" x2="437" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="612" y1="48" x2="612" y2="345" stroke="#42b983" stroke-width="2" stroke-dasharray="5,5"/>
+              <line x1="780" y1="48" x2="780" y2="345" stroke="#fca5a5" stroke-width="2" stroke-dasharray="5,5"/>
+
+              <line x1="64" y1="76" x2="240" y2="76" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr4)"/><text x="152" y="69" text-anchor="middle" fill="#1c1c1d" font-size="10.5" font-weight="700">1. Register Lock + Deposit ($)</text>
+              <line x1="437" y1="110" x2="250" y2="110" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr4)"/><text x="344" y="103" text-anchor="middle" fill="#1c1c1d" font-size="10.5" font-weight="700">2. Pay Rent + Deposit ($$) + Guest PubKey</text>
+              <line x1="245" y1="144" x2="607" y2="144" stroke="#b509ac" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#eArr4)"/><text x="428" y="137" text-anchor="middle" fill="#8a0686" font-size="10.5" font-weight="700">3. Broadcast: Guest EA w/ PubKey won Rent</text>
+
+              <rect x="518" y="158" width="192" height="42" rx="6" fill="#e2f5ec" stroke="#42b983"/>
+              <text x="614" y="175" text-anchor="middle" fill="#215d42" font-size="10.5" font-weight="700">Generate PIN</text>
+              <text x="614" y="191" text-anchor="middle" fill="#215d42" font-size="10">C = E_pubKey(PIN) ; MD = H(PIN)</text>
+
+              <line x1="612" y1="218" x2="250" y2="218" stroke="#42b983" stroke-width="2" marker-end="url(#sArr4)"/><text x="432" y="211" text-anchor="middle" fill="#215d42" font-size="10.5" font-weight="700">4. Submit Encrypted PIN (C, MD)</text>
+              <line x1="245" y1="250" x2="432" y2="250" stroke="#b509ac" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#eArr4)"/><text x="338" y="243" text-anchor="middle" fill="#8a0686" font-size="10.5" font-weight="700">5. Broadcast: PIN w/ C + MD</text>
+
+              <rect x="328" y="264" width="218" height="40" rx="6" fill="#fff8d8" stroke="#e7c000"/>
+              <text x="437" y="280" text-anchor="middle" fill="#6b5900" font-size="10.5" font-weight="700">Decrypt: PIN = D_privKey(C)</text>
+              <text x="437" y="296" text-anchor="middle" fill="#8a7300" font-size="10">Verify: H(PIN) == MD ?</text>
+
+              <line x1="437" y1="328" x2="250" y2="328" stroke="#1c1c1d" stroke-width="2" marker-end="url(#sArr4)"/><text x="344" y="321" text-anchor="middle" fill="#1c1c1d" font-size="11" font-weight="700">6. Confirm "PIN OK"</text>
+            </svg>
+          </div>
+          <figcaption><strong>Fig. 6.4:</strong> Smart Lock Rental SC with confidentiality, integrity, escrow, and arbiter.</figcaption>
+        </figure>
+      </section>
+
+      <section id="s6-mock">
+        <h2><span data-lang="zh">6.6 综合架构场景题</span><span data-lang="en">6.6 Comprehensive Architecture Scenarios</span></h2>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Scenario 1</span>12 hospitals want to share large MRI scans and treatment logs without trusting a central vendor, keeping patient/pricing data private among specific hospitals at ~2,000 TPS. Specify: (a) BC type &amp; platform, (b) storage mechanism, (c) consensus algorithm.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body"><strong>(a)</strong> Permissioned Consortium BC — <strong>Hyperledger Fabric (HLF)</strong> (MSP X.509 identity, Private Channels for hospital-to-hospital privacy, 1,000–3,500 TPS). <strong>(b)</strong> <strong>Encrypted IPFS (with Pinning)</strong> or trusted private consortium cloud + only hashes/CIDs on-chain (IPFS does not encrypt by default, and large MRIs cannot go on-chain). <strong>(c)</strong> <strong>Raft</strong> (HLF default, 51% majority, low overhead) for CFT, or <strong>pBFT</strong> if Byzantine fault tolerance (&lt;1/3 malicious) is needed across the 12 hospitals.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Scenario 2</span>In a Slock.it Smart Lock rental system on public Ethereum, why can't the lock emit the plaintext PIN, and how do encryption and hashing guarantee both confidentiality and integrity?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">Public Ethereum events are visible to everyone, so a plaintext PIN would be stolen immediately. Encrypting with the guest's public key (<code>C = E_pubKey(PIN)</code>) ensures <strong>Confidentiality</strong> (only the guest's private key can decrypt it), while publishing <code>MD = H(PIN)</code> ensures <strong>Integrity</strong> so the guest can verify <code>H(D_privKey(C)) == MD</code> before sending <code>"PIN OK"</code>.</div>
+          </details>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">← 上一章：第 5 章 私有链（HLF）</span><span data-lang="en">← Ch 5: Private BC (HLF)</span></a>
+        <a href="index.html"><span data-lang="zh">返回全书主页与总字典 📖</span><span data-lang="en">Back to Overview &amp; Glossary 📖</span></a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

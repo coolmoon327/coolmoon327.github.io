@@ -1,0 +1,120 @@
+---
+import { site } from '@config/site';
+import { postRoute } from '@utils/posts';
+import type { CollectionEntry } from 'astro:content';
+
+import Base from './Base.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, description, date, lastmod, locale, robots, draft = false, bookEmbed } = post.data;
+
+const effectiveRobots = draft ? 'noindex, nofollow' : robots;
+const route = postRoute(post);
+const canonicalURL = new URL(`${site.base}${route}`, site.url).toString();
+const ogImagePath = post.data.image
+  ? new URL(post.data.image, site.url).toString()
+  : locale === 'en'
+    ? new URL(`${site.base}/og/blog/${post.data.slug}.png`, site.url).toString()
+    : undefined;
+
+const embedPath = bookEmbed?.startsWith('/') ? `${site.base}${bookEmbed}` : `${site.base}/${bookEmbed}`;
+const sep = embedPath.includes('?') ? '&' : '?';
+const iframeSrc = `${embedPath}${sep}lang=${locale}&embedded=1`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  ...(description ? { description } : {}),
+  datePublished: date.toISOString(),
+  ...(lastmod ? { dateModified: lastmod.toISOString() } : {}),
+  url: canonicalURL,
+  author: {
+    '@type': 'Person',
+    name: site.author.name,
+    url: site.url,
+  },
+  ...(ogImagePath ? { image: ogImagePath } : {}),
+};
+---
+
+<Base title={title} description={description} robots={effectiveRobots} image={ogImagePath}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <section class="book-embed-shell" aria-label={title}>
+    <span data-pagefind-meta="date" style="display:none">{date.toISOString().slice(0, 10)}</span>
+    <span data-pagefind-meta="locale" style="display:none">{locale}</span>
+    <iframe
+      id="book-embed-frame"
+      class="book-embed-frame"
+      src={iframeSrc}
+      title={title}
+      loading="eager"
+    ></iframe>
+  </section>
+</Base>
+
+<style is:global>
+  body:has(.book-embed-shell) {
+    overflow: hidden;
+  }
+
+  body:has(.book-embed-shell) footer,
+  body:has(.book-embed-shell) #back-to-top {
+    display: none !important;
+  }
+
+  .book-embed-shell {
+    position: relative;
+    width: 100%;
+    height: calc(100dvh - var(--navbar-height, 57px));
+    margin: 0;
+    padding: 0;
+    background: var(--global-bg-color);
+  }
+
+  .book-embed-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--global-bg-color);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    function syncThemeToFrame() {
+      var frame = document.getElementById('book-embed-frame');
+      if (!frame || !frame.contentWindow) return;
+      var theme = document.documentElement.getAttribute('data-theme') || 'light';
+      try {
+        frame.contentWindow.postMessage({ type: 'host-theme', theme: theme }, window.location.origin);
+      } catch (e) {}
+    }
+
+    function bindBookFrame() {
+      var frame = document.getElementById('book-embed-frame');
+      if (!frame) return;
+      frame.addEventListener('load', syncThemeToFrame);
+      syncThemeToFrame();
+    }
+
+    if (!window.__bookThemeObserver) {
+      window.__bookThemeObserver = new MutationObserver(syncThemeToFrame);
+      window.__bookThemeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
+    }
+
+    bindBookFrame();
+    document.addEventListener('astro:page-load', bindBookFrame);
+  })();
+</script>

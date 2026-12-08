@@ -14,6 +14,7 @@ sourceId: "manual-blockchain-systems-study-book"
 translationKey: "manual-blockchain-systems-study-book"
 generated: false
 draft: false
+bookEmbed: "/books/blockchain-study-book/index.html"
 ---
 
 This long-form study book organizes the core architecture, cryptography, consensus protocols, storage designs, and enterprise patterns of modern blockchain systems from first principles. Every chapter follows a progressive sequence—from Bitcoin's proof-of-work ledger to Ethereum's smart contract state machine, distributed consensus trade-offs, permissioned Hyperledger Fabric networks, and full smart-contract sequence diagrams—ending with collapsible practice questions and model answers.

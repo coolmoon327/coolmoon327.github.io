@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="第 4 章：World State、分叉、HD 爆破、8 大共识与 DLT" data-title-en="Chapter 4: World State, Forks, HD Brute-Force, Consensus & DLT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4 — Blockchain Study Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="book.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-shell">
+      <a href="index.html" class="navbar-brand">
+        <span data-lang="zh">区块链精讲全书</span>
+        <span data-lang="en">Blockchain Study Book</span>
+      </a>
+      <div class="navbar-controls">
+        <button type="button" class="language-switch" data-lang-toggle aria-label="Switch language">English</button>
+        <button type="button" class="theme-toggle" data-light-toggle aria-label="Toggle theme" title="Toggle theme">
+          <span data-light-toggle-icon="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span data-light-toggle-icon="sun" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="nav-group"><span data-lang="zh">全书导航</span><span data-lang="en">Chapters</span></div>
+      <a href="index.html"><span data-lang="zh">📖 封面、总目录与术语字典</span><span data-lang="en">📖 Overview &amp; Master Glossary</span></a>
+      <a href="ch1_part1_foundations.html"><span data-lang="zh">第 1 章：基础与 PoW 挖矿</span><span data-lang="en">Ch 1: Foundations &amp; PoW</span></a>
+      <a href="ch2_part2_and_pki.html"><span data-lang="zh">第 2 章：侧链与 PKI/数字签名</span><span data-lang="en">Ch 2: Sidechains, Signatures &amp; PKI</span></a>
+      <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">第 3 章：以太坊、Gas 与存储</span><span data-lang="en">Ch 3: Ethereum, Gas, Oracles &amp; Storage</span></a>
+      <a href="ch4_part4_consensus_scalability_dag.html" class="active"><span data-lang="zh">第 4 章：共识、扩容与 DLT</span><span data-lang="en">Ch 4: Consensus, Scaling, HD &amp; DLT</span></a>
+      <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">第 5 章：私有链（Quorum / HLF）</span><span data-lang="en">Ch 5: Private BC (Quorum / HLF)</span></a>
+      <a href="ch6_sequence_diagrams_and_mock.html"><span data-lang="zh">第 6 章：四大时序图与实战</span><span data-lang="en">Ch 6: Sequence Diagrams &amp; Practice</span></a>
+
+      <div class="nav-group"><span data-lang="zh">本章小节</span><span data-lang="en">Sections</span></div>
+      <div class="toc-local">
+        <a href="#s4-1"><span data-lang="zh">4.1 World State 与以太坊 MPT 树</span><span data-lang="en">4.1 World State &amp; MPT Tries</span></a>
+        <a href="#s4-2"><span data-lang="zh">4.2 分叉：Soft/Hard &amp; Confirmations</span><span data-lang="en">4.2 Forks &amp; Confirmations</span></a>
+        <a href="#s4-3"><span data-lang="zh">4.3 HD Wallet 与助记词爆破</span><span data-lang="en">4.3 HD Wallet &amp; Brute-Force</span></a>
+        <a href="#s4-4"><span data-lang="zh">4.4 Mempool 与 ETH Nonce</span><span data-lang="en">4.4 Mempool &amp; ETH Nonce</span></a>
+        <a href="#s4-5"><span data-lang="zh">4.5 八大共识算法（含 pBFT/Raft）</span><span data-lang="en">4.5 All 8 Consensus Algorithms</span></a>
+        <a href="#s4-6"><span data-lang="zh">4.6 Scalability 扩容与 Sharding</span><span data-lang="en">4.6 Scalability &amp; Sharding</span></a>
+        <a href="#s4-7"><span data-lang="zh">4.7 DLT 四大架构与 DAG 实现</span><span data-lang="en">4.7 4 DLT Architectures &amp; DAG</span></a>
+        <a href="#s4-qa"><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Practice Q&amp;A</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="chapter-header">
+        <div class="kicker">Chapter 4 · State Tries, Forks, HD Wallets, Consensus, Scaling &amp; DLT</div>
+        <h1>
+          <span data-lang="zh">第 4 章：World State、分叉、HD 爆破、8 大共识、扩容与 DLT</span>
+          <span data-lang="en">Chapter 4: World State, Forks, HD Brute-Force, 8 Consensus Algorithms &amp; DLT</span>
+        </h1>
+        <p>
+          <span data-lang="zh">系统拆解 UTXO vs Account-Balance（含 MPT 三树解耦）、Soft/Hard Fork 与确认数原理、HD Wallet 与 ETH Nonce、8 大共识算法（含 pBFT/Raft 底层机制）、扩容与 Sharding 状态瓶颈，以及 DLT 四大架构。</span>
+          <span data-lang="en">Deep dive into UTXO vs. Account-Balance (MPT tries), Soft/Hard Forks &amp; confirmations, HD Wallets &amp; ETH Nonce, all 8 consensus algorithms (pBFT/Raft internals), scalability &amp; Sharding state trade-offs, and 4 DLT architectures.</span>
+        </p>
+      </header>
+
+      <section id="s4-1">
+        <h2><span data-lang="zh">4.1 World State：UTXO vs. Account-Balance 与以太坊 3+1 棵 MPT 树</span><span data-lang="en">4.1 World State: UTXO vs. Account-Balance &amp; Ethereum MPT Tries</span></h2>
+        <ul data-lang="zh">
+          <li><strong>Bitcoin（UTXO DB）</strong>：记录 <code>BTC Address : BTC Value</code>，花费时必须花掉整张 UTXO 并找零（防双花）；区块头里<strong>只有 1 个根</strong>（普通二叉 Merkle Tree 的 <code>Merkle Root</code>，Double SHA-256）。</li>
+          <li><strong>Ethereum（Account-Balance）</strong>：为让 SC 以固定 EA 直接持币而设计。<strong>ETH World State 更大</strong>（Sep 2025：ETH 1.4 TB vs. BTC 687 GB），因为还存所有 SC 的 <strong>Code</strong> 与 <strong>Persistent Storage</strong>。</li>
+          <li><strong>以太坊区块头 3 棵 MPT 树（Keccak-256，物理落盘在 LevelDB/PebbleDB）</strong>：
+            <ul>
+              <li><code>stateRoot</code>：按 <code>Keccak256(Address)</code> 索引全网账户状态（每合约内嵌独立 <code>storageRoot</code>；跨块通过结构共享复用未改动分支）。</li>
+              <li><code>transactionsRoot</code>：按<strong>本区块内交易序号的 RLP 编码（<code>RLP(0), RLP(1), ...</code>）</strong>索引每一笔原始交易（仅存在于本块内，跨块不复用，定位类似 BTC 的交易树）。</li>
+              <li><code>receiptsRoot</code>：同样按<strong>本区块内交易序号（<code>RLP(0), RLP(1), ...</code>）</strong>一一对应索引每笔交易执行后的<strong>回执（Receipt）</strong>（含执行状态 <code>1/0</code>、累计 Gas 消耗、<code>Logs / Events</code> 及 Bloom Filter）。</li>
+            </ul>
+          </li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>Bitcoin (UTXO DB):</strong> Stores <code>BTC Address : BTC Value</code>; must spend an entire UTXO with change to prevent double-spending. Block header holds only <strong>1 root</strong> (Binary Merkle Tree, Double SHA-256).</li>
+          <li><strong>Ethereum (Account-Balance):</strong> Adopted so Smart Contracts can hold funds at a fixed EA. <strong>Ethereum's World State is larger</strong> (Sep 2025: 1.4 TB vs. BTC 687 GB) because it also stores SC <strong>bytecode</strong> and <strong>persistent storage</strong>.</li>
+          <li><strong>Ethereum's 3 Header MPT Roots (Keccak-256, physically backed by LevelDB/PebbleDB):</strong>
+            <ul>
+              <li><code>stateRoot</code>: Indexed by <code>Keccak256(Address)</code> across all accounts (each contract nests its own <code>storageRoot</code>; unchanged subtrees are structurally shared across blocks).</li>
+              <li><code>transactionsRoot</code>: Indexed by each transaction's <strong>block position <code>RLP(txIndex)</code></strong> (<code>0, 1, 2...</code>), scoping raw input transactions per block much like Bitcoin's Tx Merkle Tree.</li>
+              <li><code>receiptsRoot</code>: Also indexed by <strong><code>RLP(txIndex)</code></strong>, mapping 1-to-1 to each transaction's <strong>execution receipt</strong> (status <code>1/0</code>, cumulative Gas used, emitted <code>Logs / Events</code>, and Bloom Filter).</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="callout info">
+          <div class="callout-title"><span data-lang="zh">为什么要把 <code>transactionsRoot</code> 和 <code>receiptsRoot</code> 拆成两棵树？</span><span data-lang="en">Why Decouple <code>transactionsRoot</code> from <code>receiptsRoot</code>?</span></div>
+          <p data-lang="zh">本质是<strong>“输入（原始交易）”与“执行输出（回执/日志）”彻底解耦</strong>：① 交易在执行前就已经定型，让 <code>transactionsRoot</code> 像 BTC 一样保持纯粹的交易输入承诺；② 轻节点或 DApp 查询某笔交易是否成功或某个 <code>Event</code> 是否触发时，只需向全节点要 <code>receiptsRoot</code> 的 Merkle 证明，<strong>完全不必下载完整状态或重跑一遍 EVM</strong>。</p>
+          <p data-lang="en">It cleanly separates <strong>inputs (raw transactions)</strong> from <strong>execution outputs (receipts &amp; logs)</strong>: (1) <code>transactionsRoot</code> remains a pure commitment to block inputs just like Bitcoin; (2) light clients and DApps can verify transaction success or emitted <code>Events</code> via a compact proof against <code>receiptsRoot</code> <strong>without re-executing the EVM</strong>.</p>
+        </div>
+      </section>
+
+      <section id="s4-2">
+        <h2><span data-lang="zh">4.2 Forks、Orphan vs. Uncle 与 Confirmations 原理</span><span data-lang="en">4.2 Forks, Orphans/Uncles &amp; Why Confirmations Matter</span></h2>
+        <p data-lang="zh">临时分叉靠 <strong>Longest Chain Rule</strong> 解决。Bitcoin 落选块叫 <strong>Orphan</strong>（无奖励，未上链合法交易退回 Mempool）；Ethereum 落选块叫 <strong>Uncle / Ommer</strong>（7 块内可被主链引用拿递减奖励）。</p>
+        <p data-lang="en">Temporary forks resolve via the <strong>Longest Chain Rule</strong>. Bitcoin's dropped blocks are <strong>Orphans</strong> (no reward; unincluded valid Txs return to Mempool); Ethereum's are <strong>Uncles / Ommers</strong> (referenced within 7 blocks for diminishing rewards).</p>
+        <table>
+          <thead>
+            <tr><th><span data-lang="zh">维度</span><span data-lang="en">Dimension</span></th><th>Soft Fork</th><th>Hard Fork</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Compatibility</strong></td><td><strong>Backward-compatible</strong> <span data-lang="zh">（向后兼容）</span></td><td><strong>Non-backward-compatible</strong> <span data-lang="zh">（不向后兼容）</span></td></tr>
+            <tr><td><strong>Rule Change</strong></td><td><span data-lang="zh">收紧规则（例：区块上限从 1 MB 缩到 0.5 MB；新块仍满足旧规则，旧节点照常接受）</span><span data-lang="en">Tightens rules (e.g., 1 MB → 0.5 MB; new blocks remain valid under old rules, so old nodes accept them)</span></td><td><span data-lang="zh">放宽或根本改规则（例：区块上限从 1 MB 扩到 2 MB；旧节点看到 1.5 MB 的新块直接判定违规拒收，导致永久分叉）</span><span data-lang="en">Relaxes/changes rules (e.g., 1 MB → 2 MB; old nodes treat a 1.5 MB block as invalid and reject it, splitting the chain)</span></td></tr>
+            <tr><td><strong>Examples</strong></td><td>BTC SegWit, Taproot</td><td>ETH / ETC, BTC / BCH</td></tr>
+          </tbody>
+        </table>
+        <div class="callout info">
+          <div class="callout-title"><span data-lang="zh">为什么 Confirmations（确认数）能防双花与区块重组（Reorg）？</span><span data-lang="en">Why Do Confirmations Prevent Double-Spending &amp; Reorganizations?</span></div>
+          <p data-lang="zh">假设你买车付给卖家 10 BTC，刚打包进第 1 个块（1 Confirmation）卖家就交车：如果攻击者（或自然临时分叉）私下从前一个块开始挖出一条<strong>更长的替代链</strong>（把同一笔 10 BTC 转回自己口袋），全网按最长链原则切换（Reorg）后，卖家的收款交易就凭空消失。每多等 1 个 Confirmation，攻击者就必须凭一己算力连续追平并反超诚实全网更多个区块；只要攻击者算力小于 50%，追上 <strong>6 个确认</strong>的概率会呈指数级跌近于零。</p>
+          <p data-lang="en">If a seller hands over a car after just 1 confirmation, an attacker (or natural temporary fork) could mine a longer competing branch spending the same coins elsewhere, triggering a <strong>reorg</strong> that erases the payment. Each additional confirmation forces an attacker (&lt;50% hashpower) to outpace the entire honest network across more consecutive blocks, driving double-spend success probability exponentially toward zero (Bitcoin standard: ~6 confirmations).</p>
+        </div>
+      </section>
+
+      <section id="s4-3">
+        <h2><span data-lang="zh">4.3 HD Wallet 完整派生流程与助记词暴力破解</span><span data-lang="en">4.3 HD Wallet Pipeline &amp; Passphrase Brute-Force</span></h2>
+        <p data-lang="zh"><strong>为什么需要 HD Wallet？</strong>紧接 UTXO 模型——BTC 鼓励每次收款换新地址以保护隐私，若每换一次地址都要重新备份私钥根本管不过来。<strong>HD Wallet（层级确定性钱包）</strong>让你<strong>只需备份一次 12 词助记词（Mnemonic / Passphrase）</strong>，即可按公开确定性规则像树一样派生出无限个子私钥与链上地址：</p>
+        <p data-lang="en"><strong>Why HD Wallets?</strong> Under Bitcoin's UTXO model, users generate fresh addresses per payment for privacy. Backing up a new private key every time is unmanageable. An <strong>HD Wallet</strong> requires backing up only a single <strong>12-word Mnemonic (Passphrase)</strong> once to deterministically derive unlimited child keys and addresses:</p>
+        <ol data-lang="zh">
+          <li><strong>12 词助记词（12-word Mnemonic）</strong>：唯一需要手动备份一次的种子（例：<code>breeze eternal fiction ... snack broccoli</code>）。</li>
+          <li><strong>派生主私钥（Master Private Key）</strong>：经确定性密钥派生（BIP-39/BIP-32）算出唯一主私钥（<code>xprv...</code>）；只要 12 词相同，在任何设备算出的结果 100% 一致（<strong>Deterministic</strong>）。</li>
+          <li><strong>加计数器生成子私钥（Add Counter）</strong>：在主私钥上依次拼接计数器 <code>+1, +2, +3...</code> 做单向哈希派生，按序生出 <code>first / second / third private key</code>（现实钱包用 BIP-44 多级树状路径，即 <strong>Hierarchical</strong>）。</li>
+          <li><strong>单向推导公钥与地址</strong>：子私钥经 <code>ECDSA (secp256k1)</code> 得公钥，再哈希编码得 <code>BTCA</code>（<code>SHA-256 + RIPEMD-160 + Base58Check</code>）或 <code>EA</code>（<code>Keccak-256</code> 后 20 字节）。</li>
+        </ol>
+        <ol data-lang="en">
+          <li><strong>12-word Mnemonic:</strong> The sole seed that needs to be backed up once by the user.</li>
+          <li><strong>Derive Master Private Key:</strong> Deterministically derived (BIP-39/32) into a single root key (<code>xprv...</code>); identical 12 words always reproduce the exact same tree.</li>
+          <li><strong>Add Counter → Child Private Keys:</strong> Appending deterministic counters (<code>+1, +2, +3...</code>) and hashing derives sequential child private keys (extended to multi-level BIP-44 paths).</li>
+          <li><strong>Derive Public Key &amp; Address:</strong> One-way <code>ECDSA</code> produces the Public Key, then hashing/encoding yields <code>BTCA</code> or <code>EA</code>.</li>
+        </ol>
+
+        <div class="callout exam">
+          <div class="callout-title"><span data-lang="zh">经典安全问题：已知 BTCA，能否暴力破解 Passphrase？</span><span data-lang="en">Security Question: Can You Brute-Force the Passphrase Knowing the BTCA?</span></div>
+          <p data-lang="zh"><strong>结论：Yes, theoretically possible (though computationally infeasible due to ~2¹²⁸ entropy)</strong>。因为无法从 BTCA 逆推，只能走正向暴力猜解（类比 <code>Password Cracking</code>）：<strong>Guess Passphrase → Add Counter (+1,+2...) &amp; Hash → Derive PubKey &amp; BTCA → Compare</strong>。</p>
+          <p data-lang="en"><strong>Answer: Yes, theoretically possible (though computationally infeasible)</strong>, using the same forward <strong>Guess → Add Counter &amp; Hash → Derive Public Key/BTCA → Compare</strong> loop as hashed password cracking.</p>
+        </div>
+
+        <figure class="diagram">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 860 215" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+              <defs>
+                <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b509ac"/></marker>
+                <marker id="arr4r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#cc0000"/></marker>
+              </defs>
+              <rect x="14" y="34" width="146" height="72" rx="10" fill="#1c1c1d"/>
+              <text x="87" y="62" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1. Guess Seed</text>
+              <text x="87" y="84" text-anchor="middle" fill="#68c0d9" font-size="10.5">Candidate Passphrase</text>
+              <line x1="160" y1="70" x2="195" y2="70" stroke="#b509ac" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="200" y="34" width="166" height="72" rx="10" fill="#f3e8ff" stroke="#b509ac" stroke-width="1.8"/>
+              <text x="283" y="62" text-anchor="middle" fill="#6b0565" font-size="12" font-weight="700">2. +Counter &amp; Hash</text>
+              <text x="283" y="84" text-anchor="middle" fill="#8a0686" font-size="10.5">Add (+1,+2...) → PrivKey</text>
+              <line x1="366" y1="70" x2="401" y2="70" stroke="#b509ac" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="406" y="34" width="174" height="72" rx="10" fill="#fff8d8" stroke="#e7c000" stroke-width="1.8"/>
+              <text x="493" y="62" text-anchor="middle" fill="#6b5900" font-size="12" font-weight="700">3. Derive PubKey</text>
+              <text x="493" y="84" text-anchor="middle" fill="#8a7300" font-size="10.5">ECDSA → PubKey → BTCA/EA</text>
+              <line x1="580" y1="70" x2="615" y2="70" stroke="#b509ac" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="620" y="28" width="224" height="84" rx="10" fill="#e2f5ec" stroke="#42b983" stroke-width="1.8"/>
+              <text x="732" y="54" text-anchor="middle" fill="#215d42" font-size="12" font-weight="700">4. Compare w/ Target</text>
+              <text x="732" y="74" text-anchor="middle" fill="#215d42" font-size="10.5">Known PubKey / BTCA / EA</text>
+              <text x="732" y="95" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">MATCH ⇒ Passphrase Found!</text>
+
+              <path d="M 732 112 L 732 168 L 87 168 L 87 112" fill="none" stroke="#cc0000" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr4r)"/>
+              <rect x="315" y="155" width="230" height="24" rx="6" fill="#ffe8e8"/>
+              <text x="430" y="171" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">Mismatch → Try next candidate</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span data-lang="zh"><strong>图 4.1：</strong>HD Wallet 助记词暴力破解闭环（Hard Wallet 离线存私钥 vs Soft Wallet 联网易被盗）。</span>
+            <span data-lang="en"><strong>Fig. 4.1:</strong> HD Wallet Passphrase Brute-Force Loop (Hard Wallet stores private keys offline vs. Soft Wallet).</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="s4-4">
+        <h2><span data-lang="zh">4.4 Mempool、Invalid Tx、ETH 账户 6 字段与 Nonce 深度拆解</span><span data-lang="en">4.4 Mempool, Invalid Txs, ETH 6 Account Fields &amp; How ETH Nonce Works</span></h2>
+        <p data-lang="zh"><strong>Invalid Tx</strong>："Never break the surface of the network"（首个节点即拒收；ETH 中合法但 Out of Gas 的交易仍上链扣费）。<strong>Mempool</strong> 不改变 World State，满时丢低费交易，约 2 周过期。<strong>ETH 账户 6 字段</strong>：<code>Address</code>、<code>Balance</code>、<code>Nonce</code>、<code>Storage Root</code>、<code>Code Hash</code>、<code>Account State</code>。</p>
+        <p data-lang="en"><strong>Invalid Txs</strong> "never break the surface of the network" (rejected at the first node; well-formed ETH SCs that run Out of Gas are still mined and pay fees). <strong>Mempool</strong> drops low-fee Txs when full and expires unconfirmed Txs after ~2 weeks. <strong>ETH 6 Account Fields:</strong> <code>Address</code>, <code>Balance</code>, <code>Nonce</code>, <code>Storage Root</code>, <code>Code Hash</code>, <code>Account State</code>.</p>
+        <div class="callout info">
+          <div class="callout-title"><span data-lang="zh">ETH Account / Transaction Nonce 怎么工作？（千万别和 BTC 挖矿 Nonce 混为一谈）</span><span data-lang="en">How Ethereum's Account / Transaction Nonce Works (vs. Bitcoin PoW Nonce)</span></div>
+          <ul data-lang="zh">
+            <li><strong>本质</strong>：每个账户在 World State 里维护的严格递增计数器（从 <code>0</code> 开始；EOA 记录发出的交易数，Smart Contract 记录创建的子合约数）。假设当前 <code>state.nonce = 5</code>：</li>
+            <li><code>tx.nonce == 5</code>：立即执行并将 <code>state.nonce</code> 递增为 <code>6</code>（即使合约执行 revert/Out of Gas，只要上链依然 +1）。</li>
+            <li><code>tx.nonce &lt; 5</code>：<strong>直接拒绝</strong>——彻底防止 <strong>Replay Attack（重放攻击）</strong>（阻止收款人把同一笔合法签名转账反复广播掏空账户）。</li>
+            <li><code>tx.nonce &gt; 5</code>：<strong>暂存 Mempool 排队</strong>，直到前面缺的序号补齐上链才执行（保证严格顺序）。</li>
+            <li><strong>加速 / 取消卡住的交易</strong>：重发一笔<strong>相同 <code>nonce</code> 但更高 <code>GasPrice</code></strong> 的交易；高 Gas 交易先被打包后，旧交易因 <code>nonce</code> 过期自动作废。</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>Mechanism:</strong> A strictly sequential per-account counter starting at <code>0</code> (EOA: outbound Tx count; Smart Contract: deployed child-contract count). Suppose <code>state.nonce = 5</code>:</li>
+            <li><code>tx.nonce == 5</code>: Executed immediately and incremented to <code>6</code> (even if execution reverts/runs Out of Gas).</li>
+            <li><code>tx.nonce &lt; 5</code>: <strong>Rejected</strong>—prevents <strong>Replay Attacks</strong> in Ethereum's Account-Balance model.</li>
+            <li><code>tx.nonce &gt; 5</code>: <strong>Queued in Mempool</strong> until prior missing nonces confirm (enforces strict ordering).</li>
+            <li><strong>Replace-by-Fee (Speed-up / Cancel):</strong> Submit a new Tx with the <strong>same <code>nonce</code> and higher <code>GasPrice</code></strong>; once mined, the older low-gas Tx becomes invalid.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="s4-5">
+        <h2><span data-lang="zh">4.5 八大共识算法全家桶（含 pBFT 与 Raft 深度拆解）</span><span data-lang="en">4.5 All 8 Consensus Algorithms (with pBFT &amp; Raft Deep Dive)</span></h2>
+        <table>
+          <thead>
+            <tr><th>Algorithm</th><th><span data-lang="zh">核心机制</span><span data-lang="en">Core Mechanism</span></th><th><span data-lang="zh">核心优缺点</span><span data-lang="en">Key Pros &amp; Cons</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PoW</strong></td><td><span data-lang="zh">32 位 Nonce 哈希解谜；最长链 + 51%</span><span data-lang="en">Cryptographic Nonce puzzle; longest chain + 51%</span></td><td><span data-lang="zh">BTC 黄金标准；极高能耗、矿池中心化</span><span data-lang="en">High decentralization/security; huge energy, mining pools</span></td></tr>
+            <tr><td><strong>PoS</strong></td><td><span data-lang="zh">ETH 质押 <strong>32 ETH</strong>、12s slot、≥128 验证者委员会、2/3 attest；<code>whistleblower</code> 举报触发 <code>Slashing</code></span><span data-lang="en">Lock stake (ETH: <strong>32 ETH</strong>, 12s slot, ≥128 committee, 2/3 attest); <code>Slashing</code> via <code>whistleblower</code></span></td><td><span data-lang="zh">节能提速；无法完全去中心化</span><span data-lang="en">Energy-efficient &amp; fast; full decentralization not possible</span></td></tr>
+            <tr><td><strong>DPoS</strong></td><td><span data-lang="zh">持币投票委托小批固定出块代表（EOS）</span><span data-lang="en">Peers vote/delegate a small group of block producers (EOS)</span></td><td><span data-lang="zh">极高吞吐 (~3,000 TPS)；较中心化</span><span data-lang="en">Very high TPS (~3,000); more centralized</span></td></tr>
+            <tr><td><strong>PoB</strong></td><td><span data-lang="zh">向无私钥 <strong>Eater Address</strong> 烧币换挖矿概率。<strong>新链 4 种实现</strong>：Burning External Tokens / Pre-Minted Airdrops / Scheduled Mint-and-Burn / Hybrid PoB+PoS</span><span data-lang="en">Burn coins to unspendable <strong>eater addresses</strong>. <strong>4 ways on new BC:</strong> External Tokens, Pre-Minted Airdrops, Scheduled Mint-and-Burn, Hybrid PoB+PoS</span></td><td><span data-lang="zh">免 PoW 电耗、增稀缺性；销毁成本高</span><span data-lang="en">No PoW energy, increases scarcity; destroys value</span></td></tr>
+            <tr><td><strong>PoA</strong></td><td><span data-lang="zh">质押<strong>身份+声誉</strong>；<strong>Non-consecutive RR</strong> 轮流出块；投票增删验证者</span><span data-lang="en">Stake = <strong>identity + reputation</strong>; <strong>Non-consecutive Round-Robin</strong>; voting adds/removes validators</span></td><td><span data-lang="zh">高效节能；中心化、依赖身份审核</span><span data-lang="en">Fast, low energy; centralized identity governance</span></td></tr>
+            <tr><td><strong>PoET</strong></td><td><span data-lang="zh"><strong>Intel SGX / TEE</strong> 随机等待抽奖，先醒来者出块</span><span data-lang="en"><strong>Intel SGX / TEE</strong> random wait-time lottery; first to wake commits</span></td><td><span data-lang="zh">节能公平；强依赖专用硬件 (SGX)</span><span data-lang="en">Low energy, fair; requires special SGX hardware</span></td></tr>
+            <tr><td><strong>pBFT</strong></td><td><span data-lang="zh">预商定 <strong>Membership list</strong>；RR 选主 + 三阶段投票（Pre-Prepare → Prepare → Commit）；容忍 <strong>&lt;1/3 恶意（BFT）</strong>，需 &gt;2/3 诚实</span><span data-lang="en">Pre-agreed <strong>membership list</strong>; RR leader + 3-phase voting (Pre-Prepare → Prepare → Commit); tolerates <strong>&lt;1/3 malicious (BFT)</strong></span></td><td><span data-lang="zh">低延迟、<strong>Instant Finality</strong>；<strong>O(n²) 通信差扩展</strong>、怕 <strong>Sybil 攻击</strong></span><span data-lang="en">Instant finality, BFT; <strong>O(n²) poor scaling</strong> &amp; <strong>Sybil attacks</strong></span></td></tr>
+            <tr><td><strong>Raft</strong></td><td><span data-lang="zh">选 Leader 任期<strong>周期 T</strong> 连续出多块；单向日志复制 <strong>O(n)</strong>、仅需 <strong>51% 同意</strong>；<code>Follower→Candidate→Leader</code></span><span data-lang="en">Leader elected for <strong>period T</strong> mining many blocks; <strong>O(n)</strong> log replication with <strong>51% majority</strong>; <code>Follower→Candidate→Leader</code></span></td><td><span data-lang="zh">通信远小于 pBFT（HLF 默认）；仅容崩溃 <strong>CFT</strong>，不防拜占庭作恶</span><span data-lang="en">Low communication (HLF default); <strong>CFT only</strong> (not BFT)</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout info">
+          <div class="callout-title"><span data-lang="zh">pBFT vs. Raft 底层机制精拆</span><span data-lang="en">Under the Hood: pBFT vs. Raft</span></div>
+          <ul data-lang="zh">
+            <li><strong>pBFT 为什么需要两轮 O(n²) 全员互发？</strong>① <code>Pre-Prepare</code>（Leader 广播提案）；② <code>Prepare</code>（全员两两转发收到的提案，凑齐 &gt;2/3 一致即确认 Leader 没玩两面派）；③ <code>Commit</code>（全员再广播一轮确认落盘，凑齐 &gt;2/3 立刻写死账本实现 <strong>Instant Finality</strong>；若 Leader 宕机或撒谎则触发 <strong>View Change</strong>）。</li>
+            <li><strong>Raft 为什么快得多？</strong>假设联盟内部不撒谎（仅防宕机 CFT）。每个 <code>Follower</code> 有随机选举超时定时器，超时未收到 <code>Leader</code> 的 <strong>Heartbeat</strong> 就转成 <code>Candidate</code> 拉票，获 <strong>&gt;50%（51%）</strong> 选票即任 <code>Leader</code> 连续干满一个周期 <code>T</code>；打包时仅 <strong>Leader → Followers（O(n)）</strong> 单向复制日志，Followers 之间无需互相对账。</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>Why pBFT needs two O(n²) all-to-all rounds:</strong> (1) <code>Pre-Prepare</code> (Leader broadcasts proposal); (2) <code>Prepare</code> (all-to-all echo proves &gt;2/3 nodes saw the exact same proposal—catching equivocating leaders); (3) <code>Commit</code> (all-to-all confirmation guarantees &gt;2/3 are ready to persist, yielding <strong>Instant Finality</strong>; faulty leaders are replaced via <strong>View Change</strong>).</li>
+            <li><strong>Why Raft is far lighter:</strong> Assumes honest nodes (CFT only). Followers use randomized election timeouts; if <strong>Heartbeats</strong> stop, a Follower becomes a <code>Candidate</code> and wins with <strong>51% majority</strong> to serve for period <code>T</code>, replicating logs in <strong>O(n)</strong> (Leader → Followers) without all-to-all cross-checking.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="s4-6">
+        <h2><span data-lang="zh">4.6 Scalability 扩容方法与 Sharding 深度解析</span><span data-lang="en">4.6 Scalability Methods &amp; Sharding Deep Dive</span></h2>
+        <p data-lang="zh"><strong>吞吐量对比</strong>：BTC 4.5–7 TPS、ETH 14–20、BCH 61、Cardano 257、IOTA/Ripple 1,500、EOS 3,000、HLF 1,000–3,500 vs. Visa 4,000–24,000+ TPS。</p>
+        <p data-lang="en"><strong>TPS Benchmarks:</strong> BTC 4.5–7, ETH 14–20, BCH 61, Cardano 257, IOTA/Ripple 1,500, EOS 3,000, HLF 1,000–3,500 vs. Visa 4,000–24,000+ TPS.</p>
+        <p data-lang="zh"><strong>6 种主流扩容方法</strong>：① <code>Decrease block time</code>；② <code>Increase block size</code>；③ <code>Change consensus (PoS/DPoS/pBFT/Raft)</code>；④ <code>Off-chain / Layer 2 &amp; Sidechains</code>（Plasma, Arbitrum, zkSync, Polygon）；⑤ <code>Sharding</code>；⑥ <code>DAG / Parallel Tx</code>。</p>
+        <p data-lang="en"><strong>6 Main Scaling Methods:</strong> (1) <code>Decrease block time</code>, (2) <code>Increase block size</code>, (3) <code>Change consensus (PoS/DPoS/pBFT/Raft)</code>, (4) <code>Off-chain / Layer 2 &amp; Sidechains</code> (Plasma, Arbitrum, zkSync, Polygon), (5) <code>Sharding</code>, (6) <code>DAG / Parallel Tx</code>.</p>
+        <div class="callout info">
+          <div class="callout-title"><span data-lang="zh">Sharding 实现流程与“为什么分片了还需要大量 States？”</span><span data-lang="en">How Sharding Works &amp; Why Nodes Still Need Massive State Storage</span></div>
+          <p data-lang="zh"><strong>4 步实现</strong>：① 全网节点随机划分为 <code>K</code> 个分片（Shards）；② 用 <strong>Modulo Function（取模函数）</strong> 把交易路由到对应分片；③ 各分片并行验证出块；④ <strong>Beacon Chain（信标链）</strong> 定期汇总状态根并随机轮换验证者。</p>
+          <p data-lang="en"><strong>4-Step Architecture:</strong> (1) Partition nodes into <code>K</code> Shards; (2) route Txs via a <strong>Modulo Function</strong>; (3) process shards in parallel; (4) coordinate state roots and validator rotation via a <strong>Beacon Chain</strong>.</p>
+          <ul data-lang="zh">
+            <li><strong>为何节点仍需保存大量全局状态？</strong>① 很多早期方案只切了“交易计算”没切“状态树”（Transaction vs. State Sharding）；② 为防单分片被贿赂攻陷，Beacon Chain 必须频繁<strong>随机轮换验证者（Validator Reshuffling）</strong>，节点为了随时能校验新分片不得不提前缓存大量全局状态；③ 跨分片合约调用需要频繁验证其他分片的状态与收据证明；④ 防止某分片节点集体掉线导致状态不可用。</li>
+            <li><strong>3 大核心缺陷</strong>：① 涉及多方/跨分片的智能合约产生<strong>极高的跨分片通信开销</strong>；② 当前设计下各节点仍需保存大量全局状态；③ 单个分片节点变少，更容易遭受 <strong>DDoS / Sybil / 单分片接管攻击</strong>。</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>Why massive state is still needed:</strong> (1) Many designs shard execution without full state sharding; (2) frequent <strong>Validator Reshuffling</strong> (to prevent single-shard takeover) forces nodes to sync/cache broad state to validate newly assigned shards immediately; (3) cross-shard SCs require state/receipt proofs across shards; (4) state availability protection if a shard goes offline.</li>
+            <li><strong>3 Core Drawbacks:</strong> (1) heavy cross-shard SC communication overhead; (2) full/heavy state storage per node in current designs; (3) smaller shards are more vulnerable to DDoS/Sybil/takeover attacks.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="s4-7">
+        <h2><span data-lang="zh">4.7 DLT 四大架构全景与 DAG 底层实现</span><span data-lang="en">4.7 DLT 4-Architecture Panorama &amp; DAG Implementation</span></h2>
+        <p data-lang="zh"><strong>DLT（分布式账本技术）是总称（父概念）</strong>，包含 <strong>Blockchain、DAG、Block Lattice、DHT</strong> 四种架构。<em>注：以太坊主网并不靠 DAG 扩容，DAG 是替代传统线性区块链的高并发 DLT 架构。</em></p>
+        <p data-lang="en"><strong>DLT (Distributed Ledger Technology)</strong> is the parent umbrella covering <strong>Blockchain, DAG, Block Lattice, and DHT</strong>. <em>Note: Ethereum mainnet does not use a transaction-DAG; DAG is an alternative high-throughput DLT architecture.</em></p>
+        <table>
+          <thead>
+            <tr><th>DLT Type</th><th><span data-lang="zh">核心结构与运作机制</span><span data-lang="en">Structure &amp; Mechanism</span></th><th><span data-lang="zh">优缺点与代表</span><span data-lang="en">Trade-offs &amp; Example</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blockchain</strong></td><td><span data-lang="zh">单条线性区块链表；全网共识全局排序</span><span data-lang="en">Single linear chain of blocks; global consensus ordering</span></td><td><span data-lang="zh">高安全、Deterministic；低吞吐（BTC, ETH, HLF）</span><span data-lang="en">High security, deterministic; low throughput (BTC, ETH, HLF)</span></td></tr>
+            <tr><td><strong>DAG</strong></td><td><span data-lang="zh"><strong>无区块无挖矿</strong>；每笔新交易通过 MCMC 选 2 个未确认 <strong>Tips</strong> → 验证合法性 → 做轻量 PoW 防垃圾 → 写入两个父哈希广播；靠<strong>累积批准数（Cumulative Approvals）</strong>确认</span><span data-lang="en"><strong>No blocks, no mining</strong>; each new Tx selects 2 unconfirmed <strong>Tips</strong> (MCMC), validates them, runs lightweight anti-spam PoW, attaches dual parent hashes; confirmed via <strong>Cumulative Approvals</strong></span></td><td><span data-lang="zh">并行极高吞吐 (~1,500 TPS)、低/零费；中等安全（低流量脆弱）、<strong>Non-deterministic</strong>，难跑复杂合约（IOTA / Tangle）</span><span data-lang="en">Parallel high TPS (~1,500), low/zero fees; moderate security (weak under low traffic), <strong>non-deterministic</strong> (IOTA / Tangle)</span></td></tr>
+            <tr><td><strong>Block Lattice</strong></td><td><span data-lang="zh"><strong>每人一条专属 Account-Chain</strong>；转账拆为异步 <code>Send</code> 块（发方链）与 <code>Receive</code> 块（收方链），仅冲突时投票仲裁</span><span data-lang="en"><strong>One independent Account-Chain per user</strong>; transfers split into async <code>Send</code> and <code>Receive</code> blocks; voting only on conflicts</span></td><td><span data-lang="zh">秒级异步确认、零手续费；难支持全局状态智能合约（Nano）</span><span data-lang="en">Instant async confirmation, zero fees; hard for global SCs (Nano)</span></td></tr>
+            <tr><td><strong>DHT</strong></td><td><span data-lang="zh">无全局总账；每人本地维护签名链，公开数据按哈希存进共享 <strong>DHT</strong>（XOR 距离 <code>O(log N)</code> 路由），由最近 <code>k</code> 个邻居局部校验</span><span data-lang="en">No global ledger; local signed Source Chains publish shared data to a <strong>DHT</strong> (<code>O(log N)</code> XOR routing) validated by <code>k</code> nearest neighbors</span></td><td><span data-lang="zh">近乎无限横向扩展、极低能耗；无全局强一致排序（Holochain；IPFS 路由层）</span><span data-lang="en">Near-infinite horizontal scaling, low energy; no global total ordering (Holochain; IPFS routing)</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s4-qa">
+        <h2><span data-lang="zh">本章自测题与参考答案</span><span data-lang="en">Chapter 4 Practice Q&amp;A</span></h2>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Security</span>Q1: Can you brute-force an HD Wallet passphrase knowing someone's Public Key / BTCA? If so, how?</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body"><strong>Yes</strong>, theoretically via the same Guess → Hash → Compare loop as password cracking: guess a candidate passphrase/seed, append the counter (<code>+1, +2, ...</code>), hash to derive a candidate Private Key, derive the Public Key/BTCA/EA, and compare with the known target. A match reveals the original passphrase (computationally infeasible for 12+ high-entropy words).</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Scaling</span>Q2: Name 4 ways to improve blockchain scalability and list 2 drawbacks of Sharding.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">(1) Decrease block time, (2) Increase block size, (3) Change consensus (PoS/DPoS/pBFT/Raft), (4) Layer 2 / Sidechains, (5) Sharding, (6) DAG. <strong>Sharding drawbacks:</strong> heavy cross-shard communication overhead for multi-client SCs; full/heavy storage per node; smaller shards are more vulnerable to DDoS/Sybil attacks.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Consensus</span>Q3: Explain the logic behind Proof of Burn (PoB) and 4 ways to implement it on a new blockchain.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body">Miners burn coins by sending them to unspendable <strong>eater addresses</strong> (no private key); burning more increases mining probability while increasing scarcity without PoW energy waste. <strong>4 ways on a new BC:</strong> (1) Burning External Tokens (BTC/ETH), (2) Pre-Minted Burnable Tokens (airdrops), (3) Scheduled Mint-and-Burn, (4) Hybrid PoB + PoS.</div>
+          </details>
+        </div>
+        <div class="qa-box">
+          <div class="qa-q"><span class="qa-tag">Comparison</span>Q4: Compare pBFT and Raft across leader rotation, voting threshold, fault tolerance, and communication overhead.</div>
+          <details class="qa-ans">
+            <summary><span data-lang="zh">点击查看参考答案</span><span data-lang="en">Show Model Answer</span></summary>
+            <div class="ans-body"><strong>pBFT</strong> rotates leaders per block (RR), requires &gt;2/3 agreement (tolerating &lt;1/3 malicious Byzantine nodes), gives instant finality, but suffers O(n²) communication and Sybil attacks. <strong>Raft</strong> elects a leader for period T to mine many blocks, needs only 51% majority (O(n) communication), but is only Crash Fault Tolerant (CFT).</div>
+          </details>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a href="ch3_part3_ethereum_sc_gas.html"><span data-lang="zh">← 上一章：第 3 章 以太坊与 Gas</span><span data-lang="en">← Ch 3: Ethereum &amp; Gas</span></a>
+        <a href="ch5_part5_part6_private_hlf.html"><span data-lang="zh">下一章：第 5 章 私有链（Quorum / HLF） →</span><span data-lang="en">Next: Ch 5 Private BC (HLF) →</span></a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
