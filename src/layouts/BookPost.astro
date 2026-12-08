@@ -21,7 +21,8 @@ const ogImagePath = post.data.image
     ? new URL(`${site.base}/og/blog/${post.data.slug}.png`, site.url).toString()
     : undefined;
 
-const embedPath = bookEmbed?.startsWith('/') ? `${site.base}${bookEmbed}` : `${site.base}/${bookEmbed}`;
+const bookPath = bookEmbed ?? '';
+const embedPath = bookPath.startsWith('/') ? `${site.base}${bookPath}` : `${site.base}/${bookPath}`;
 const sep = embedPath.includes('?') ? '&' : '?';
 const iframeSrc = `${embedPath}${sep}lang=${locale}&embedded=1`;
 
@@ -95,8 +96,13 @@ const jsonLd = {
       if (!frame || !frame.contentWindow) return;
       var theme = document.documentElement.getAttribute('data-theme') || 'light';
       try {
-        frame.contentWindow.postMessage({ type: 'host-theme', theme: theme }, window.location.origin);
-      } catch (e) {}
+        frame.contentWindow.postMessage(
+          { type: 'host-theme', theme: theme },
+          window.location.origin,
+        );
+      } catch {
+        // ignore cross-origin postMessage errors
+      }
     }
 
     function bindBookFrame() {

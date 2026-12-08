@@ -34,6 +34,7 @@ export default tseslint.config(
       'ops/**',
       'scripts/**',
       'public/assets/js/**',
+      'public/books/**',
       'public/pocket-play/**',
     ],
   },
@@ -129,6 +130,7 @@ export default tseslint.config(
   {
     files: [
       'src/layouts/Base.astro',
+      'src/layouts/BookPost.astro',
       'src/layouts/Post.astro',
       'src/pages/cv.astro',
       'src/components/Giscus.astro',
